@@ -75,13 +75,6 @@ class Pattern extends BasePattern {
     }
 
     async init() {
-        if (this.destroyed) {
-            // BasePattern runs init() on a timer, even after destroy(), and
-            // registers the instance on the element right before.
-            super.destroy();
-            return;
-        }
-
         this.previous_display = this.el.style.display;
         this.el.style.display = "none";
 
@@ -130,7 +123,10 @@ class Pattern extends BasePattern {
     }
 
     destroy() {
-        this.destroyed = true;
+        if (this.destroyed) {
+            return;
+        }
+        super.destroy();
         // Unmount the Svelte app so its reactive effects stop; otherwise it
         // keeps writing selection state into the (possibly removed) input,
         // e.g. when a JS framework host unmounts the widget after selection.
@@ -143,7 +139,6 @@ class Pattern extends BasePattern {
         if (this.previous_display !== undefined) {
             this.el.style.display = this.previous_display;
         }
-        super.destroy();
     }
 }
 
