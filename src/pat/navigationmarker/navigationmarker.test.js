@@ -991,4 +991,52 @@ describe("Navigation Marker - Navigate Event Handling", function () {
         // Restore original window.navigation
         window.navigation = original_navigation;
     });
+    describe("navigate event", function () {
+        let original_navigation;
+
+        function dispatch_navigate(url) {
+            const event = new Event("navigate");
+            event.destination = { url: url };
+            window.navigation.dispatchEvent(event);
+        }
+
+        beforeEach(function () {
+            original_navigation = window.navigation;
+            window.navigation = new EventTarget();
+        });
+
+        afterEach(function () {
+            window.navigation = original_navigation;
+        });
+
+        it("updates every instance on the page", async function () {
+            document.body.innerHTML = `
+                <nav class="pat-navigationmarker" id="nav-1">
+                    <a href="http://example.com/news">News</a>
+                </nav>
+                <nav class="pat-navigationmarker" id="nav-2">
+                    <a href="http://example.com/news">News</a>
+                </nav>
+            `;
+            const instance_1 = new Pattern(document.getElementById("nav-1"));
+            await events.await_pattern_init(instance_1);
+            const instance_2 = new Pattern(document.getElementById("nav-2"));
+            await events.await_pattern_init(instance_2);
+
+            dispatch_navigate("http://example.com/news");
+
+            expect(document.querySelectorAll("a.current").length).toBe(2);
+        });
+
+        it("does not update a destroyed instance", async function () {
+            const instance = new Pattern(this.nav_element);
+            await events.await_pattern_init(instance);
+            instance.destroy();
+            const spy_mark_items = jest.spyOn(instance, "mark_items");
+
+            dispatch_navigate("http://example.com/news");
+
+            expect(spy_mark_items).not.toHaveBeenCalled();
+        });
+    });
 });
