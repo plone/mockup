@@ -1,9 +1,20 @@
-import "./formunloadalert";
+import Pattern from "./formunloadalert";
 import $ from "jquery";
-import registry from "@patternslib/patternslib/src/core/registry";
+import events from "@patternslib/patternslib/src/core/events";
 import utils from "@patternslib/patternslib/src/core/utils";
 
+const default_message =
+    "Discard changes? If you click OK, any changes you have made will be lost.";
+
+function dispatch_beforeunload() {
+    const event = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(event);
+    return event;
+}
+
 describe("FormUnloadAlert", function () {
+    let form;
+
     beforeEach(function () {
         document.body.innerHTML = `
             <form class="pat-formunloadalert">
@@ -15,121 +26,148 @@ describe("FormUnloadAlert", function () {
               <a href="patterns.html">Click here to go somewhere else</a>
             </form>
         `;
-
-        this.$el = $(".pat-formunloadalert");
+        form = document.querySelector(".pat-formunloadalert");
     });
+
     afterEach(function () {
-        var pattern = this.$el.data("pattern-formunloadalert");
-        pattern._changed = false;
+        document.body.innerHTML = "";
     });
-    it("prevent unload of form with changes", async function () {
-        registry.scan(this.$el);
-        await utils.timeout(1);
 
-        // current instance of the pattern
-        var pattern = this.$el.data("pattern-formunloadalert");
+    async function init_pattern(el = form, options = {}) {
+        const pattern = new Pattern(el, options);
+        await events.await_pattern_init(pattern);
+        return pattern;
+    }
+
+    it("prevents unload of a form with changes", async function () {
+        const pattern = await init_pattern();
         expect(pattern._changed).toEqual(false);
 
-        var $select = $("select", this.$el);
-
-        $select.trigger("change");
+        $("select", form).trigger("change");
         expect(pattern._changed).toEqual(true);
 
-        $("a", this.$el).on("click", function (e) {
-            var returnedString = pattern._handleUnload(pattern, e);
-            var returnValue = e.returnValue;
-            if (e.returnValue === undefined) {
-                // If we are testing in a Safari based browser, e.g. PhantomJS
-                // then e.returnValue is not set, it just reads the string for
-                // dialog message
-                returnValue = returnedString;
-            }
-            expect(returnValue).toEqual(pattern.options.message);
-            // Need to stop the propagation of this event otherwise
-            // we get stuck in a loop.
-            e.stopPropagation();
-        });
-        $("a", this.$el).trigger("click");
+        const spy_handle_msg = jest.spyOn(pattern, "_handleMsg");
+        const event = dispatch_beforeunload();
+        expect(event.defaultPrevented).toBe(true);
+        expect(spy_handle_msg).toHaveBeenCalledWith(event, default_message);
     });
-    it("do not show message if submitting", async function () {
-        registry.scan(this.$el);
-        await utils.timeout(1);
 
-        // current instance of the pattern
-        var pattern = this.$el.data("pattern-formunloadalert");
-        var $select = $("select", this.$el);
-
-        expect(pattern._changed).toEqual(false);
-
-        $select.trigger("change");
-        expect(pattern._changed).toEqual(true);
-
-        $(this.$el).on("submit", function (e) {
-            var returnedString = pattern._handleUnload(pattern, e);
-            var returnValue = e.returnValue;
-            if (e.returnValue === undefined) {
-                // If we are testing in a Safari based browser, e.g. PhantomJS
-                // then e.returnValue is not set, it just reads the string for
-                // dialog message
-                returnValue = returnedString;
-            }
-            expect(returnValue).not.toEqual(pattern.options.message);
-            // Need to prevent action from doing it's default thing otherwise
-            // we get stuck in a loop.
-            e.preventDefault();
-        });
-        $(this.$el).trigger("submit");
+    it("does not prevent unload of a form without changes", async function () {
+        await init_pattern();
+        expect(dispatch_beforeunload().defaultPrevented).toBe(false);
     });
-    it.skip("shows the right message on beforeunload event", async function () {
-        registry.scan(this.$el);
-        await utils.timeout(1);
 
-        var returnValue = "";
-        // current instance of the pattern
-        var pattern = this.$el.data("pattern-formunloadalert");
-        var $select = $("select", this.$el);
-
-        // Override the _handleMsg of the pattern as we need to
-        // get the msg string out somehow, and there's no way to
-        // do this that I can find after triggering beforeunload
-
-        pattern._handleMsg = function (e, msg) {
-            // Set the msg into a variable that we can actually read
-            returnValue = msg;
-        };
-
-        expect(pattern._changed).toEqual(false);
-        $select.trigger("change");
-        expect(pattern._changed).toEqual(true);
-
-        $(window).on("messageset.formunloadalert.patterns", function () {
-            expect(returnValue).toEqual(pattern.options.message);
-        });
-        // Trigger the beforeunload event
-        $(window).trigger("beforeunload");
-    });
-    it("doesn't interfere if there's no form", async function () {
-        this.$el = $(
-            "" +
-                '<div class="pat-formunloadalert">' +
-                ' <select name="aselect">' +
-                '    <option value="1">1</option>' +
-                '    <option value="2">2</option>' +
-                "</select>" +
-                '<input id="b1" type="submit" value="Submit" />' +
-                '<a href="patterns.html">Click here to go somewhere else</a>' +
-                "</div>"
+    it("notices native change events", async function () {
+        const pattern = await init_pattern();
+        form.querySelector("select").dispatchEvent(
+            new Event("change", { bubbles: true }),
         );
-        registry.scan(this.$el);
-        await utils.timeout(1);
+        expect(pattern._changed).toEqual(true);
+    });
 
-        var pattern = this.$el.data("pattern-formunloadalert");
-        var $select = $("select", this.$el);
+    it("notices changes of fields added after initialization", async function () {
+        const pattern = await init_pattern();
+        const input = document.createElement("input");
+        form.appendChild(input);
+        input.dispatchEvent(new Event("keyup", { bubbles: true }));
+        expect(pattern._changed).toEqual(true);
+    });
 
+    it("does not show the message if submitting", async function () {
+        const pattern = await init_pattern();
+        $("select", form).trigger("change");
+        // The modal submits forms via jQuery.
+        $(form).on("submit", (e) => e.preventDefault());
+        $(form).trigger("submit");
+        expect(pattern._handleUnload()).toBeUndefined();
+    });
+
+    it("uses options from the data attribute", async function () {
+        form.setAttribute(
+            "data-pat-formunloadalert",
+            "message: Really?; changingEvents: input",
+        );
+        const pattern = await init_pattern();
+        expect(pattern.options.message).toBe("Really?");
+        expect(pattern.options.changingFields).toBe("input,select,textarea,fileupload");
+
+        $("select", form).trigger("change");
         expect(pattern._changed).toEqual(false);
-        $select.trigger("change");
-        // This should make no differnce, as there was no form so
-        // the pattern should have exited.
+        $("select", form).trigger("input");
+        expect(pattern._changed).toEqual(true);
+        const spy_handle_msg = jest.spyOn(pattern, "_handleMsg");
+        const event = dispatch_beforeunload();
+        expect(spy_handle_msg).toHaveBeenCalledWith(event, "Really?");
+    });
+
+    it("doesn't interfere if there's no form", async function () {
+        document.body.innerHTML = `
+            <div class="pat-formunloadalert">
+              <select name="aselect">
+                <option value="1">1</option>
+              </select>
+            </div>
+        `;
+        const el = document.querySelector(".pat-formunloadalert");
+        const pattern = await init_pattern(el);
+        $("select", el).trigger("change");
         expect(pattern._changed).toEqual(false);
+        expect(dispatch_beforeunload().defaultPrevented).toBe(false);
+    });
+
+    describe("destroy", function () {
+        it("stops guarding the page", async function () {
+            const pattern = await init_pattern();
+            $("select", form).trigger("change");
+            pattern.destroy();
+            expect(dispatch_beforeunload().defaultPrevented).toBe(false);
+        });
+
+        it("stops listening for changes", async function () {
+            const pattern = await init_pattern();
+            pattern.destroy();
+            $("select", form).trigger("change");
+            form.querySelector("select").dispatchEvent(
+                new Event("change", { bubbles: true }),
+            );
+            expect(pattern._changed).toEqual(false);
+        });
+
+        it("happens when the form is removed from the document", async function () {
+            const pattern = await init_pattern();
+            $("select", form).trigger("change");
+            form.remove();
+            // The lifecycle MutationObserver destroys the pattern asynchronously.
+            await utils.timeout(1);
+            expect(pattern.destroyed).toBe(true);
+            expect(dispatch_beforeunload().defaultPrevented).toBe(false);
+        });
+
+        it("stops asking before its modal is closed", async function () {
+            document.body.innerHTML = `
+                <div class="modal">
+                    <form class="pat-formunloadalert"><input name="a" /></form>
+                </div>
+            `;
+            const modal = document.querySelector(".modal");
+            const pattern = await init_pattern(document.querySelector("form"));
+            $("input", modal).trigger("change");
+            const confirm_spy = jest.spyOn(window, "confirm").mockReturnValue(false);
+
+            const before_destroy = new Event("plone-modal-before-hide", {
+                cancelable: true,
+            });
+            modal.dispatchEvent(before_destroy);
+            expect(before_destroy.defaultPrevented).toBe(true);
+
+            pattern.destroy();
+            const after_destroy = new Event("plone-modal-before-hide", {
+                cancelable: true,
+            });
+            modal.dispatchEvent(after_destroy);
+            expect(after_destroy.defaultPrevented).toBe(false);
+            expect(confirm_spy).toHaveBeenCalledTimes(1);
+            confirm_spy.mockRestore();
+        });
     });
 });
