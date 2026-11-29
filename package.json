@@ -58,6 +58,7 @@
         "@babel/core": "^8.0.6",
         "@babel/preset-typescript": "^8.0.7",
         "@patternslib/dev": "^4.7.2",
+        "babel-loader": "^10.1.1",
         "css.escape": "^1.5.1",
         "nise": "^6.1.5",
         "npm-run-all2": "^9.1.0",
