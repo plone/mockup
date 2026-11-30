@@ -6,16 +6,12 @@
 
 - **pat-structure:** Prevent datatables alerts in specific column layouts. ([bbfff28](https://github.com/plone/mockup/commit/bbfff284cbbca0f9e1bea3e84e2c66f1f31daeda))
 
-    Co-authored-by: Codex <noreply@openai.com>
-
 - **pat-structure:** Scan rows when attached. ([c11fb38](https://github.com/plone/mockup/commit/c11fb384d013700698b7490223ae274cd4384727))
 
     Do a Patternslib registry scan on rows when they are attached to the
     document and not when they are created. This allows the Patternslib
     parser to pick up parent Pattern configurations. A common way is to
     define global Pattern options on the document body.
-
-    Co-authored-by: Codex <noreply@openai.com>
 
 ### Technical Changes
 
@@ -99,8 +95,6 @@
   used by compiled Svelte 5 components — an exact-match entry does not
   cover those.
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
-
 - **ci:** deploy docs only on push to master ([831cb82](https://github.com/plone/mockup/commit/831cb820524c993096fce363ee978919e53ffdb9))
 
     The deploy step also ran on pull_request events and published the
@@ -164,8 +158,6 @@ guarantees the DOM order matches the collection order regardless of the
 DataTables ordering settings. The now-obsolete
 `table_row_rendering_finished` event dance and its `events` import are
 removed.
-
-Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
 - **pat-tinymce:** construct the modal implementation for the link modal ([e72149a](https://github.com/plone/mockup/commit/e72149a9348aa6d62726e2083eee39b0385e4f78))
 
@@ -311,8 +303,6 @@ The implementation now loads only where a .pat-upload element exists.
     comment. Also run update-check with always() so the check run no
     longer stays in_progress when the tests fail.
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
-
 - **bundle:** install @patternslib/patternslib=9.11.0-alpha.0 and @patternslib/dev=4.1.0-alpha.0 ([93ecc7d](https://github.com/plone/mockup/commit/93ecc7d75af475ee9671e950cdcaf22ca3599700))
 
 - **bundle:** remove the unused resolutions block ([9986682](https://github.com/plone/mockup/commit/9986682e3ca26e804e9776bc378dc71deee8d5fc))
@@ -338,8 +328,6 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
     config example for add-on bundles which register a custom Svelte
     component.
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
-
 - **pat contentbrowser:** replace svelte-scrollto with native smooth scrolling ([e484d32](https://github.com/plone/mockup/commit/e484d3267a3e5de1976ec39d07d19cd68b85a48b))
 
     svelte-scrollto is unmaintained (last release 2019) and built for
@@ -351,8 +339,6 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 The single usage — smoothly scrolling the miller columns to the right
 — is covered by the native Element.scrollTo() with behavior "smooth",
 which is supported by all targeted browsers.
-
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 
 - **pat-filemanager:** Use distinct locales (en/es) for formatDate tests ([a84f920](https://github.com/plone/mockup/commit/a84f920b3cd136e23eccb3a2cf85ec9421309515))
 
@@ -1283,8 +1269,7 @@ required, if a field label is marked as required.`
 
 ### Bug Fixes
 
-- **pat-datatables:** Downgrade datatables to 1.12 to fix import errors. ([585ea8a](https://github.com/plone/mockup/commit/585ea8a972cba364f52c5fcf7d3927e01b9d87a4))Co-authored-by: toalba <tb@kleinundpartner.at>
-  Co-authored-by: Robert Niederreiter <rnix@squarewave.at>
+- **pat-datatables:** Downgrade datatables to 1.12 to fix import errors. ([585ea8a](https://github.com/plone/mockup/commit/585ea8a972cba364f52c5fcf7d3927e01b9d87a4))
 
 - **pat-datatables:** Fix tests. ([9923015](https://github.com/plone/mockup/commit/9923015d6a366ae19b1895301dce1c00845cb587))Fix pat-structure test by requiring datatables from the test-setup
   beforehand loading the test files. This is a necessary step for
@@ -1619,11 +1604,9 @@ https://cdn.jsdelivr.net/npm/@patternslib/pat-code-editor@4.0.0/dist/bundle.min.
 
 ### Bug Fixes
 
-- **pat relateditems:** Fix initialization of ordering for pre-populated items. Fixes: [#1205](https://github.com/plone/mockup/issues/1205). ([ae42f40](https://github.com/plone/mockup/commit/ae42f40a9758b884f4d4f652fc4e5b7ee3a47110))Co-authored-by: Johannes Raggam <thetetet@gmail.com>
-  Co-authored-by: Maurits van Rees <maurits@vanrees.org>
+- **pat relateditems:** Fix initialization of ordering for pre-populated items. Fixes: [#1205](https://github.com/plone/mockup/issues/1205). ([ae42f40](https://github.com/plone/mockup/commit/ae42f40a9758b884f4d4f652fc4e5b7ee3a47110))
 
-- **pat select2:** Fix initialization of ordering for pre-populated items. Fixes: [#1205](https://github.com/plone/mockup/issues/1205). ([0ddcb5b](https://github.com/plone/mockup/commit/0ddcb5b9b4a89149228e59f82b791622663c5db1))Co-authored-by: Johannes Raggam <thetetet@gmail.com>
-  Co-authored-by: Maurits van Rees <maurits@vanrees.org>
+- **pat select2:** Fix initialization of ordering for pre-populated items. Fixes: [#1205](https://github.com/plone/mockup/issues/1205). ([0ddcb5b](https://github.com/plone/mockup/commit/0ddcb5b9b4a89149228e59f82b791622663c5db1))
 
 - **pat-select2:** load language files ([b172397](https://github.com/plone/mockup/commit/b17239731260388c0a093ca5bc4c709faa48576c))
 
