@@ -253,8 +253,8 @@ importers:
         specifier: 3.7.1
         version: 3.7.1
       jquery-form:
-        specifier: 4.3.0
-        version: 4.3.0
+        specifier: 4.6.1
+        version: 4.6.1
       jquery.browser:
         specifier: 0.1.0
         version: 0.1.0
@@ -4102,8 +4102,8 @@ packages:
     peerDependencies:
       jquery: '>= 3'
 
-  jquery-form@4.3.0:
-    resolution: {integrity: sha512-q3uaVCEWdLOYUCI6dpNdwf/7cJFOsUgdpq6r0taxtGQ5NJSkOzofyWm4jpOuJ5YxdmL1FI5QR+q+HB63HHLGnQ==}
+  jquery-form@4.6.1:
+    resolution: {integrity: sha512-PZm46bG4EuGF1LsXG/MOsFggISI+zww2oELr3ZsiY8CHFgJ+Fe8l+Uwe+mLXufDETltUaRtFpQPtopDvGFRAbA==}
 
   jquery-jcrop@0.9.15:
     resolution: {integrity: sha512-425X88jEoWojYPS5YhZciEW83z4J/TLPh9gvRfftroUBDr70Er58kerD1kY+cT/z8Ys5/VEkUZ9AA4tFwqgY+w==}
@@ -10383,7 +10383,7 @@ snapshots:
     dependencies:
       jquery: 3.7.1
 
-  jquery-form@4.3.0:
+  jquery-form@4.6.1:
     dependencies:
       jquery: 3.7.1
 

@@ -39,7 +39,7 @@
         "dropzone": "6.3.4",
         "jqtree": "^1.8.11",
         "jquery": "3.7.1",
-        "jquery-form": "4.3.0",
+        "jquery-form": "4.6.1",
         "jquery.browser": "0.1.0",
         "js-cookie": "^3.0.8",
         "select2": "github:ivaynberg/select2#95a977f674b6938af55ec5f28b7772df93786c5c",
