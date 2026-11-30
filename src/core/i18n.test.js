@@ -1,5 +1,5 @@
 import I18n from "./i18n";
-import sinon from "sinon";
+import nise from "nise";
 
 describe("I18N", function () {
     describe("configure", function () {
@@ -55,9 +55,9 @@ describe("I18N", function () {
 
         it("loads from server", function () {
             var i18n = new I18n();
-            var server = sinon.fakeServer.create();
+            var server = nise.fakeServer.create();
             server.autoRespond = true;
-            var clock = sinon.useFakeTimers();
+            jest.useFakeTimers();
 
             server.respondWith("GET", /plonejsi18n/, function (xhr) {
                 xhr.respond(
@@ -73,17 +73,17 @@ describe("I18N", function () {
                 baseUrl: "/plonejsi18n",
             });
             i18n.loadCatalog("foobar");
-            clock.tick(500);
+            jest.advanceTimersByTime(500);
             var _ = i18n.MessageFactory("foobar");
             expect(_("foo")).toEqual("bar");
-            clock.restore();
+            jest.useRealTimers();
         });
 
         it("handles country specific translations", function () {
             var i18n = new I18n();
-            var server = sinon.fakeServer.create();
+            var server = nise.fakeServer.create();
             server.autoRespond = true;
-            var clock = sinon.useFakeTimers();
+            jest.useFakeTimers();
 
             server.respondWith("GET", /plonejsi18n/, function (xhr) {
                 xhr.respond(
@@ -99,10 +99,10 @@ describe("I18N", function () {
                 baseUrl: "/plonejsi18n",
             });
             i18n.loadCatalog("foobar-us");
-            clock.tick(500);
+            jest.advanceTimersByTime(500);
             var _ = i18n.MessageFactory("foobar-us");
             expect(_("foo")).toEqual("bar-us");
-            clock.restore();
+            jest.useRealTimers();
         });
     });
 });
