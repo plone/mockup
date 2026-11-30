@@ -66,8 +66,7 @@
         "svelte-jester": "^5.0.0",
         "svelte-loader": "^3.2.4",
         "svelte-preprocess": "^6.0.5",
-        "svg-inline-loader": "^0.8.2",
-        "typescript": "^7.0.2"
+        "svg-inline-loader": "^0.8.2"
     },
     "scripts": {
         "clean": "rimraf docs/_site",

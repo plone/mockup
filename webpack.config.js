@@ -97,14 +97,19 @@ module.exports = () => {
         handler(warning);
     };
 
-    // Svelte components (.svelte), with TypeScript support in <script lang="ts">.
+    // Svelte components (.svelte).
+    // The Svelte 5 compiler strips TypeScript types in <script lang="ts">
+    // natively, so svelte-preprocess must not run the TypeScript compiler.
+    // TypeScript features which generate code, like enums or decorators, are
+    // not supported.
+    // See: docs/adr/0008-svelte-typescript-without-typescript-compiler.md
     config.module.rules.push({
         test: /\.svelte$/,
         // exclude: /node_modules/,
         use: {
             loader: "svelte-loader",
             options: {
-                preprocess: sveltePreprocess(),
+                preprocess: sveltePreprocess({ typescript: false }),
                 compilerOptions: {
                     dev: process.env.NODE_ENV === "development",
                 },
