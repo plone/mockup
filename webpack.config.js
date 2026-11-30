@@ -261,6 +261,13 @@ module.exports = () => {
         );
     }
 
+    // Don't list the modules of each chunk in the stats, they are in the
+    // top-level module list already. With about 1400 chunks, the stats.json
+    // from `make stats.json` otherwise grows to about 12 GB, mostly from the
+    // repeated `reasons` of each module, and the bundle analysis tools cannot
+    // read it. The `reasons` have to stay, whybundled needs them.
+    config.stats = { ...config.stats, chunkModules: false };
+
     //console.log(JSON.stringify(config, null, 4));
 
     return config;
