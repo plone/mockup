@@ -1,7 +1,7 @@
 import tinymce from "tinymce/tinymce";
 import TinyMCE from "./tinymce";
 import $ from "jquery";
-import sinon from "sinon";
+import nise from "nise";
 import events from "@patternslib/patternslib/src/core/events";
 import registry from "@patternslib/patternslib/src/core/registry";
 import utils from "@patternslib/patternslib/src/core/utils";
@@ -32,7 +32,7 @@ describe("TinyMCE", function () {
     });
 
     beforeEach(function () {
-        this.server = sinon.fakeServer.create();
+        this.server = nise.fakeServer.create();
         this.server.autoRespond = true;
         //this.server.respondImmediately = true;
 

@@ -1,11 +1,11 @@
 import Livesearch from "./livesearch";
 import $ from "jquery";
-import sinon from "sinon";
+import nise from "nise";
 import utils from "@patternslib/patternslib/src/core/utils";
 
 describe("Livesearch", function () {
     beforeEach(function () {
-        this.server = sinon.fakeServer.create();
+        this.server = nise.fakeServer.create();
         this.server.autoRespond = true;
 
         this.server.respondWith("GET", /livesearch\.json/, function (xhr) {
