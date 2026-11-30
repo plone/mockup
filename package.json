@@ -15,7 +15,7 @@
         "@11ty/eleventy-upgrade-help": "3.0.2",
         "@formatjs/intl-datetimeformat": "^8.2.2",
         "@patternslib/pat-code-editor": "5.0.0",
-        "@patternslib/patternslib": "9.11.1",
+        "@patternslib/patternslib": "9.12.0-alpha.5",
         "@plone/registry": "^3.2.0",
         "backbone": "1.6.1",
         "backbone.paginator": "2.0.8",
