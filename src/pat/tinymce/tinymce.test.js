@@ -341,7 +341,10 @@ describe("TinyMCE", function () {
     });
 
     it("test i18n language negotiation and translation loading", async () => {
-        document.body.innerHTML = `<div><textarea class="pat-tinymce"><p>foobar</p></textarea></div>`;
+        // Enable the resize handle explicitly. TinyMCE disables it by default
+        // on touch devices and might detect jsDOM as one.
+        const textarea = `<textarea class="pat-tinymce" data-pat-tinymce='{"tiny": {"resize": true}}'><p>foobar</p></textarea>`;
+        document.body.innerHTML = `<div>${textarea}</div>`;
         await registry_scan();
         // there is a translated accessibility information for the resize handle in the dom
         expect(document.body.innerHTML).toContain(
@@ -350,7 +353,7 @@ describe("TinyMCE", function () {
 
         // mockup/core/i18n reads language from <html lang="">
         document.documentElement.setAttribute("lang", "de");
-        document.body.innerHTML = `<div><textarea class="pat-tinymce"><p>foobar</p></textarea></div>`;
+        document.body.innerHTML = `<div>${textarea}</div>`;
         await registry_scan();
         expect(document.body.innerHTML).toContain(
             'aria-label="Ändern Sie die Größe des Editors, indem Sie die Pfeiltasten „Abwärts“ und „Aufwärts“ drücken."',
@@ -359,7 +362,7 @@ describe("TinyMCE", function () {
         // set combined ISO code for Portuguese (Brazil)
         // this needs to be converted for tiny to pt_BR
         document.documentElement.setAttribute("lang", "pt-br");
-        document.body.innerHTML = `<div><textarea class="pat-tinymce"><p>foobar</p></textarea></div>`;
+        document.body.innerHTML = `<div>${textarea}</div>`;
         await registry_scan();
         expect(document.body.innerHTML).toContain(
             'aria-label="Use as teclas de seta acima e abaixo para redimensionar o editor."',
