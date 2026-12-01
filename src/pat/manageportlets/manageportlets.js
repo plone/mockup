@@ -16,7 +16,7 @@ export default Base.extend({
     isModal: false,
     dirty: false,
     init: async function () {
-        (await import("jquery-form")).default;
+        await import("jquery-form");
         var that = this;
         var $modal = that.$el.parents(".plone-modal");
         if ($modal.length === 1) {
