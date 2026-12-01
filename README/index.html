@@ -512,16 +512,26 @@ In doubt, remove the node_modules directory and re-install.</p>
 <h3>Bundle build analyzation</h3>
 <p>https://survivejs.com/webpack/optimizing/build-analysis/
 https://formidable.com/blog/2018/finding-webpack-duplicates-with-inspectpack-plugin/</p>
+<p>The following targets come from the Makefile of <code>@patternslib/dev</code>.</p>
 <p>Build the stats.json file:</p>
-<pre><code>npx pnpm build:stats
+<pre><code>make stats.json
 </code></pre>
+<p>The file is only built again when the <code>pnpm-lock.yaml</code> changes.
+To get new stats after you changed the code, delete the <code>stats.json</code> file first.
+The other targets build the file if it does not exist, so you can also call them directly.</p>
 <p>Check dependency tree and why which package was included:
 https://www.npmjs.com/package/whybundled</p>
-<pre><code>npx whybundled stats.json
+<pre><code>make analyze-bundle-dependencies
 </code></pre>
-<p>Visualize dependency tree and analyze bundle size:
+<p>Visualize dependency tree and analyze bundle size as a treemap.
+This starts a local server and opens the report in the browser:
 https://www.npmjs.com/package/webpack-bundle-analyzer</p>
-<pre><code>npx webpack-bundle-analyzer stats.json
+<pre><code>make analyze-bundle-treemap
+</code></pre>
+<p>Visualize the bundle size as a sunburst chart.
+This writes the file <code>stats.html</code> and opens it in the browser:
+https://github.com/jonamat/webpack-visualizer</p>
+<pre><code>make analyze-bundle-sunburst
 </code></pre>
 <h3>i18n message extraction</h3>
 <p>To update the translation file, the following needs to be done:</p>
