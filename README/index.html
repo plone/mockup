@@ -375,15 +375,29 @@
 <p>To run the demo server, do: <code>make serve</code>.</p>
 <p>This starts up the webpack build process in watch mode.
 Any JavaScript changes are immediately compiled.
-For some changes - like for adding new packages via <code>pnpm add</code> and then using it you might need to restart.
+For some changes - like for adding new packages via <code>npx pnpm add</code> and then using it you might need to restart.
 The command also spins up a development server for our <code>11ty</code> based documentation and demo pages.
-If you don't need the docs running, you can run <code>pnpm start:webpack</code> or <code>npm run start:webpack</code> instead, so that only the webpack devserver is running.</p>
+If you don't need the docs running, you can run <code>make serve-webpack</code> instead, so that only the webpack devserver is running.</p>
 </li>
 <li>
 <p>Go to <code>http://localhost:8000</code>:
 On this port our demo and documentation pages are served.</p>
 </li>
+<li>
+<p>To build the bundle into the <code>dist/</code> directory, run <code>make build</code>, or <code>make watch</code> to rebuild it whenever you change something.</p>
+</li>
+<li>
+<p>Run <code>make</code> without a target to see the most important targets.</p>
+</li>
 </ul>
+<h3>Package manager</h3>
+<p>Mockup uses <a href="https://pnpm.io/">pnpm</a> as package manager.
+All make targets install the dependencies first and run pnpm via <code>npx pnpm</code>, so you don't need pnpm installed.
+<code>npx</code> uses an installed pnpm or downloads one, and pnpm then switches to the version which is pinned in the <code>packageManager</code> field of the <code>package.json</code>.</p>
+<p>If you call pnpm yourself, use <code>npx pnpm</code> too, for example <code>npx pnpm add PACKAGE-NAME</code>.</p>
+<p>Earlier versions of <code>make install</code> enabled <a href="https://github.com/nodejs/corepack">corepack</a>, which puts its own <code>pnpm</code> and <code>yarn</code> commands next to your Node.js installation.
+Mockup doesn't need corepack anymore.
+If you don't use it for other projects, you can remove these commands again with <code>corepack disable</code>.</p>
 <h2>Mockup overview</h2>
 <p>Mockup is a JavaScript UI library which provides widgets, apps, and functionality for the Plone Classic UI frontend.
 It is based on Patternslib, and provides its functionality through patterns.
@@ -455,10 +469,11 @@ But to resemble the CSS syntax, new patterns should instead separate each word w
 <ol>
 <li>
 <p>Run <code>make watch-plone</code>. You need buildout to have plone.staticresources checked out next to Mockup.
-Mockup will compile it's bundle directly into the <code>++plone++static</code> directory of plone.staticresources and update it when you change something in Mockup.</p>
+Mockup will compile it's bundle directly into the <code>++plone++static</code> directory of plone.staticresources and update it when you change something in Mockup.
+<code>make build-plone</code> builds the production bundle there once.</p>
 </li>
 <li>
-<p>Run <code>npx pnpm start:webpack</code>, go to the resource registry ( http://localhost:8080/Plone/@@resourceregistry-controlpanel ) and add the URL <code>http://localhost:8000/bundle.min.js</code> to the JavaScript input field of the plone bundle instead of the other URL <code>++plone++static/bundle-plone/bundle.min.js</code>.</p>
+<p>Run <code>make serve-webpack</code>, go to the resource registry ( http://localhost:8080/Plone/@@resourceregistry-controlpanel ) and add the URL <code>http://localhost:8000/bundle.min.js</code> to the JavaScript input field of the plone bundle instead of the other URL <code>++plone++static/bundle-plone/bundle.min.js</code>.</p>
 </li>
 </ol>
 <p>For more commands inspect Makefile and the script part of the package.json.</p>
@@ -485,22 +500,22 @@ No real browsers are involved, which make the tests run really fast.</p>
 </code></pre>
 <p>You can put some <code>debugger;</code> statements to the code to break the execution and investigate.</p>
 <h3>Developing external Packages</h3>
-<p>If you want to work on ony external package like Patternslib or any external Mockup pattern you can do so by linking those packages into the node_modules folder via <code>pnpm link</code>.</p>
+<p>If you want to work on ony external package like Patternslib or any external Mockup pattern you can do so by linking those packages into the node_modules folder via <code>npx pnpm link</code>.</p>
 <ol>
 <li>
 <p>Check out the external package you want to develop on.</p>
 </li>
 <li>
-<p>Make sure you have installed the dependencies in the development package (e.g. by running <code>pnpm install</code>). (TODO: verify that!)</p>
+<p>Make sure you have installed the dependencies in the development package (e.g. by running <code>npx pnpm install</code>). (TODO: verify that!)</p>
 </li>
 <li>
-<p>Run <code>pnpm link</code> in the external development package to register it with pnpm.</p>
+<p>Run <code>npx pnpm link</code> in the external development package to register it with pnpm.</p>
 </li>
 <li>
-<p>Run <code>pnpm link &quot;PACKAGE-NAME&quot;</code> in mockup to create the node_modules symlink.</p>
+<p>Run <code>npx pnpm link &quot;PACKAGE-NAME&quot;</code> in mockup to create the node_modules symlink.</p>
 </li>
 </ol>
-<p>After developing you might want to run <code>pnpm unlink &quot;PACKAGE-NAME&quot;</code> to unlink the development package.</p>
+<p>After developing you might want to run <code>npx pnpm unlink &quot;PACKAGE-NAME&quot;</code> to unlink the development package.</p>
 <p>For more information see:</p>
 <ul>
 <li>https://pnpm.io/cli/link</li>
@@ -616,7 +631,7 @@ Example: <code>git commit pnpm-lock.yaml -m &quot;pnpm install.&quot; -n</code>.
 <p>Please keep commits on the <code>pnpm-lock.yaml</code> file or any other auto-generated code seperate.</p>
 <p>Just commit them seperately with <code>git commit pnpm-lock.yaml -m &quot;pnpm install&quot; -n</code>.</p>
 <p>Keeping them seperate reduces the effort when merging or rebasing branches where a merge conflict can easily happen.
-In such cases you can just withdraw your changes on the <code>pnpm-lock.yaml</code> file, or remove those commits and reinstall with <code>pnpm install</code> at the end of a successful merge or rebase.</p>
+In such cases you can just withdraw your changes on the <code>pnpm-lock.yaml</code> file, or remove those commits and reinstall with <code>make install</code> at the end of a successful merge or rebase.</p>
 <hr>
 
       </main>
