@@ -272,6 +272,9 @@ importers:
       jquery:
         specifier: ^4.0.0
         version: 4.1.0
+      jquery-form:
+        specifier: 4.6.1
+        version: 4.6.1
       js-cookie:
         specifier: ^3.0.8
         version: 3.0.8
@@ -3779,6 +3782,9 @@ packages:
     resolution: {integrity: sha512-a13jW9JMuOIaYRMwijCBVb3j0aAGGsqHxHaYOfpHsUJofe7qJ9Tl8l05vR9nay4YNHX2WeorPgEmBtE4zM+Frw==}
     peerDependencies:
       jquery: ^4.0.0
+
+  jquery-form@4.6.1:
+    resolution: {integrity: sha512-PZm46bG4EuGF1LsXG/MOsFggISI+zww2oELr3ZsiY8CHFgJ+Fe8l+Uwe+mLXufDETltUaRtFpQPtopDvGFRAbA==}
 
   jquery-jcrop@0.9.15:
     resolution: {integrity: sha512-425X88jEoWojYPS5YhZciEW83z4J/TLPh9gvRfftroUBDr70Er58kerD1kY+cT/z8Ys5/VEkUZ9AA4tFwqgY+w==}
@@ -9531,6 +9537,10 @@ snapshots:
     dependencies:
       jquery: 4.1.0
       tree-element: 0.1.1
+
+  jquery-form@4.6.1:
+    dependencies:
+      jquery: 4.1.0
 
   jquery-jcrop@0.9.15: {}
 

@@ -245,6 +245,9 @@ export default Base.extend({
             // request failed, the message must not show up in a modal that
             // was opened since.
             var $modal = self.$modal;
+            // Load the jquery-form plugin ($.fn.ajaxSubmit) on demand — this is
+            // its only use in the modal, so it need not weigh on every page.
+            await import("jquery-form");
             $form.ajaxSubmit({
                 timeout: options.timeout,
                 data: extraData,
