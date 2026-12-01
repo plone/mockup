@@ -1,6 +1,6 @@
 import "./relateditems";
 import $ from "jquery";
-import sinon from "sinon";
+import nise from "nise";
 import registry from "@patternslib/patternslib/src/core/registry";
 import utils from "@patternslib/patternslib/src/core/utils";
 
@@ -257,7 +257,7 @@ describe("Related Items", function () {
     };
 
     beforeEach(function () {
-        this.server = sinon.fakeServer.create();
+        this.server = nise.fakeServer.create();
         this.server.autoRespond = true;
 
         function getQueryVariable(url, variable) {

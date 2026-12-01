@@ -192,24 +192,39 @@ In doubt, remove the node_modules directory and re-install.
 https://survivejs.com/webpack/optimizing/build-analysis/
 https://formidable.com/blog/2018/finding-webpack-duplicates-with-inspectpack-plugin/
 
+The following targets come from the Makefile of `@patternslib/dev`.
+
 Build the stats.json file:
 
 ```
-npx pnpm build:stats
+make stats.json
 ```
+
+The file is only built again when the `pnpm-lock.yaml` changes.
+To get new stats after you changed the code, delete the `stats.json` file first.
+The other targets build the file if it does not exist, so you can also call them directly.
 
 Check dependency tree and why which package was included:
 https://www.npmjs.com/package/whybundled
 
 ```
-npx whybundled stats.json
+make analyze-bundle-dependencies
 ```
 
-Visualize dependency tree and analyze bundle size:
+Visualize dependency tree and analyze bundle size as a treemap.
+This starts a local server and opens the report in the browser:
 https://www.npmjs.com/package/webpack-bundle-analyzer
 
 ```
-npx webpack-bundle-analyzer stats.json
+make analyze-bundle-treemap
+```
+
+Visualize the bundle size as a sunburst chart.
+This writes the file `stats.html` and opens it in the browser:
+https://github.com/jonamat/webpack-visualizer
+
+```
+make analyze-bundle-sunburst
 ```
 
 ### i18n message extraction

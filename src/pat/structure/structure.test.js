@@ -1,5 +1,5 @@
 import $ from "jquery";
-import sinon from "sinon";
+import nise from "nise";
 import registry from "@patternslib/patternslib/src/core/registry";
 import utils from "@patternslib/patternslib/src/core/utils";
 import Cookies from "js-cookie";
@@ -54,7 +54,7 @@ const mockFetch =
 ========================== */
 describe("AppView internals correctness", function () {
     beforeEach(function () {
-        this.server = sinon.fakeServer.create();
+        this.server = nise.fakeServer.create();
         this.server.autoRespond = true;
         this.server.autoRespondAfter = 0;
 
@@ -124,7 +124,7 @@ TEST: Structure
 ========================== */
 describe("Structure", function () {
     beforeEach(async function () {
-        this.server = sinon.fakeServer.create();
+        this.server = nise.fakeServer.create();
         this.server.autoRespond = true;
         this.server.autoRespondAfter = 0;
 
@@ -248,8 +248,8 @@ describe("Structure", function () {
             );
         });
 
-        sinon.stub(window, "history").value(stub_history);
-        sinon.stub(mockup_utils, "getWindow").callsFake(function () {
+        jest.spyOn(window, "history", "get").mockReturnValue(stub_history);
+        jest.spyOn(mockup_utils, "getWindow").mockImplementation(function () {
             return dummyWindow;
         });
 
@@ -301,7 +301,7 @@ describe("Structure", function () {
     afterEach(function () {
         extraDataJsonItem = null;
         this.server.restore();
-        sinon.restore();
+        jest.restoreAllMocks();
         document.body.innerHTML = "";
         structureUrlChangedPath = "";
         delete global.confirm;

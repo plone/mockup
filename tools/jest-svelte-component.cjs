@@ -31,12 +31,19 @@ module.exports = {
         return { code: cjs.code };
     },
 
-    getCacheKey(source, filename) {
+    getCacheKey(source, filename, options) {
+        // Include the compiler versions, this transformer's code and the Jest
+        // config. Otherwise Jest keeps serving code compiled by an old Svelte
+        // compiler after an update, which breaks against the new runtime.
         return require("crypto")
             .createHash("md5")
             .update(source)
             .update(filename)
             .update("svelte-component-v1")
+            .update(svelte.VERSION)
+            .update(babel.version)
+            .update(require("fs").readFileSync(__filename))
+            .update(options?.configString ?? "")
             .digest("hex");
     },
 };
