@@ -200,11 +200,11 @@ importers:
         specifier: 5.0.0
         version: 5.0.0
       '@patternslib/patternslib':
-        specifier: 9.11.1
-        version: 9.11.1
+        specifier: 9.12.0-alpha.5
+        version: 9.12.0-alpha.5
       '@plone/registry':
         specifier: ^3.2.0
-        version: 3.2.0(react@19.3.0)(supports-color@8.1.1)
+        version: 3.2.0(react@19.3.1)(supports-color@8.1.1)
       backbone:
         specifier: 1.6.1
         version: 1.6.1
@@ -317,6 +317,9 @@ importers:
       '@patternslib/dev':
         specifier: ^4.7.2
         version: 4.7.2(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(jiti@2.7.0)(js-yaml@4.3.2)(json5@2.2.3)(postcss@8.5.34)(supports-color@8.1.1)
+      babel-loader:
+        specifier: ^10.1.1
+        version: 10.1.1(@babel/core@8.1.4)(webpack@5.113.0)
       css.escape:
         specifier: ^1.5.1
         version: 1.5.1
@@ -1791,8 +1794,8 @@ packages:
   '@patternslib/pat-code-editor@5.0.0':
     resolution: {integrity: sha512-y8u5mZMIOOC2Xz4DTAIAj2YZbH3o8e3Q8bJcQUDeK+SLd+enfEnBNOLqplKapfIdXr1AEorNvBJByIgSZ4jl4A==}
 
-  '@patternslib/patternslib@9.11.1':
-    resolution: {integrity: sha512-TtiHlBVNij8yP2fbHwqN1Cq/Zi7fmNWcjn7TJ3uWiZ0JdVAo0LA0ZzPR/jRPsrbzlpAhgvY/e2unxyfw+BpBTw==}
+  '@patternslib/patternslib@9.12.0-alpha.5':
+    resolution: {integrity: sha512-/Nt+dIukRvZH6K0x4DPKYnxPAR9nIftXIBWJyDxxxKYc5h31w9t0OeTodQ6ipb/tCe14mxjYZN024RNznElegw==}
     engines: {node: '>=22'}
 
   '@peculiar/asn1-cms@2.11.1':
@@ -1906,8 +1909,8 @@ packages:
   '@sinonjs/fake-timers@15.5.0':
     resolution: {integrity: sha512-i7HpIYIsUmdSTQbtBjs2b3VqMgDsVDWfzVPV3MuUrXVqJNZmzFB8YJeM9SPms2bGg5zg7HvKH31sPS1WoLLRFg==}
 
-  '@stomp/stompjs@7.3.0':
-    resolution: {integrity: sha512-nKMLoFfJhrQAqkvvKd1vLq/cVBGCMwPRCD0LqW7UT1fecRx9C3GoKEIR2CYwVuErGeZu8w0kFkl2rlhPlqHVgQ==}
+  '@stomp/stompjs@7.5.0':
+    resolution: {integrity: sha512-xh3sdzEYH8M+krQGBOgj+U0BLBHd7ccTj8YM3mVxaULMTW/wx2QBWf448pilRiWZKjglhDmNILxM3W+j/Ch9uw==}
 
   '@sveltejs/acorn-typescript@1.0.13':
     resolution: {integrity: sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ==}
@@ -2423,8 +2426,8 @@ packages:
   brace-expansion@2.1.8:
     resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==}
 
-  brace-expansion@5.1.0:
-    resolution: {integrity: sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==}
+  brace-expansion@5.1.2:
+    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -2897,8 +2900,8 @@ packages:
     resolution: {integrity: sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==}
     engines: {node: '>= 4'}
 
-  dompurify@3.4.18:
-    resolution: {integrity: sha512-ofe3wI/uNm68HInABYFJYqQxRw1EaKAjNdrFVKqjUY+UZurvNd2L/HuQe097s/4RivWiZyP6tT7aoT8atjfhwg==}
+  dompurify@3.5.0:
+    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
 
   domutils@2.8.0:
     resolution: {integrity: sha512-w96Cjofp72M5IIhpjgobBimYEfoPjx1Vx0BSX9P30WBdZW2WIKU0T1Bd0kz2eNZ9ikjKgHbEyKx8BB6H1L3h3A==}
@@ -3358,9 +3361,6 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  highlight.js@10.7.3:
-    resolution: {integrity: sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A==}
-
   highlight.js@11.12.0:
     resolution: {integrity: sha512-nbfWpyRMcMrPMmDwJB+dhX/eiaPKtc2RB+0QZskqJ3WjRA/FDS0e9hZrx8EC/lbEv8gXy98FcDbNa/dspAaJMg==}
     engines: {node: '>=12.0.0'}
@@ -3445,9 +3445,6 @@ packages:
   ignore@5.3.2:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
-
-  imagesloaded@4.1.4:
-    resolution: {integrity: sha512-ltiBVcYpc/TYTF5nolkMNsnREHW+ICvfQ3Yla2Sgr71YFwQ86bDwV9hgpFhFtrGPuwEx5+LqOHIrdXBdoWwwsA==}
 
   immutable@5.2.1:
     resolution: {integrity: sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==}
@@ -3897,8 +3894,8 @@ packages:
   linkify-it@5.0.2:
     resolution: {integrity: sha512-ONTm2jCMAVZjgQa/Fy1kScXsuOoF5NPTsoFBdE1KVIZ2vAh/r9+Bqo+0jINCBYnavTPQZz38QzFTme79ENoN3Q==}
 
-  liquidjs@10.30.1:
-    resolution: {integrity: sha512-P1Iz14WUHZdfbOYwHOIhtl/iAWIOYk1ks5l9rPZlDM6vZo+6BLeYIuWHAPkIz+U8Mm8HKZKITIrjX7DQJO2fqA==}
+  liquidjs@10.31.0:
+    resolution: {integrity: sha512-6yfvjC3XjxwKDeT/nrHXNlz2bO62RM+bHtbadf4f3o1nGkCQbBfWKh8rg1WIPfc59Te4BJOpY337GvmfaizeHA==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -3980,9 +3977,9 @@ packages:
     resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
     hasBin: true
 
-  marked@15.0.12:
-    resolution: {integrity: sha512-8dD6FusOQSrpv9Z1rdNMdlSgQOIP880DHqnohobOmYLElGEqAL/JvxvuxZO16r4HtjTlfPRDC1hbvxC9dPN2nA==}
-    engines: {node: '>= 18'}
+  marked@18.3.0:
+    resolution: {integrity: sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   masonry-layout@4.2.2:
@@ -4120,8 +4117,8 @@ packages:
     resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
     engines: {node: '>=16 || 14 >=14.17'}
 
-  moment-timezone@0.6.4:
-    resolution: {integrity: sha512-JHUK8Mgheach4uMQmIV/pIfrv0ubPiDCPPqc7Mi604je1UblP6Gbm+FfV+Oh88KP03rZqGCZG3t0wmpfdlDv+w==}
+  moment-timezone@0.6.6:
+    resolution: {integrity: sha512-LF5AAYsMduXFW2ungr/D9JqNq9ykZyhWgYG6wFtdGZW5ZlBDTBgTUFqW8EC7Fa+Dvs3IMZxlWkSR09sW2D/+0w==}
 
   moment@2.31.0:
     resolution: {integrity: sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==}
@@ -4488,11 +4485,6 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@2.8.8:
-    resolution: {integrity: sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==}
-    engines: {node: '>=10.13.0'}
-    hasBin: true
-
   prettier@3.10.1:
     resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
     engines: {node: '>=14'}
@@ -4582,8 +4574,8 @@ packages:
   react-is@19.3.1:
     resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
-  react@19.3.0:
-    resolution: {integrity: sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   read-package-json-fast@6.0.0:
@@ -4822,6 +4814,9 @@ packages:
   signal-exit@4.1.0:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
+
+  signal-polyfill@0.2.3:
+    resolution: {integrity: sha512-9lnybFqkhtuH5xJ0IoRMs+k0HhiNEHAqcedRL2gKGI9bLyPWqlhrNSXTi8PRTwx5XiMktQh954gR5q3dBimwXA==}
 
   simple-html-tokenizer@0.1.1:
     resolution: {integrity: sha512-Mc/gH3RvlKvB/gkp9XwgDKEWrSYyefIJPGG8Jk1suZms/rISdUuVEMx5O1WBnTWaScvxXDvGJrZQWblUmQHjkQ==}
@@ -5586,7 +5581,7 @@ snapshots:
       iso-639-1: 3.1.7
       js-yaml: 4.3.2
       kleur: 4.1.5
-      liquidjs: 10.30.1
+      liquidjs: 10.31.0
       luxon: 3.7.2
       markdown-it: 14.3.3
       minimist: 1.2.8
@@ -7296,7 +7291,7 @@ snapshots:
       codejar-linenumbers: 1.0.1(codejar@4.3.0)
       highlight.js: 11.12.0
 
-  '@patternslib/patternslib@9.11.1':
+  '@patternslib/patternslib@9.12.0-alpha.5':
     dependencies:
       '@fullcalendar/adaptive': 5.11.5
       '@fullcalendar/core': 5.11.5
@@ -7305,24 +7300,24 @@ snapshots:
       '@fullcalendar/list': 5.11.5
       '@fullcalendar/luxon2': 5.11.5(luxon@3.7.2)
       '@fullcalendar/timegrid': 5.11.5
-      '@stomp/stompjs': 7.3.0
-      dompurify: 3.4.18
-      highlight.js: 10.7.3
-      imagesloaded: 4.1.4
+      '@stomp/stompjs': 7.5.0
+      dompurify: 3.5.0
+      highlight.js: 11.12.0
       jquery: 3.7.1
       jquery-jcrop: 0.9.15
       luxon: 3.7.2
-      marked: 15.0.12
+      marked: 18.3.0
       masonry-layout: 4.2.2
       moment: 2.31.0
-      moment-timezone: 0.6.4
+      moment-timezone: 0.6.6
       photoswipe: 4.1.3
       pikaday: 1.8.2
-      prettier: 2.8.8
+      prettier: 3.10.1
       screenfull: 6.0.2
       select2: 3.5.1
       showdown: 2.1.0
       showdown-prettify: 1.3.0
+      signal-polyfill: 0.2.3
       spectrum-colorpicker: 1.8.1
       tippy.js: 6.3.7
 
@@ -7427,7 +7422,7 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
-  '@plone/registry@3.2.0(react@19.3.0)(supports-color@8.1.1)':
+  '@plone/registry@3.2.0(react@19.3.1)(supports-color@8.1.1)':
     dependencies:
       auto-config-loader: 1.7.8
       crypto-random-string: 3.2.0
@@ -7435,7 +7430,7 @@ snapshots:
       deepmerge: 4.3.1
       dependency-graph: 0.10.0
       glob: 14.0.7
-      react: 19.3.0
+      react: 19.3.1
       tmp: 0.2.6
     transitivePeerDependencies:
       - supports-color
@@ -7488,7 +7483,7 @@ snapshots:
     dependencies:
       '@sinonjs/commons': 3.0.1
 
-  '@stomp/stompjs@7.3.0': {}
+  '@stomp/stompjs@7.5.0': {}
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
     dependencies:
@@ -8010,7 +8005,7 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
 
-  brace-expansion@5.1.0:
+  brace-expansion@5.1.2:
     dependencies:
       balanced-match: 4.0.4
 
@@ -8471,7 +8466,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.4.18:
+  dompurify@3.5.0:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -8952,8 +8947,6 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  highlight.js@10.7.3: {}
-
   highlight.js@11.12.0: {}
 
   hookified@1.15.1: {}
@@ -9056,10 +9049,6 @@ snapshots:
       harmony-reflect: 1.6.2
 
   ignore@5.3.2: {}
-
-  imagesloaded@4.1.4:
-    dependencies:
-      ev-emitter: 1.1.1
 
   immutable@5.2.1: {}
 
@@ -9653,7 +9642,7 @@ snapshots:
     dependencies:
       uc.micro: 2.1.0
 
-  liquidjs@10.30.1:
+  liquidjs@10.31.0:
     dependencies:
       commander: 10.0.1
 
@@ -9730,7 +9719,7 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  marked@15.0.12: {}
+  marked@18.3.0: {}
 
   masonry-layout@4.2.2:
     dependencies:
@@ -9791,12 +9780,12 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.2
 
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.0
+      brace-expansion: 5.1.2
 
   minimatch@9.0.9:
     dependencies:
@@ -9815,7 +9804,7 @@ snapshots:
 
   minipass@7.1.3: {}
 
-  moment-timezone@0.6.4:
+  moment-timezone@0.6.6:
     dependencies:
       moment: 2.31.0
 
@@ -10171,8 +10160,6 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@2.8.8: {}
-
   prettier@3.10.1: {}
 
   pretty-format@30.5.1:
@@ -10254,7 +10241,7 @@ snapshots:
 
   react-is@19.3.1: {}
 
-  react@19.3.0: {}
+  react@19.3.1: {}
 
   read-package-json-fast@6.0.0:
     dependencies:
@@ -10518,6 +10505,8 @@ snapshots:
   signal-exit@3.0.7: {}
 
   signal-exit@4.1.0: {}
+
+  signal-polyfill@0.2.3: {}
 
   simple-html-tokenizer@0.1.1: {}
 

@@ -956,6 +956,9 @@ describe("Modal", function () {
 
             instance.hide();
             expect(is_open(instance)).toEqual(false);
+            // The removed form's pattern is destroyed asynchronously by the
+            // Patternslib lifecycle MutationObserver.
+            await utils.timeout(1);
             const ev = new Event("beforeunload", { cancelable: true });
             window.dispatchEvent(ev);
             expect(ev.defaultPrevented).toEqual(false);

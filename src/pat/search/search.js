@@ -1,12 +1,17 @@
 // Plone extended search.
-import Base from "@patternslib/patternslib/src/core/base";
+import { BasePattern } from "@patternslib/patternslib/src/core/basepattern";
+import registry from "@patternslib/patternslib/src/core/registry";
 import utils from "../../core/utils";
 import patUtils from "@patternslib/patternslib/src/core/utils";
 
-export default Base.extend({
-    name: "search",
-    trigger: ".pat-search",
-    init: function () {
+class Pattern extends BasePattern {
+    static name = "search";
+    static trigger = ".pat-search";
+
+    init() {
+        // Some of the elements are outside of the pattern element, e.g. the
+        // window. All listeners are scoped to this instance and removed when
+        // the pattern is destroyed.
         const loading = new utils.Loading();
 
         // Cache DOM references
@@ -28,8 +33,8 @@ export default Base.extend({
             // any key managed by the form to avoid duplicates
             const params = new URLSearchParams(
                 [...new URLSearchParams(window.location.search)].filter(
-                    ([key]) => key !== "ajax_load" && !formParams.has(key)
-                )
+                    ([key]) => key !== "ajax_load" && !formParams.has(key),
+                ),
             );
             formParams.forEach((value, key) => params.append(key, value));
             return params.toString();
@@ -37,7 +42,7 @@ export default Base.extend({
 
         /* handle history */
         if (window.history?.pushState) {
-            window.addEventListener("popstate", () => {
+            this.add_event_listener(window, "popstate", "popstate", () => {
                 /* we're just going to cheat and reload the page so
                    we aren't keep moving around state here..
                    Here, I'm lazy, we're not using react here... */
@@ -105,25 +110,26 @@ export default Base.extend({
         updateSortingState(
             defaultSort
                 ? sortingContainer.querySelector(`a[data-sort=${defaultSort}]`)
-                : null
+                : null,
         );
 
         /* sorting */
         sortingLinks.forEach((a) => {
-            a.addEventListener("click", (e) => {
+            this.add_event_listener(a, "click", "sort", (e) => {
                 e.preventDefault();
                 updateSortingState(e.currentTarget);
                 const sort = e.currentTarget.getAttribute("data-sort");
                 const order = e.currentTarget.getAttribute("data-order");
                 if (sortOnEl) sortOnEl.value = sort ?? "";
-                if (sortOrderEl) sortOrderEl.value = sort && order === "reverse" ? "reverse" : "";
+                if (sortOrderEl)
+                    sortOrderEl.value = sort && order === "reverse" ? "reverse" : "";
                 search();
             });
         });
 
         /* form submission */
         document.querySelectorAll(".searchPage").forEach((form) => {
-            form.addEventListener("submit", (e) => {
+            this.add_event_listener(form, "submit", "submit", (e) => {
                 e.preventDefault();
                 setBatchStart("0");
                 search();
@@ -131,7 +137,7 @@ export default Base.extend({
         });
 
         /* filters */
-        filterBtn?.addEventListener("click", (e) => {
+        this.add_event_listener(filterBtn, "click", "filter-toggle", (e) => {
             e.preventDefault();
             filter.classList.toggle("activated");
             if (advSearchInput) {
@@ -141,25 +147,25 @@ export default Base.extend({
             }
         });
 
-        ctSelectAll?.addEventListener("change", () => {
+        this.add_event_listener(ctSelectAll, "change", "select-all", () => {
             selectAllContainer?.querySelectorAll("input").forEach((input) => {
                 input.checked = ctSelectAll.checked;
             });
         });
 
         filter?.querySelectorAll("input").forEach((input) => {
-            input.addEventListener("change", () => {
+            this.add_event_listener(input, "change", "filter", () => {
                 setBatchStart("0");
                 searchDelayed();
             });
         });
 
         /* pagination */
-        searchform?.addEventListener("click", (e) => {
+        this.add_event_listener(searchform, "click", "pagination", (e) => {
             const link = e.target.closest(".pagination a");
             if (!link) return;
             const b_start = new URLSearchParams(link.getAttribute("href")).get(
-                "b_start:int"
+                "b_start:int",
             );
             if (!b_start) {
                 // not plone pagination
@@ -169,5 +175,10 @@ export default Base.extend({
             setBatchStart(b_start);
             search();
         });
-    },
-});
+    }
+}
+
+registry.register(Pattern);
+
+export default Pattern;
+export { Pattern };

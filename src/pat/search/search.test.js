@@ -1,4 +1,5 @@
-import "./search";
+import Pattern from "./search";
+import events from "@patternslib/patternslib/src/core/events";
 import registry from "@patternslib/patternslib/src/core/registry";
 import utils from "@patternslib/patternslib/src/core/utils";
 
@@ -142,10 +143,64 @@ describe("Search", function () {
 
         expect(document.querySelectorAll(".pat-search").length).toEqual(1);
         expect(
-            document.querySelectorAll(".pat-search input[name='SearchableText']").length
+            document.querySelectorAll(".pat-search input[name='SearchableText']").length,
         ).toEqual(1);
         expect(document.querySelector("#search-results .alert").textContent).toEqual(
-            "Nothing found."
+            "Nothing found.",
         );
+    });
+
+    describe("lifecycle", function () {
+        let fetch_spy;
+
+        beforeEach(function () {
+            // jsdom has no fetch.
+            fetch_spy = global.fetch = jest.fn(() => new Promise(() => {}));
+        });
+
+        afterEach(function () {
+            delete global.fetch;
+            jest.restoreAllMocks();
+        });
+
+        async function init_pattern() {
+            const pattern = new Pattern(document.querySelector(".pat-search"));
+            await events.await_pattern_init(pattern);
+            return pattern;
+        }
+
+        function submit_search() {
+            document
+                .querySelector("#searchform")
+                .dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+
+        it("searches on submit", async function () {
+            document.querySelector("#searchform").classList.add("searchPage");
+            await init_pattern();
+            submit_search();
+            expect(fetch_spy).toHaveBeenCalledTimes(1);
+            expect(fetch_spy.mock.calls[0][0]).toContain("ajax_load=1");
+        });
+
+        it("removes its listeners on destroy", async function () {
+            document.querySelector("#searchform").classList.add("searchPage");
+            const pattern = await init_pattern();
+            const spy_remove = jest.spyOn(window, "removeEventListener");
+            pattern.destroy();
+            expect(spy_remove.mock.calls.map((call) => call[0])).toContain("popstate");
+
+            submit_search();
+            document.querySelector("#sorting-options a").click();
+            expect(fetch_spy).not.toHaveBeenCalled();
+        });
+
+        it("is destroyed when its element is removed from the document", async function () {
+            const pattern = await init_pattern();
+            document.querySelector(".pat-search").remove();
+            // The lifecycle MutationObserver destroys the pattern asynchronously.
+            await utils.timeout(1);
+            expect(pattern.destroyed).toBe(true);
+        });
     });
 });

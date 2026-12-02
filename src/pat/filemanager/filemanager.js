@@ -124,10 +124,16 @@ class Pattern extends BasePattern {
         // svelte is imported here, not at module level — a static import would
         // pull the whole svelte runtime into the eager patterns chunk on every
         // page.
-        const [{ mount }, { default: App }] = await Promise.all([
+        const [{ mount, unmount }, { default: App }] = await Promise.all([
             import("svelte"),
             import("./src/App.svelte"),
         ]);
+        // destroy() needs unmount, but svelte is only imported lazily here.
+        this._svelte_unmount = unmount;
+        // The pattern can be destroyed while the imports above are pending.
+        if (this.destroyed) {
+            return;
+        }
 
         this.component = mount(App, {
             target: this.el,
@@ -137,6 +143,19 @@ class Pattern extends BasePattern {
                 portalUrl,
             },
         });
+    }
+
+    destroy() {
+        if (this.destroyed) {
+            return;
+        }
+        super.destroy();
+        // Unmount the Svelte app so that its effects and requests stop. Also
+        // called automatically when the element is removed from the document.
+        if (this.component) {
+            this._svelte_unmount?.(this.component);
+            this.component = null;
+        }
     }
 }
 
