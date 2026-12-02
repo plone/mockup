@@ -240,6 +240,20 @@ module.exports = () => {
         config.devServer.allowedHosts = ['localhost', 'plone.lan'];
         config.devServer.port = "8000";
         config.devServer.static.directory = path.resolve(__dirname, "./_site/");
+        config.devServer.client = {
+            ...config.devServer.client,
+            overlay: {
+                // Avoid ResizeObserver loop notifications in the error overlay.
+                // Chrome does not log them, so warn in the console instead.
+                runtimeErrors: (error) => {
+                    if (/ResizeObserver loop/.test(error?.message)) {
+                        console.warn(error.message);
+                        return false;
+                    }
+                    return true;
+                },
+            },
+        };
     }
 
     if (process.env.DEPLOYMENT === "docs") {
