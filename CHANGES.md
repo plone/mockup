@@ -1,5 +1,833 @@
 # Changelog
 
+## [5.7.0-alpha.4](https://github.com/plone/mockup/compare/5.7.0-alpha.3...5.7.0-alpha.4) (2026-12-02)
+
+### Features
+
+- **pat-contentbrowser:** show the workflow state of an item as a colored dot ([11f90a7](https://github.com/plone/mockup/commit/11f90a7778623fe5ea073c416f30bd90df4646dc))
+
+    Items which are not published get a dot in the color of their workflow state.
+    In the item list the dot is at the end of the row, in the preview and on the
+    selected items it is in front of the text. The tooltip and the accessible
+    name of the dot contain the translated id of the state.
+
+    The color comes from the theme variable `--plone-state-<review_state>`.
+    States without such a variable get a neutral ring. Items also get the CSS
+    class `state-<review_state>`.
+
+    The new option `unmarkedReviewStates` lists the states without a dot. The
+    default is `["published", "external"]`.
+
+    Refs #1664
+
+    closes [#1664](https://github.com/plone/mockup/issues/1664)
+
+### Bug Fixes
+
+- **bundle:** let Svelte inject the component styles for reproducible builds ([66f80b6](https://github.com/plone/mockup/commit/66f80b610d2ff1095520fd29c2598cc4d819e6c4))
+
+    With emitCss, svelte-loader imports the styles of a component as a
+    virtual module which is named after the absolute path of the file and
+    a counter in compile order. Both end up in the ids of the content
+    browser chunks, so the bundle differed between machines and even
+    between two builds in the same directory.
+
+    Svelte now injects the styles itself, as the development build already
+    does. The style elements are appended to the head instead of inserted
+    at its beginning, the computed styles of the content browser stay the
+    same.
+
+- **bundle:** use relative config.entry path to ensure reproducable builds on different machines. ([c5813ab](https://github.com/plone/mockup/commit/c5813ab436443f2bd29e5bc3fb54e3ddd5dbb6fb))
+- **core:** don't use error pages as icons and retry failed icon loads ([ff5e30f](https://github.com/plone/mockup/commit/ff5e30fa28117b9532e717210473acb8a9799b49))
+
+    resolveIcon used any answer of @@iconresolver as the icon, also the body
+    of an error or login page. An icon now needs a successful response with
+    SVG markup.
+
+    A network error, timeout or server error was cached as an empty icon
+    for the rest of the page. Such an icon is now loaded again by the next
+    call. Icons which are found or do not exist stay cached.
+
+- **jest:** Invalidate the Svelte transformer cache on compiler updates. ([aafe4fc](https://github.com/plone/mockup/commit/aafe4fcbb012d2ccbdb556d5982500d0851624a8))
+
+    The cache keys of the Jest Svelte transformers only included the source
+    and file name. After updating Svelte, Jest kept serving components
+    compiled by the old compiler, which failed against the new runtime with
+    errors like "Cannot read properties of undefined (reading 'call')".
+
+    The cache keys now also include the Svelte and Babel versions, the
+    transformer code and the Jest config.
+
+- **pat-backdrop:** do not add listeners on repeated init, add destroy ([92c7622](https://github.com/plone/mockup/commit/92c7622162a9df82fc951f0a3327d4348ecfbb0f))
+
+    Every init() call added another document keydown and backdrop click
+    handler. The modal creates a new backdrop on every show, and
+    utils.Loading called init() again on every show(), so the handlers
+    piled up. The handlers now use a per-instance event namespace and are
+    replaced on init(). The new destroy() removes them.
+
+    utils.Loading.show() no longer re-initializes the backdrop. It set
+    closeOnClick and closeOnEsc as properties on the backdrop instance,
+    which nothing read. The closable argument stays and still has no effect.
+
+- **pat-contentbrowser:** browse and upload on physical paths only ([21a47b4](https://github.com/plone/mockup/commit/21a47b4d0dccef1ffc63435138a5656663ab3492))
+
+    The current path was a physical path on the home level and a path
+    relative to the navigation root of the vocabulary after a click. Every
+    place which needed it had to guess which of the two it got: the upload
+    URL named the site twice on the home level and ended in a 404, and a
+    folder with the id of the site could not be opened.
+
+    The browser now keeps physical paths only. Every vocabulary request asks
+    for getPath, which plone.app.content delivers next to the relative path.
+    The upload goes to the URL the vocabulary tells for the folder which is
+    shown; rootUrl with the path below rootPath is the fallback. So a
+    rootPath below the site uploads into the right folder too.
+
+    Vocabularies which do not deliver getPath keep the former guess, now in
+    one place.
+
+- **pat-contentbrowser:** clean up on destroy and guard against a removed target ([5e35b63](https://github.com/plone/mockup/commit/5e35b631602ae081604056eb8b98912d0de34dee))
+
+    When a JS framework host unmounts the content browser after a selection, the
+    Svelte app kept running and writing selection state into an input that had
+    already been removed.
+
+    - destroy() now unmounts the Svelte app (so its reactive effects stop) and
+      removes the browser node
+    - setNodeValue() bails out when the target input node is gone
+
+- **pat-contentbrowser:** destroy Sortable on unmount ([768a72a](https://github.com/plone/mockup/commit/768a72ae12ecdb8ae41517a649cc9515594126ea))
+
+    Adds tests for the dragged order of the selection.
+
+- **pat-contentbrowser:** do not duplicate the search results ([51b3b87](https://github.com/plone/mockup/commit/51b3b87decfacf11b1caecb78433102ca2ecab2d))
+
+    In search mode the items were listed twice after the browser was closed
+    and opened again, and once more with each further time. The store
+    appended every result with the same search term as the next batch, also
+    the first page loaded again.
+
+    The first page now always replaces the list, and only the batch which
+    follows the loaded ones is appended. Closing the browser no longer loads
+    the search results again, and a search for the unchanged term does not
+    ask the server.
+
+    Fixes #1683
+
+    closes [#1683](https://github.com/plone/mockup/issues/1683)
+
+- **pat-contentbrowser:** don't fire change while rendering the initial selection ([2ae9d77](https://github.com/plone/mockup/commit/2ae9d77675dd595566ea14c021b83a56afd4d096))
+
+    The selected-items effect wrote the initial value back to the input on mount
+    and dispatched a change event for it, so pat-formunloadalert marked every
+    untouched form with a content browser field as edited and warned when
+    leaving the page.
+
+    Only write and dispatch when the value actually differs.
+
+- **pat-contentbrowser:** don't mount a widget destroyed or removed while it loads ([2369eab](https://github.com/plone/mockup/commit/2369eabd302cf61bddf490dcd4d35b9b374c1fad))
+
+    A JS framework host can unmount a reference widget while its pattern
+    still awaits the lazy imports, or while the selected items still load.
+    init() then mounted the app beside an input that was gone, and the
+    selected items wrote into a destroyed component.
+
+    - init() stops after the imports when the pattern was destroyed or its
+      input is no longer in the document
+    - init() releases the input when the pattern was destroyed before init()
+      ran, or when its input was removed while it loads, so that a new
+      instance can mount on it
+    - SelectedItems stops after loading the selection when it was destroyed
+      meanwhile, and unmounts the item components it mounted
+    - destroy() shows the input again
+
+- **pat-contentbrowser:** fit the browser into a narrow window ([ebfb976](https://github.com/plone/mockup/commit/ebfb976eafc6824a1b726fbda82805e5d06647b7))
+
+    The sheet kept a minimum width of 450px and the upload form one of 540px,
+    so a phone clipped their left part: the search field, the item icons and
+    the start of each title. The sheet now ends at the window's bottom edge
+    instead of at 100vh, which reaches below a phone browser's toolbar.
+
+- **pat-contentbrowser:** keep a dragged order when items are added or removed ([0618053](https://github.com/plone/mockup/commit/06180530d9c5320fb76c81cdfcfbb1e801d04ed0))
+
+    Dragging a selected item only moved its node and wrote the new order to
+    the input; the selectedItems store kept the old one. The next add or
+    remove wrote the store's order back, so the reorder was lost while the
+    list still showed it.
+
+    Put the dragged node back and reorder the store instead, and let Svelte
+    move it. Create the Sortable instance once instead of on every change.
+
+- **pat-contentbrowser:** keep unresolved icons from widening a column ([cfa41a7](https://github.com/plone/mockup/commit/cfa41a78f1a42a5949ea4a1e725205656d54b3b0))
+
+    Opening a folder on an iPhone scrolled the columns past their end: the
+    sheet looked empty until you swiped back.
+
+    An icon which is not resolved yet is an empty <svg> of 300x150px. In the
+    toolbar of a new column it sticks out of the 320px column, and the
+    browser scrolls to the end just then. Measured in Safari on an iPhone 17
+    simulator, the scroll width is 976 instead of 639 at that moment. Safari
+    scrolls to 576 and stays there when the icons arrive and the maximum
+    drops to 239. Chromium ends at the maximum.
+
+    Unresolved icons now have a size of 1em. Resolved icons carry a viewBox
+    and are not touched.
+
+- **pat-contentbrowser:** make the browser usable from the keyboard ([daf1464](https://github.com/plone/mockup/commit/daf14641797d21c7777e6fdac815e9a69b49bf72))
+
+    - A content item swallowed every key, Tab included, so the focus could
+      not leave the list. It now only answers the keys it handles.
+    - Each column is one tab stop, its current or first item, instead of a
+      positive tabindex per item.
+    - The upload and home buttons fired on any keydown, Tab included. They
+      act on activation only.
+    - Opening the upload form moves the focus to its Browse button.
+    - Escape closes the browser from anywhere inside it, and the closed
+      browser hands the focus back to the button that opened it.
+
+- **pat-contentbrowser:** replace a single selection with an upload in one change ([57d9550](https://github.com/plone/mockup/commit/57d9550934d2f312fec3f014ebd8a552b4f96429))
+
+    With maximumSelectionSize 1 an upload emptied the selection first, which
+    fired a change without a value: a host read it as the item being removed.
+    The upload now replaces the selection in a single change.
+
+- **pat-contentbrowser:** scroll to the preview once it is rendered ([1d3b446](https://github.com/plone/mockup/commit/1d3b446f0b084c61b30dee261183f03b75093ee2))
+
+    Clicking an item scrolled to the right before its preview column existed,
+    so with the columns filling the window - on a phone from the first folder
+    on - the preview and its select button stayed past the window edge.
+
+- **pat-contentbrowser:** scroll to the upload form once it is rendered ([3050396](https://github.com/plone/mockup/commit/305039633edda75d492b42794e0a648be6abdcd1))
+
+    upload() scrolled to the right before the upload column existed, so in
+    deep folders the column stayed clipped past the window edge.
+
+- **pat-filemanager:** Unmount the app when the pattern is destroyed. ([391ca4b](https://github.com/plone/mockup/commit/391ca4b839a6da2964b7f523476601942dd6d0a4))
+
+    The pattern had no destroy method, so its Svelte app kept running after the
+    pattern was destroyed, e.g. automatically by BasePattern when the element
+    is removed from the document. Unmount it on destroy, and do not mount it
+    if the pattern was destroyed while the app was loading.
+
+- **pat-formunloadalert:** ask again after a failed submit in a modal ([dec2fd4](https://github.com/plone/mockup/commit/dec2fd4c6c8adcf339e4e54a55ed712691c9706e))
+
+    A submit sets the form as saved, so that the following page change or
+    modal close does not ask. When the submit in a modal failed, nothing
+    was saved, but closing the modal discarded the changes without asking.
+
+    pat-plone-modal now dispatches a plone-modal-submit-failed event on the
+    form when the submit fails, and pat-formunloadalert guards the form
+    again.
+
+    Ref: ADR 0007
+
+- **pat-formunloadalert:** ask before closing a modal with unsaved changes ([ff92164](https://github.com/plone/mockup/commit/ff92164b4083092ae52eaf1111db44759b79ba3c))
+
+    The pattern looked for a parent .plone-modal, which pat-plone-modal no
+    longer renders. So it never asked when a modal with a changed form was
+    closed. Its beforeunload handler also stayed after the modal was
+    closed, and leaving the page still asked to discard the changes.
+
+    pat-plone-modal now dispatches a cancelable plone-modal-before-hide
+    event on the modal element before it hides. pat-formunloadalert listens
+    to it and keeps the modal open if the user does not confirm. Its
+    beforeunload handler removes itself once the form is not in the
+    document anymore.
+
+    Ref: ADR 0007
+
+- **pat-modal:** do not use the buttons of a multi widget on enter ([dd00698](https://github.com/plone/mockup/commit/dd006988b5a4cc12cb724e056dfc162bf2986b84))
+
+    On enter in a form field, the modal clicks the first submit button of
+    the form. In a form with a multi widget, like the edit form of a
+    registry record with a list or dict value, that was the add button of
+    the multi widget, which comes before the buttons of the form. Enter
+    added a row instead of saving the form.
+
+    Enter now clicks the first submit button outside of the buttons of a
+    multi widget. If the form has no other submit button, it still clicks
+    the first one of the multi widget.
+
+- **pat-modal:** only place submit buttons in the footer ([b988a2f](https://github.com/plone/mockup/commit/b988a2f17b488528798ad82e7d29bc18a2a10b3e))
+
+    The default of the buttons option selected all buttons of the
+    formControls, also those of the type button or reset. The modal moved
+    them to its footer and submitted the form on a click, which closed the
+    modal.
+
+    Only submit buttons are selected now: input[type="submit"] and buttons
+    which are not of the type button or reset. pat-registry, which sets its
+    own buttons selector, uses the same restriction.
+
+    Ref: ADR 0004
+
+- **pat-modal:** submit with a submit button on enter ([a93c7cd](https://github.com/plone/mockup/commit/a93c7cdac5fa917e5b5d0fda120c9b3947f149f0))
+
+    On enter in a form field, the modal clicks the first submit button of
+    the form. The selector for buttons without a type was button:not(type),
+    which matches all buttons, as no button is a "type" element. Enter
+    clicked the first button of the form, also one of the type button or
+    reset.
+
+    The selector is now button:not([type]).
+
+- **pat-navigationmarker:** Update every instance on navigation and remove the listener on destroy. ([5ec3d77](https://github.com/plone/mockup/commit/5ec3d7759acf48461c1184e6d7e132b40233a5a7))
+
+    All instances registered the navigate listener under the same id, so each
+    one replaced the listener of the previous one. Only the last instance on a
+    page updated its marks after an ajax or history navigation. The listener
+    was also never removed.
+
+    Register the listener with the instance scoped add_event_listener from
+    BasePattern, which also removes it when the pattern is destroyed.
+
+- **pat-plone-modal:** accept window function names for onTimeout and onError ([609ac65](https://github.com/plone/mockup/commit/609ac650aa587c562b6fbe8e2eda007b922f36a3))
+
+    The README documents that onError can be the name of a function at
+    window level, which is the only way to set it in a JSON configuration.
+    That worked only for a form submit. For loading a link or an ajax
+    modal, and for onTimeout everywhere, a string was called directly and
+    threw a TypeError, so neither the handler ran nor was the error event
+    emitted.
+
+    All of them go through callHandler now, which looks up a string at
+    window level.
+
+- **pat-plone-modal:** close only the topmost modal on ESC or backdrop click ([9d75878](https://github.com/plone/mockup/commit/9d758786ff9faefdafbdf0e759871c7619baf356))
+
+    With stacked modals on the same backdrop element, one ESC or one
+    backdrop click closed all of them. All modals listened to the hidden
+    event of the shared backdrop element.
+
+    The modal now handles ESC and backdrop clicks itself and only closes
+    the topmost open modal. Its backdrop only draws. The options
+    backdropOptions.closeOnEsc and closeOnClick keep their meaning.
+
+    The ESC and resize listeners are bound per modal when it is shown and
+    removed when it is hidden, so opening and closing modals no longer
+    adds listeners. The old ESC handler compared the key with "Esc" and
+    never fired.
+
+    pat-backdrop no longer uses jQuery for its listeners. Its ESC listener
+    on the document is registered with Patternslib's add_event_listener
+    and checks e.key === "Escape". Its click listener is a plain listener
+    removed with an AbortController, so it does not keep the backdrop
+    element alive. jQuery-triggered keydown events do not reach these
+    listeners anymore.
+
+    Ref: ADR 0006
+
+- **pat-plone-modal:** close the modal when loading it fails ([1a5f26b](https://github.com/plone/mockup/commit/1a5f26b1132524cf2554185a5b35af91da7c187a))
+
+    When an ajax modal failed to load and actionOptions.onError or onTimeout
+    was set, the modal was never closed. It stayed on the list of open
+    modals and its backdrop stayed visible until the page was reloaded.
+    Now the modal is closed in every error case.
+
+- **pat-plone-modal:** count a loading modal as open ([2391e36](https://github.com/plone/mockup/commit/2391e3675e575314c94ffba60abebde653ea50f8))
+
+    When a modal opened a second, ajax-loaded modal, ESC during loading
+    closed the modal below, and its hide removed the shared backdrop and
+    the spinner of the loading modal. A modal now counts as open from the
+    start of show(), so ESC does nothing while the topmost modal loads, and
+    a modal below keeps the shared backdrop when it is hidden.
+
+    The ESC and resize listeners on document and window are now registered
+    with Patternslib's add_event_listener under per-instance ids instead of
+    jQuery namespaces. Registering the same id replaces the old listener,
+    so they are also bound only once if a modal is shown again without
+    being hidden.
+
+    Ref: ADR 0006
+
+- **pat-plone-modal:** Do not close the modal on inside clicks with loadLinksWithinModal: false. ([395d596](https://github.com/plone/mockup/commit/395d59626264cff74d6890b44486e9cd25376bcb))
+
+    Without loadLinksWithinModal, clicks inside the modal bubble up to the
+    wrapper, whose close on click handler canceled them and closed the modal.
+    Let the wrapper handler ignore clicks from within the modal - these are
+    handled by the modal's own close on click handler.
+
+    Ref: ADR 0002
+
+- **pat-plone-modal:** Do not close the modal on jQuery triggered clicks from within it. ([be82ad6](https://github.com/plone/mockup/commit/be82ad633b173c76df18ee18fca1b69d7b9ab6a5))
+
+    With loadLinksWithinModal: false, a click triggered via jQuery from inside
+    the modal - e.g. by the Enter key handler on the first submit button of a
+    form - bubbled up to the wrapper without an event path. The wrapper
+    handler canceled the click and closed the modal. Now it checks if the
+    modal contains the target for such clicks.
+
+    Ref: ADR 0002
+
+- **pat-plone-modal:** Do not close the modal when a drag ends outside of it. ([ed742c4](https://github.com/plone/mockup/commit/ed742c45b31027055be744c7768efbc89ff1e08c))
+
+    When selecting text inside the modal and releasing the mouse button
+    outside of it, the browser dispatches the click event on the common
+    ancestor - the modal backdrop area or the wrapper - which closed the
+    modal. Now the mousedown position is remembered and a click does not
+    close the modal if the mousedown happened inside of it.
+
+    Ref: ADR 0001
+
+- **pat-plone-modal:** Do not close the modal when a drag starts outside and ends inside of it. ([9ef82fc](https://github.com/plone/mockup/commit/9ef82fc7fb3ca432dac09aa71c1532892d74b6ab))
+
+    Also track mouseup inside the modal content, so that pressing the mouse
+    button on the backdrop and releasing it inside the modal does not close
+    the modal.
+
+    Ref: ADR 0001
+
+- **pat-plone-modal:** Do not register the close on click handler twice. ([99ea1a6](https://github.com/plone/mockup/commit/99ea1a635f0203c21b7027169f1459f63dae055f))
+
+    activateFocusTrap already removed a previously registered keydown handler
+    before adding a new one, but always added a new click handler. Calling it
+    twice on the same modal element resulted in hide being called twice per
+    click outside the modal. Store the click handler and remove it before
+    registering it again, like it is done for the focus trap handler.
+
+- **pat-plone-modal:** Do not run hide twice when closing the modal. ([f53fa34](https://github.com/plone/mockup/commit/f53fa34e77b4769fba5d73328d7f394215fb40c6))
+
+    hide() hides the backdrop, whose "hidden" handler called hide() again
+    because the removed modal still had the active class. This emitted the
+    hide and hidden events twice and focused the trigger element twice.
+    Remove the active class from the modal before hiding the backdrop.
+
+- **pat-plone-modal:** hide backdrop if non visible modal is present ([a79861c](https://github.com/plone/mockup/commit/a79861c9c310a0d9c1379bdffffcf8c1f8e9a105))
+
+    Before this commit, if there was a modal anywhere in the page, even if
+    not shown, the backdrop would not be removed after the modal was
+    closed. For example, a hidden Bootstrap modal kept the backdrop and
+    the modal-open class on the body, which also prevented scrolling.
+
+    Now only open modals - those with the active class, "show" by
+    default - keep the backdrop.
+
+- **pat-plone-modal:** hide the backdrop per backdrop element ([c0435d8](https://github.com/plone/mockup/commit/c0435d89d419a8b4cf0e784f8fa9ec8d256e1377))
+
+    When a modal was closed while another modal was open, the backdrop was
+    kept, even if the other modal used a different backdrop element. That
+    backdrop then stayed visible after all modals were closed.
+
+    Now a closed modal hides its backdrop unless another open modal uses
+    the same backdrop element. The modal-open class on the body is still
+    removed only when no modal is open anymore.
+
+- **pat-plone-modal:** Improve close on click behavior. ([78991bd](https://github.com/plone/mockup/commit/78991bd7d65c9becbde3a95919cceafebb191f21))
+
+    With the closeOnClick option activated (the default), a click outside the modal closes it. If a click was done on an element which is immediately replaced, the closeOnClick inside modal detection could fail. The new algorithm prevents that by searching within the node tree at the time, the element was clicked.
+
+- **pat-plone-modal:** reset the hide confirmation also with other modals open ([6091afc](https://github.com/plone/mockup/commit/6091afc20f952c6aa4c75e604b6bb0d3f1700ba9))
+
+    The confirmation message set by pat-formunloadalert was only reset when
+    no other modal was open. With another modal open, the confirmed message
+    stayed and the next close of the modal asked again, even without
+    unsaved changes. Now it is reset as soon as the user confirmed.
+
+- **pat-plone-modal:** show a failed submit as error, a timeout as warning ([6c8ba7c](https://github.com/plone/mockup/commit/6c8ba7c3b9935c6d1b70e9ba8d51d4197a701c68))
+
+    After a timeout the request may still have been processed, so the
+    modal shows a warning that asks the user to check this before
+    submitting again. Other failures are shown as error, with the classes
+    statusmessage-error and alert-danger:
+
+    - an error response, with its HTTP status, e.g.
+      "(500 Internal Server Error)". The response body is not shown.
+    - no response at all, e.g. when the network is down.
+    - a response which could not be read.
+
+    An aborted request shows nothing, it was aborted on purpose. The
+    message is placed in the prepend area of the modal, with the other
+    portal messages.
+
+    Ref: ADR 0005
+
+- **pat-plone-modal:** show a warning when a form submit fails ([3645b8c](https://github.com/plone/mockup/commit/3645b8c2eb666a065e61afe6f995ff2fd270163b))
+
+    When the server returned an error or did not respond within the
+    timeout, the modal only logged "error happened ... do something" to
+    the console. The user kept waiting on the form without any feedback,
+    for example on the login form when the database is read-only.
+
+    Without onError or onTimeout the modal now shows a warning above the
+    form, one for a timeout and one for an error response. The form stays,
+    so the user can try again; the next submit removes the warning.
+
+    onTimeout is called with ($modal, xhr, errorStatus) now, as it is
+    when loading a link or an ajax modal times out. Function.apply got
+    them as separate arguments instead of an array, so it was called
+    without any.
+
+    The README documents timeout and onTimeout and has an example with a
+    form submit that fails.
+
+    Refs #1363
+
+    closes [#1363](https://github.com/plone/mockup/issues/1363)
+
+- **pat-plone-modal:** Track the pointer state in the capture phase. ([74b8ce9](https://github.com/plone/mockup/commit/74b8ce9bbe34d4eb7aca1155c0c221e2c15ac690))
+
+    Controls within the modal which stop the propagation of mousedown or
+    mouseup - like the tag remove button of select2 - hid these events from
+    the wrapper's bubbling listeners. A drag from such a control to the
+    backdrop area then closed the modal. Register the listeners natively in
+    the capture phase instead.
+
+    Ref: ADR 0001
+
+- **pat-querystring:** keep the focus in the list when a criterion is removed ([cf5e792](https://github.com/plone/mockup/commit/cf5e792b7afc9c8aa998b85c54c8aaae9e1315be))
+
+    The focused remove button went away with its row and the focus fell
+    back to the body. It moves to the remove button of the row which takes
+    the place of the removed one.
+
+- **pat-querystring:** make the criterion's remove a button ([462d36e](https://github.com/plone/mockup/commit/462d36ee19623c4ad452c87cf9318a3a2e7e826d))
+
+    - the remove was a div with a click handler: the keyboard could not
+      reach it and a screen reader did not announce it
+    - a button with the label "Remove criterion" takes the Tab key and
+      Enter or Space
+    - its focus outline is no longer switched off
+
+- **pat-registry:** keep the modal open for the buttons of a multi widget ([3d3b4a3](https://github.com/plone/mockup/commit/3d3b4a36135ecc8d5c1bc967eca62600ca45d436))
+
+    The edit form of a record with a list or dict value has the buttons of
+    the multi widget (add, remove) in a formControls element. The modal took
+    them for form actions like save: it moved them to its footer and closed
+    after the answer, so a value could not be added in the modal.
+
+    The buttons now stay in the form, and the answer to them is shown in the
+    modal. The listing is only loaded again after save.
+
+    The edit links no longer get the class pat-modal. The modal is created
+    directly from the implementation of pat-plone-modal, the class named a
+    pattern which is not used here.
+
+- **pat-select2:** Also dispatch a bubbling focusout event on select2-blur. ([f0bd120](https://github.com/plone/mockup/commit/f0bd120a56c5468611a72e8e075e7ce3c9d00b5a))
+
+    pat-validation now uses event delegation on the document and listens for
+    focusout instead of blur. Keep dispatching blur for Patternslib <= 9.11.
+
+- **pat-tinymce:** Enable the resize handle explicitly in the i18n test. ([c97ace6](https://github.com/plone/mockup/commit/c97ace6dd4815644cde5525468cff572ddb40259))
+
+    TinyMCE 8.11 detects touch devices with matchMedia("(any-pointer:fine)"),
+    which never matches in the jsDOM matchMedia mock. On touch devices
+    TinyMCE disables the resize handle by default, whose translated label
+    the test checks.
+
+- **pat-tinymce:** upgrade TinyMCE to 8.9.3 ([3753896](https://github.com/plone/mockup/commit/37538965f200034de3055cebad0b5efbe2afb5b2))
+
+    TinyMCE 8.9.3 fixes a stored XSS in the media plugin: elements crafted
+    through the data-mce-object attribute were created before they were
+    sanitized (GHSA-mf2p-h6hf-fcwm, CVE-2026-116675). The versions from
+    8.5.1 up to 8.9.2 are affected, and Plone enables the media plugin by
+    default.
+
+    8.9.3 contains nothing but this fix. This closes Dependabot alert 374.
+
+- **pat-upload:** keep the buttons on one line and hide empty queue controls ([e579274](https://github.com/plone/mockup/commit/e57927481df884761f2b5775e9b941429699ec25))
+
+    - the Browse and Upload buttons take their intrinsic width, col-md-3 was
+      too narrow for them in a small column and broke their labels
+    - .upload-queue .controls no longer forces display: block, which
+      out-specified the display: none that _showHideControls starts from, so
+      the Upload button and progress bar showed with an empty queue
+    - reduce the 4em gap above the previews to 1em
+
+- **pat-upload:** keep the focus when the Browse button hides ([07d7acc](https://github.com/plone/mockup/commit/07d7acc873b204a1450432fe6ce27654c94360bd))
+
+    With maxFiles reached the Browse row is hidden. A keyboard user who just
+    chose a file there lost the focus to the page; it now moves on to the
+    Upload button.
+
+- **pat-upload:** line up the button rows and wrap in narrow containers ([621c04a](https://github.com/plone/mockup/commit/621c04a5ef3fe714b58e892fb68eea826a8a5af4))
+
+    Shows the path selection before a file is queued again, breaks the
+    preview row of a file cleanly and hides the queue controls in the
+    template instead of the stylesheet.
+
+### Technical Changes
+
+- **core:** load the bootstrap-icons fallback from a CDN outside of Plone ([c003433](https://github.com/plone/mockup/commit/c003433855f3d3696ee2d64d5ca1e26c9098ee26))
+
+    A Plone site keeps serving the fallback icons itself, from
+    ++plone++bootstrap-icons. Without Plone, e.g. in the demo, they now come
+    from jsdelivr, pinned to the installed bootstrap-icons version.
+
+    This removes the copy of all 2078 icons from dist, which a Plone build
+    would have shipped next to the icons Plone already serves.
+
+- **core:** resolve the bootstrap-icons fallback via fetch ([44a9de2](https://github.com/plone/mockup/commit/44a9de281cd595d2f31231f875b4755c372504f9))
+
+    core/utils.js resolved the icon fallback with a templated
+    import(`bootstrap-icons/icons/${name}`), which webpack turned into a lazy
+    context over all 2078 icons: ~65KB of filename→chunkid map inside the eager
+    patterns chunk, ~60KB of the chunk→hash runtime map in bundle.min.js, and
+    ~2000 tiny chunk files in dist — parsed on every page for a fallback that is
+    almost never hit.
+
+    Resolve the fallback by fetching the icon resource URL from iconmap.json
+    instead (Plone already serves every bootstrap icon as a static resource),
+    keeping the same return shape (SVG markup string) for callers. Removes the
+    icon context entirely: the dist chunk count drops from ~3578 to ~1469 files
+    and bundle.min.js shrinks by ~80KB.
+
+- **pat-contentbrowser:** lazify the svelte runtime in pattern registration ([5f341ac](https://github.com/plone/mockup/commit/5f341ace6c296795c29aec4df67be8af3257e4fd))
+
+    The registration module statically imported the svelte runtime
+    (import { mount } from "svelte") and @plone/registry, even though the
+    .svelte apps themselves are already loaded through dynamic imports. That
+    pulled the whole runtime (~110KB min) into the eager patterns chunk, loaded
+    on every page whether or not a content browser is on it.
+
+    Move the svelte import into the dynamic-import path already present in
+    init(), next to the existing await import("./src/App.svelte"), and the
+    @plone/registry import into register_default_components().
+
+- **pat-contentbrowser:** share test helpers and parametrise the scroll test ([b30b8ff](https://github.com/plone/mockup/commit/b30b8ffeba334c499414ef877b98ed689d57e111))
+
+    The tests of the content browser each had their own item factory,
+    vocabulary mock, waitFor and jsdom stubs. They live in test-helpers.js
+    now, and the scroll tests for the preview and the upload form are one
+    parametrised test.
+
+- **pat-contentbrowser:** wait for the upload column with tick() ([cef8749](https://github.com/plone/mockup/commit/cef87493d1c2de14a3805851a9eb1f90e9549959))
+
+    upload() waited with a timeout before it looked up the upload column. tick() is what scrollToRight() waits for as well.
+
+- **pat-filemanager:** lazify the svelte runtime in pattern registration ([520123f](https://github.com/plone/mockup/commit/520123fa72a7335d5dfae2836e855b55fa38c037))
+
+    Same as for pat-contentbrowser: the registration module statically imported
+    the svelte runtime, putting it in the eager patterns chunk on every page.
+    Move the import into the dynamic-import path already present in init(),
+    next to the existing await import("./src/App.svelte").
+
+- **tests:** Poll for results instead of fixed waits in relateditems tests. ([65a1f85](https://github.com/plone/mockup/commit/65a1f85bdace67a9b8842656c196e91d61158afd))
+
+    The sinon fake server answers via timers, so a fixed 50ms wait before
+    asserting the result count is fragile when the whole suite runs in
+    parallel workers. Poll for the expected count instead; the assertions
+    stay unchanged.
+
+### Maintenance
+
+- @patternslib/dev upgrade - ignore stats.json and stats.html. ([4c39bf5](https://github.com/plone/mockup/commit/4c39bf55226675c0829fb6c7979b4cdeee05c7cb))
+- @patternslib/dev upgrade - remove build:stats script in favor of make stats.json. ([f208f6d](https://github.com/plone/mockup/commit/f208f6d3ded5d934541cfd001caba1ab79e18b07))
+- Add docs/adr directory for future ADR / Architecture Decision Records. ([5ef57a9](https://github.com/plone/mockup/commit/5ef57a9cc1538959808ba44bbac0751030b43e2f))
+- **bundle:** Add babel-loader as a direct devDependency. ([364aa17](https://github.com/plone/mockup/commit/364aa17ea9e4114264c444a5d3d4f9138c9e1aeb))
+
+    The webpack configuration uses babel-loader for its own rules for TypeScript
+    and Svelte modules. So far it was only available as a dependency of
+    @patternslib/dev via the shamefully-hoist setting, which fails when
+    @patternslib/dev is linked or not hoisted.
+
+- **bundle:** update transitive dependencies with security fixes ([5f89ec2](https://github.com/plone/mockup/commit/5f89ec25f245e3f6de563f93c0d2198165605700))
+
+    Refreshes the lockfile for transitive dependencies whose patched
+    versions fit the ranges their parents declare. package.json does not
+    change.
+
+    - dompurify 3.4.15 to 3.4.18
+    - devalue 5.9.2 to 5.9.4
+    - shell-quote 1.10.0 to 1.12.0
+    - markdown-it 14.3.2 to 14.3.3
+    - launch-editor 2.14.1 to 2.14.2
+    - source-map-js 1.2.1 to 1.2.2
+    - qs 6.16.0 to 6.17.1
+    - fast-uri 3.1.8 to 3.1.9
+    - undici 7.29.0 to 7.30.1, through release-it 21.1.0 to 21.1.2, which
+      pins it and brings newer @inquirer packages along
+
+    All but dompurify and devalue are build, docs and release tooling.
+
+    Together with the upgrade of @plone/registry this closes 36 of the 44
+    open Dependabot alerts. The patched versions of the remaining ones do
+    not fit the ranges of jest, eslint and release-it (glob, minimatch,
+    basic-ftp), or there is none (showdown, deepmerge, select2 3.x).
+
+- **bundle:** upgrade @plone/registry to 3.2.0 ([03f8a9d](https://github.com/plone/mockup/commit/03f8a9dcc3f36a60285f7f224495527d74b96675))
+
+    The breaking changes of the new major version are in the add-on
+    loaders for Volto, which mockup does not use. `registerComponent` and
+    `getComponent`, as used by pat-contentbrowser, are unchanged.
+
+    It depends on tmp 0.2.6 and glob 14, which have the fixes for the open
+    security advisories of these two runtime dependencies.
+
+    Add-on bundles share the registry as a module federation singleton.
+    One which still requires 2.x gets this version and webpack logs a
+    version warning for it.
+
+- **docs:** Use the make targets of @patternslib/dev for the bundle analysis. ([42d90a5](https://github.com/plone/mockup/commit/42d90a5a8da69e47a53d36f0f0403d707566306e))
+
+    The `build:stats` script was removed in favor of `make stats.json`.
+
+- Let pnpm trust [@patternslib](https://github.com/patternslib) packages. ([062c6c8](https://github.com/plone/mockup/commit/062c6c8ef47cf2195c96971ddce2aafc884e5c4f))
+
+    @patternslib projects are close to the Plone community and can be
+    trusted. Often a fix in @patternslib/dev or @patternslib/patternslib is
+    done to fix a Problem in Mockup, so we need up-to-date releases.
+
+- **Makefile:** Add build, watch and serve-webpack targets and remove duplicated ones. ([b9c2294](https://github.com/plone/mockup/commit/b9c229410b2a60617d51f3166388106f7f68ef6f))
+
+    - Add the targets build, watch, build-plone and serve-webpack, so that
+      the package manager does not have to be called directly. bundle-plone
+      stays as an alias of build-plone.
+
+    - Remove install, check and serve, which the Makefile of
+      @patternslib/dev already defines. This gets rid of the "overriding
+      commands" warnings for them.
+
+    - Add a rule for the included base Makefile. On a fresh checkout make
+      creates it by installing the dependencies and starts over, so that
+      every target works right away.
+
+    - Let every target install the dependencies first and make install the
+      default goal.
+
+    - Declare watch-plone and bundle-plone as phony, the target names were
+      missing.
+
+    - Use the new targets and npx pnpm throughout the README, and add a
+      section about the package manager with a note on how to disable
+      corepack.
+
+- **Makefile:** Print a help when make is called without a target. ([7792a1f](https://github.com/plone/mockup/commit/7792a1f0cee9e892fd15d18361a078a8e431b3eb))
+
+    - Add a help target which lists the most important targets and make it
+      the default goal. The list moves there from the comment at the top.
+
+    - Do not install the dependencies on a fresh checkout when only the help
+      is asked for.
+
+    - Mention it in the README.
+
+- **Makefile:** Use npx instead of corepack. ([99cd3e5](https://github.com/plone/mockup/commit/99cd3e547618bd7a937c8d3e47cd113c37a208c8))
+
+    - corepack is installing it's managed dependencies globally. With npx,
+      we keep the dependencies locally.
+
+    - pnpm uses the pinned version from `packageManager` from the second
+      run on, once npx has downloaded the initial version.
+
+    - We now can use `pnpm self-update` to update the `packageManager`
+      version pin.
+
+- **Makefile:** Use pnpm unlink recursive intead of defining potential linked repositories. ([2780eca](https://github.com/plone/mockup/commit/2780eca25a6f57aef59e1ddb62c2442376642f6a))
+- Only build the docs on merge to master. ([41d2d37](https://github.com/plone/mockup/commit/41d2d37b5689a4b0eb70ecf37a269284377c86f7))
+
+    Previously rebases and fresh commits on a branch were invoking the docs
+    build on the gh_docs_deploy branch. This led to a huge amount of
+    commits. To reduce that, let's only build docs when a PR is merged to
+    master.
+
+    Ref: ADR 0003.
+
+- **pat-contentbrowser:** Rely on BasePattern for the destroy lifecycle. ([a2dc248](https://github.com/plone/mockup/commit/a2dc248a531bae685b732ffa8f542d11da6d1d04))
+
+    BasePattern now skips init() for a pattern destroyed before it ran and
+    destroys a pattern whose element was removed from the document. Remove the
+    own destroyed check in init() and call super.destroy() first, returning
+    early if the pattern was already destroyed.
+
+    Initialize the patterns in the lifecycle tests via the constructor and
+    events.await_pattern_init instead of calling init() directly, and test that
+    the pattern is destroyed when its input is removed from the document.
+
+- **pat-contentbrowser:** take the default of unmarkedReviewStates from the pattern options ([5da0010](https://github.com/plone/mockup/commit/5da001094460cc0476f0b038302529273a95e2de))
+
+    The default was a constant in the utils. It is now with the other option
+    defaults in App.svelte, and reviewStateColor only gets the list from the
+    pattern options.
+
+    The default can not be set in the parser: for an argument with a dash in its
+    name, a camelCase key in JSON options loses against the parser default.
+
+    A comma separated string is converted to a list.
+
+- **pat-contentbrowser:** test the upload URL at the site root ([78c060c](https://github.com/plone/mockup/commit/78c060c37efbf8926d318871cf413c4ad27ab421))
+
+    rootUrl is the URL of rootPath. Joining it with the physical path named
+    the site twice (/plone/plone/@@fileUpload), which only acquisition
+    resolved, and not on a site whose id is also a view name, like "plone".
+
+    The upload URL is built from the folder's own URL now, so only the test
+    is left here. It covers a site whose id shows in its URL.
+
+- **pat-formunloadalert:** Convert to a class based BasePattern. ([982a58a](https://github.com/plone/mockup/commit/982a58a173e014f58c0344174e1e17bf5df85c8b))
+
+    The pattern is now destroyed automatically when its form is removed from the
+    document, which removes all of its event listeners. This replaces the
+    workaround of the beforeunload listener, which removed itself once the form
+    was not connected anymore. The listener on a parent modal is now removed
+    too.
+
+    Change and submit handlers stay jQuery handlers, because other patterns
+    trigger these events via jQuery, e.g. pat-plone-modal submits the form via
+    jQuery. They are now delegated, so fields added later are watched too.
+
+    Options are still parsed with the Mockup parser, so existing configurations
+    keep working.
+
+    The instance is now available as el["pattern-formunloadalert"] instead of
+    via jQuery data.
+
+- **pat-plone-modal:** Add ADRs for the close on click behavior. ([3ec584b](https://github.com/plone/mockup/commit/3ec584ba34c353bf1b533ad5b5358a19fc687bd7))
+- **pat-plone-modal:** Exclude the ADRs from the docs build, fix the pattern name. ([cac81b5](https://github.com/plone/mockup/commit/cac81b5425c8fba7867c92fba124c61e535b6b70))
+
+    - Add docs/adr to .eleventyignore. The ADRs are repository records and
+      were built as pages of the published documentation.
+    - Use pat-plone-modal instead of pat-modal in the ADRs, to not confuse it
+      with the modal pattern from Patternslib.
+    - ADR 0001: Document that an inside click which is stopped by another
+      handler leaves the pointer state set.
+
+- **pat-search:** Convert to a class based BasePattern. ([5bdc80b](https://github.com/plone/mockup/commit/5bdc80b60ffaa1856d63b5fc1095d33b5d3b9e80))
+
+    All event listeners are now registered with the instance scoped
+    add_event_listener and removed when the pattern is destroyed. This also
+    happens automatically when the search form is removed from the document.
+    Before, e.g. the popstate listener on the window stayed forever.
+
+- Remove jest-dom, as it is unused. ([1e7f411](https://github.com/plone/mockup/commit/1e7f411265dc797d6ea3cf41d73f47ec6aebe984))
+- **tests:** Replace sinon with nise and Jest built-ins. ([065e1d7](https://github.com/plone/mockup/commit/065e1d794d0fdc918cb7e08b09623b56a9f16d56))
+
+    Sinon 22 dropped its fake XHR server (sinon.fakeServer), which the tests
+    use to answer jQuery Ajax requests. Use the standalone nise library,
+    where the fake server comes from, with the same API. Replace sinon's
+    fake timers and stubs with jest.useFakeTimers and jest.spyOn.
+
+    Remove the sinon and @types/sinon devDependencies.
+
+- Trust all packages from [@plone](https://github.com/plone) and [@patternslib](https://github.com/patternslib), which we own ourselves or have direct access to. ([1f60a12](https://github.com/plone/mockup/commit/1f60a12c3d31f233278164b853d23db3ca612f47))
+- Update @patternslib/patternslib to 9.12.0-alpha.5 ([a1deea2](https://github.com/plone/mockup/commit/a1deea2513fe6cdf26c857c487a567bb5755b5e4))
+- Update CI dependencies. ([4319104](https://github.com/plone/mockup/commit/4319104ae70257c8566bff0001cae3d851e30fa6))
+- Update dependencies. ([a6b29d1](https://github.com/plone/mockup/commit/a6b29d1c9f3ddea05c53211b27f22b1331498bcb))
+- Update pnpm. ([95fb1aa](https://github.com/plone/mockup/commit/95fb1aa740fd752c7fcbf67ea5024cc7808716f8))
+- Upgrade dependencies. ([f09c9a8](https://github.com/plone/mockup/commit/f09c9a8f8bf44b14c855bcaef00eb2a80085db0c))
+- **webpack:** Keep ResizeObserver loop notifications out of the dev server overlay. ([4ef806c](https://github.com/plone/mockup/commit/4ef806c19516c0f3968b0bd8a7c671afb082cb3f))
+
+    Chrome reports a ResizeObserver whose callback resizes an observed element
+    as "ResizeObserver loop completed with undelivered notifications." and
+    delivers the rest in the next frame. react-aria popovers trigger it when
+    they first open, and the dev server overlay then covers the page for a
+    notification that breaks nothing. Every other runtime error still shows.
+
+    Chrome does not log these notifications to the console, so the overlay
+    filter warns about them instead of dropping them silently. The client
+    settings from @patternslib/dev are spread into the new object instead of
+    being replaced.
+
+- **webpack:** Strip TypeScript in Svelte components natively and drop typescript. ([1ce928f](https://github.com/plone/mockup/commit/1ce928f19ce69740c03e4d6f7275ffaf9ac69295))
+
+    TypeScript 7 has no JavaScript API, which svelte-preprocess needs for
+  <script lang="ts">. The Svelte 5 compiler strips type annotations
+  itself, so svelte-preprocess runs with typescript: false and the
+  typescript devDependency is removed.
+  
+  Ref: ADR 0008
+
+
 ## [5.7.0-alpha.3](https://github.com/plone/mockup/compare/5.7.0-alpha.2...5.7.0-alpha.3) (2026-09-17)
 
 ### Bug Fixes
