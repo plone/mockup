@@ -4,6 +4,7 @@ import _t from "../../core/i18n-wrapper";
 import Base from "@patternslib/patternslib/src/core/base";
 import dom from "@patternslib/patternslib/src/core/dom";
 
+
 export default Base.extend({
     name: "livesearch",
     trigger: ".pat-livesearch",
@@ -22,7 +23,7 @@ export default Base.extend({
         minimumInputLength: 4,
         inputSelector: 'input[type="text"]',
         itemTemplate:
-            '<li class="search-result <%- state %> list-group-item list-group-item-action">' +
+            '<li class="search-result <%- state %> list-group-item list-group-item-action" >' +
             '<a class="text-reset text-decoration-none" href="<%- url %>">' +
             '<div class="row">' +
             '<div class="col info">' +
@@ -119,13 +120,13 @@ export default Base.extend({
 
         if (self.active) {
             self.$results.append(
-                $('<li class="searching list-group-item">' + _t("searching…") + "</li>")
+                $('<li id="search-instructions" class="searching list-group-item">' + _t("searching…") + "</li>")
             );
         } else if (self.results === null) {
             // no results gathered yet
             self.$results.append(
                 $(
-                    '<li class="no-results no-search list-group-item">' +
+                    '<li id="search-instructions" class="no-results no-search list-group-item">' +
                         _t("enter search phrase") +
                         "</li>"
                 )
@@ -133,7 +134,7 @@ export default Base.extend({
         } else if (self.results.total === 0) {
             self.$results.append(
                 $(
-                    '<li class="no-results list-group-item">' +
+                    '<li id="search-instructions" class="no-results list-group-item">' +
                         _t("no results found") +
                         "</li>"
                 )
@@ -141,7 +142,7 @@ export default Base.extend({
         } else {
             self.$results.append(
                 $(
-                    '<li class="results-summary list-group-item">' +
+                    '<li id="search-instructions" class="results-summary list-group-item">' +
                         _t("found") +
                         " " +
                         self.results.total +
@@ -229,8 +230,17 @@ export default Base.extend({
 
         self.$input = self.$el.find(self.options.inputSelector);
         self.$input
+            .off("keydown")
+            .on("keydown", function(e){
+                var code = e.keyCode || e.which;
+                if (code == 9) {
+                    self.disableHiding = true;
+                    self.comeFromTab = true
+                }
+            })
             .off("focusout")
             .on("focusout", function () {
+
                 /* we put this in a timer so click events still
            get trigger on search results */
                 setTimeout(function () {
@@ -240,8 +250,10 @@ export default Base.extend({
                         self.hide();
                     } else {
                         self.disableHiding = false;
-                        // and refocus elemtn
-                        self.$input.focus();
+                        // and refocus element if not tab is pressed
+                        if(!self.comeFromTab){
+                            self.$input.focus();
+                        }
                     }
                 }, self.options.timeoutHide);
             })
@@ -320,8 +332,8 @@ export default Base.extend({
         });
 
         /* create result dom */
-        self.$results = $('<ul class="' + self.resultsClass + '"></ul>').insertAfter(
-            self.$el
-        );
+        $('<div id="livesearch-results" role="region" aria-label="'+_t("search results")+'"><ul id="results-list" class="' + self.resultsClass + '"></ul></div>').insertAfter(self.$el);
+        self.$results = $('#results-list');
     },
 });
+
