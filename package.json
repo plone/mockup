@@ -45,7 +45,7 @@
         "slick-carousel": "git+https://github.com/kenwheeler/slick.git#d0716f19aa730006ee80ab026625fb1107816a97",
         "slides": "git+https://github.com/Patternslib/slides.git",
         "sortablejs": "^1.15.7",
-        "svelte": "^5.57.3",
+        "svelte": "^5.59.2",
         "tinymce": "8.11.1",
         "tinymce-i18n": "26.12.7",
         "underscore": "1.13.8"
