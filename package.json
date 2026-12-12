@@ -46,8 +46,8 @@
         "slides": "git+https://github.com/Patternslib/slides.git",
         "sortablejs": "^1.15.7",
         "svelte": "^5.57.3",
-        "tinymce": "8.9.3",
-        "tinymce-i18n": "26.11.2",
+        "tinymce": "8.11.1",
+        "tinymce-i18n": "26.12.7",
         "underscore": "1.13.8"
     },
     "devDependencies": {
