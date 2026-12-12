@@ -18,7 +18,7 @@
         "@plone/registry": "^2.7.3",
         "backbone": "1.6.1",
         "backbone.paginator": "2.0.8",
-        "bootstrap": "5.3.8",
+        "bootstrap": "5.3.9",
         "bootstrap-icons": "1.13.2",
         "cs-jqtree-contextmenu": "0.1.0",
         "datatables.net": "^2.3.8",
