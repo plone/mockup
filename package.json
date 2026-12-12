@@ -16,7 +16,7 @@
         "@plone/registry": "^2.7.3",
         "backbone": "1.6.1",
         "backbone.paginator": "2.0.8",
-        "bootstrap": "5.3.8",
+        "bootstrap": "5.3.9",
         "bootstrap-icons": "1.13.2",
         "cs-jqtree-contextmenu": "0.1.0",
         "datatables.net": "1.12.1",
@@ -63,7 +63,7 @@
         "svg-inline-loader": "^0.8.2"
     },
     "resolutions": {
-        "@patternslib/patternslib": "9.10.4",
+        "@patternslib/patternslib": "9.10.7",
         "backbone": "1.6.1",
         "datatables.net": "<1.13",
         "datatables.net-bs5": "<1.13",
