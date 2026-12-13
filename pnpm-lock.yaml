@@ -132,8 +132,8 @@ importers:
         specifier: 2.0.8
         version: 2.0.8
       bootstrap:
-        specifier: 5.3.8
-        version: 5.3.8(@popperjs/core@2.11.8)
+        specifier: 5.3.9
+        version: 5.3.9(@popperjs/core@2.11.8)
       bootstrap-icons:
         specifier: 1.13.2
         version: 1.13.2
@@ -192,8 +192,8 @@ importers:
         specifier: 3.7.1
         version: 3.7.1
       jquery-form:
-        specifier: 4.3.0
-        version: 4.3.0
+        specifier: 4.6.1
+        version: 4.6.1
       jquery.browser:
         specifier: 0.1.0
         version: 0.1.0
@@ -207,14 +207,14 @@ importers:
         specifier: ^1.15.7
         version: 1.15.7
       svelte:
-        specifier: ^5.57.3
-        version: 5.57.3
+        specifier: ^5.59.2
+        version: 5.60.2
       tinymce:
-        specifier: 8.9.3
-        version: 8.9.3
+        specifier: 8.11.1
+        version: 8.11.1
       tinymce-i18n:
-        specifier: 26.11.2
-        version: 26.11.2
+        specifier: 26.12.7
+        version: 26.12.7
       underscore:
         specifier: 1.13.8
         version: 1.13.8
@@ -251,10 +251,10 @@ importers:
         version: 16.1.3
       svelte-jester:
         specifier: ^5.0.0
-        version: 5.0.0(jest@30.5.1(@types/node@22.20.2)(supports-color@8.1.1))(svelte@5.57.3)
+        version: 5.0.0(jest@30.5.1(@types/node@22.20.2)(supports-color@8.1.1))(svelte@5.60.2)
       svelte-loader:
         specifier: ^3.2.4
-        version: 3.2.4(svelte@5.57.3)
+        version: 3.2.4(svelte@5.60.2)
       svg-inline-loader:
         specifier: ^0.8.2
         version: 0.8.2
@@ -2650,8 +2650,8 @@ packages:
   bootstrap-icons@1.13.2:
     resolution: {integrity: sha512-fAU1Ly3dH7hwRg+CB8EZ0Vl0fF80zgXHeUVJyfUOKzoURr+TbwISbCW5tKUoQLERaWYG2emTCybcPbD96hdD1A==}
 
-  bootstrap@5.3.8:
-    resolution: {integrity: sha512-HP1SZDqaLDPwsNiqRqi5NcP0SSXciX2s9E+RyqJIIqGo+vJeN5AJVM98CXmW/Wux0nQ5L7jeWUdplCEf0Ee+tg==}
+  bootstrap@5.3.9:
+    resolution: {integrity: sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==}
     peerDependencies:
       '@popperjs/core': ^2.11.8
 
@@ -3167,8 +3167,9 @@ packages:
     resolution: {integrity: sha512-TLz+x/vEXm/Y7P7wn1EJFNLxYpUD4TgMosxY6fAVJUnJMbupHBOncxyWUG9OpTaH9EBD7uFI5LfEgmMOc54DsA==}
     engines: {node: '>=8'}
 
-  devalue@5.9.2:
-    resolution: {integrity: sha512-po4PAY5c53tw5XMocSnf8A/5OHhbbUftpr93aEN6BBoAdntUmK7vu7wOATqvt7cXO7m1Cl4gMVn6p7n6n4mj0w==}
+  devalue@6.0.4:
+    resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
+    engines: {node: '>=18'}
 
   diff@5.2.2:
     resolution: {integrity: sha512-vtcDfH3TOjP8UekytvnHH1o1P4FcUdt4eQ1Y+Abap1tk/OB2MWQvcwS2ClCd1zuIhc3JKOx6p3kod8Vfys3E+A==}
@@ -3198,8 +3199,8 @@ packages:
     resolution: {integrity: sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==}
     engines: {node: '>= 4'}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   domutils@2.8.0:
     resolution: {integrity: sha512-w96Cjofp72M5IIhpjgobBimYEfoPjx1Vx0BSX9P30WBdZW2WIKU0T1Bd0kz2eNZ9ikjKgHbEyKx8BB6H1L3h3A==}
@@ -3389,8 +3390,8 @@ packages:
     resolution: {integrity: sha512-Ap6G0WQwcU/LHsvLwON1fAQX9Zp0A2Y6Y/cJBl9r/JbW90Zyg4/zbG6zzKa2OTALELarYHmKu0GhpM5EO+7T0g==}
     engines: {node: '>=0.10'}
 
-  esrap@2.3.7:
-    resolution: {integrity: sha512-n2nf7fZR3c9yXf0BPEuHuXqT+KW0SJVj4cN5FMEkpCZ3scLjOQWpiccyCxVzCC2q1wubTghuEGzngJY/7Ah0Ow==}
+  esrap@2.4.2:
+    resolution: {integrity: sha512-WpVZsWnSheHBy+fGrO/0duwnbe6ODZH1QyBbjupreSCJGojaBWRncrq+HVeIJ8eHQjEwSJg9hC4yPJyNVOrpqg==}
     peerDependencies:
       '@typescript-eslint/types': ^8.2.0
     peerDependenciesMeta:
@@ -4148,8 +4149,8 @@ packages:
     peerDependencies:
       jquery: '>= 3'
 
-  jquery-form@4.3.0:
-    resolution: {integrity: sha512-q3uaVCEWdLOYUCI6dpNdwf/7cJFOsUgdpq6r0taxtGQ5NJSkOzofyWm4jpOuJ5YxdmL1FI5QR+q+HB63HHLGnQ==}
+  jquery-form@4.6.1:
+    resolution: {integrity: sha512-PZm46bG4EuGF1LsXG/MOsFggISI+zww2oELr3ZsiY8CHFgJ+Fe8l+Uwe+mLXufDETltUaRtFpQPtopDvGFRAbA==}
 
   jquery-jcrop@0.9.15:
     resolution: {integrity: sha512-425X88jEoWojYPS5YhZciEW83z4J/TLPh9gvRfftroUBDr70Er58kerD1kY+cT/z8Ys5/VEkUZ9AA4tFwqgY+w==}
@@ -5478,8 +5479,8 @@ packages:
     peerDependencies:
       svelte: ^3.0.0 || ^4.0.0-next.0 || ^5.0.0-next.1
 
-  svelte@5.57.3:
-    resolution: {integrity: sha512-5mAftM3SoDV9X0zdF386F9p2pv8iKOwi/KfBS1XnBAkVCKFzVOLHUoa8iGWAt4buoicLmyWVRpuuD5wplXOQsg==}
+  svelte@5.60.2:
+    resolution: {integrity: sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==}
     engines: {node: '>=18'}
 
   svg-inline-loader@0.8.2:
@@ -5575,11 +5576,11 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
-  tinymce-i18n@26.11.2:
-    resolution: {integrity: sha512-2QCB4Z0dlFhyrQHlP5soLaeIHn8KL/C4GZ8FRYMf5ZZGZutsyveWrOZXEEo6daTmcdLI8AVww1SVU7hAeoWXxg==}
+  tinymce-i18n@26.12.7:
+    resolution: {integrity: sha512-YKYTso6ie8k2at2m87DFHaTIvNxbj8qKm/iTkwwW6MQBg3JH/bBxsZ55wESTGph/c7MIMjOTRc/Ai2Lo+CiFeQ==}
 
-  tinymce@8.9.3:
-    resolution: {integrity: sha512-T6Z541dm8R34/rgotB40/j2lwrE3eKARbaoet37/I4d3jq+S7Ul3Q7bNZUQY2WtXOvD9P5aTVbgcYI1nKQoGqg==}
+  tinymce@8.11.1:
+    resolution: {integrity: sha512-R4OgKA0GPBNK9ct6jNamgjeexs8BV/MTdwJnO/+0KT9zNBQ2+HS+KjM6NWihge4TMuLd3YEBq+nlVOK5EK6gCA==}
 
   tippy.js@6.3.7:
     resolution: {integrity: sha512-E1d3oP2emgJ9dRQZdf3Kkn0qJgI6ZLpyS5z6ZkY1DF3kaQaBsGZsndEpHwx+eC+tYM41HaSNvNtLx8tU57FzTQ==}
@@ -7909,7 +7910,7 @@ snapshots:
       '@fullcalendar/luxon2': 5.11.5(luxon@3.7.2)
       '@fullcalendar/timegrid': 5.11.5
       '@stomp/stompjs': 7.3.0
-      dompurify: 3.4.17
+      dompurify: 3.5.1
       highlight.js: 10.7.3
       imagesloaded: 4.1.4
       jquery: 3.7.1
@@ -8830,7 +8831,7 @@ snapshots:
 
   bootstrap-icons@1.13.2: {}
 
-  bootstrap@5.3.8(@popperjs/core@2.11.8):
+  bootstrap@5.3.9(@popperjs/core@2.11.8):
     dependencies:
       '@popperjs/core': 2.11.8
 
@@ -9331,7 +9332,7 @@ snapshots:
 
   detect-newline@3.1.0: {}
 
-  devalue@5.9.2: {}
+  devalue@6.0.4: {}
 
   diff@5.2.2: {}
 
@@ -9359,7 +9360,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.4.17:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -9539,7 +9540,7 @@ snapshots:
     dependencies:
       estraverse: 5.3.0
 
-  esrap@2.3.7:
+  esrap@2.4.2:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
@@ -10497,7 +10498,7 @@ snapshots:
     dependencies:
       jquery: 3.7.1
 
-  jquery-form@4.3.0:
+  jquery-form@4.6.1:
     dependencies:
       jquery: 3.7.1
 
@@ -11765,23 +11766,23 @@ snapshots:
 
   svelte-dev-helper@1.1.9: {}
 
-  svelte-hmr@0.14.12(svelte@5.57.3):
+  svelte-hmr@0.14.12(svelte@5.60.2):
     dependencies:
-      svelte: 5.57.3
+      svelte: 5.60.2
 
-  svelte-jester@5.0.0(jest@30.5.1(@types/node@22.20.2)(supports-color@8.1.1))(svelte@5.57.3):
+  svelte-jester@5.0.0(jest@30.5.1(@types/node@22.20.2)(supports-color@8.1.1))(svelte@5.60.2):
     dependencies:
       jest: 30.5.1(@types/node@22.20.2)(supports-color@8.1.1)
-      svelte: 5.57.3
+      svelte: 5.60.2
 
-  svelte-loader@3.2.4(svelte@5.57.3):
+  svelte-loader@3.2.4(svelte@5.60.2):
     dependencies:
       loader-utils: 2.0.4
-      svelte: 5.57.3
+      svelte: 5.60.2
       svelte-dev-helper: 1.1.9
-      svelte-hmr: 0.14.12(svelte@5.57.3)
+      svelte-hmr: 0.14.12(svelte@5.60.2)
 
-  svelte@5.57.3:
+  svelte@5.60.2:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -11791,9 +11792,9 @@ snapshots:
       aria-query: 5.3.1
       axobject-query: 4.1.0
       clsx: 2.1.1
-      devalue: 5.9.2
+      devalue: 6.0.4
       esm-env: 1.2.2
-      esrap: 2.3.7
+      esrap: 2.4.2
       is-reference: 3.0.3
       locate-character: 3.0.0
       magic-string: 0.30.21
@@ -11862,9 +11863,9 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tinymce-i18n@26.11.2: {}
+  tinymce-i18n@26.12.7: {}
 
-  tinymce@8.9.3: {}
+  tinymce@8.11.1: {}
 
   tippy.js@6.3.7:
     dependencies:
