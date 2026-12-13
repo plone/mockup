@@ -2,6 +2,20 @@
 
 
 
+## [5.4.12](https://github.com/plone/mockup/compare/5.4.11...5.4.12) (2026-12-13)
+
+
+### Maintenance
+
+
+* **bundle:** Upgrade dependencies. ([8a91563](https://github.com/plone/mockup/commit/8a915637472856f34eb455ec357baae3efb23458))
+
+  Update bootstrap to 5.3.9 and re-resolve yarn.lock. This pulls in
+DOMPurify 3.5.1, which fixes GHSA-hrxw-jjj6-2g2j and GHSA-qm7q-q8h9-jg8q.
+Align the @patternslib/patternslib resolution with the dependency (9.10.7).
+
+TinyMCE stays at 7.9.3.
+
 ## [5.4.11](https://github.com/plone/mockup/compare/5.4.10...5.4.11) (2026-11-08)
 
 
