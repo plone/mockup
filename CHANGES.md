@@ -2,6 +2,19 @@
 
 
 
+## [5.1.19](https://github.com/plone/mockup/compare/5.1.18...5.1.19) (2026-12-13)
+
+
+### Maintenance
+
+
+* Upgrade dependencies with security fixes. ([cda30bc](https://github.com/plone/mockup/commit/cda30bcdfbe4466256c2ed7c35343b31d21aadea))
+
+  - DOMPurify 3.4.17 -> 3.5.1 via lockfile refresh (CVE-2026-144292,
+  CVE-2026-140391).
+- bootstrap 5.3.8 -> 5.3.9, in line with plonetheme.barceloneta 3.1.14.
+- sortablejs 1.15.6 -> 1.15.7.
+
 ## [5.1.18](https://github.com/plone/mockup/compare/5.1.17...5.1.18) (2026-11-08)
 
 
