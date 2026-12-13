@@ -1,5 +1,41 @@
 # Changelog
 
+## [5.6.16](https://github.com/plone/mockup/compare/5.6.15...5.6.16) (2026-12-13)
+
+### Bug Fixes
+
+- **bundle:** update DOMPurify to 3.5.1 ([a3a7d6e](https://github.com/plone/mockup/commit/a3a7d6eb9196dd3bce9afcc06e791125ec29e134))
+
+    DOMPurify 3.4.18 and 3.5.0 fix two SAFE_FOR_TEMPLATES bypasses
+    (GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j).
+
+    It is a dependency of Patternslib 9.11.1, so only the lockfile changes.
+
+- **bundle:** upgrade jquery-form to 4.6.1 ([022cdac](https://github.com/plone/mockup/commit/022cdac59ddd627b46425b52132e74b182e29ff6))
+
+    jquery-form 4.4.0 fixes four XSS issues in 4.3.0:
+    GHSA-x8mc-9vpg-2rc8, GHSA-8395-7m7x-q7q2, GHSA-g7mw-rwc2-4h3g and
+    GHSA-4w39-46xw-8jm2.
+
+    pat-plone-modal and pat-manage-portlets use the plugin. There is no API
+    change for them.
+
+### Maintenance
+
+- **bundle:** upgrade Bootstrap to 5.3.9 ([f7671c1](https://github.com/plone/mockup/commit/f7671c10f643e5f8ac70df304484a6acdedf0747))
+- **bundle:** upgrade Svelte to 5.60.2 ([d0327f9](https://github.com/plone/mockup/commit/d0327f90a079272668fe79b1135c5591c460d0c4))
+
+    Svelte now depends on devalue 6.0.4, which has the fixes for the open
+    security advisories of devalue 5.9.2.
+
+- **pat-tinymce:** upgrade TinyMCE to 8.11.1 ([f6bc16f](https://github.com/plone/mockup/commit/f6bc16ffb053e305d1e67c79b95f7c89e6169918))
+
+    Also updates tinymce-i18n to 26.12.7.
+
+    TinyMCE 8.11 disables the resize handle by default on touch devices and
+    detects jsDOM as one. The i18n test checks the translated label of the
+    handle and now enables it explicitly, as on master (c97ace6dd).
+
 ## [5.6.15](https://github.com/plone/mockup/compare/5.6.14...5.6.15) (2026-11-09)
 
 ### Bug Fixes
