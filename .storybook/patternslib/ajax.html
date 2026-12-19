@@ -1,0 +1,13 @@
+<a
+    class="pat-ajax"
+    href="fragment.html"
+    data-pat-ajax="accept: text/html"
+    onclick="
+        $(this).one(
+            'pat-ajax-success',
+            (event) => (this.nextElementSibling.textContent = event.jqxhr.responseText),
+        )
+    "
+    >Request HTML</a
+>
+<pre aria-live="polite"></pre>

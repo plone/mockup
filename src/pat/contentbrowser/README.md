@@ -1,5 +1,5 @@
 ---
-permalink: "pat/contenbrowser/"
+permalink: "pat/contentbrowser/"
 title: Contentbrowser
 ---
 
@@ -24,17 +24,18 @@ Show a widget to select items in an offcanvas miller-column browser.
 | maximumSelectionSize       | integer | -1                                      | The maximum number of items that can be selected in a multi-select control. If this number is less than 1 selection is not limited.              |
 | mode                       | string  | "browse"                                | Toggle between "browse" and "search"                                                                                                             |
 | layout                     | string  | "list"                                  | Toggle between "list" and "grid" (show teaser image in column)                                                                                   |
-| width                      | integer | unset                                   | Override the width of the selected items field                                                                                                   |
-| bSize                      | integer | 10                                      | Batch size of the items listed in levels                                                                                                         |
-| sort_on                    | string  | "sortable_title"                        | Item sorting criteria. It has to be a valid sorting index of the Catalog                                                                         |
-| sort_order                 | string  | "ascending"                             | Sorting ordering. It has to ve a valid value for the Catalog: "ascending" or "descending"                                                        |
+| width                      | string  | unset                                   | Override the width of the selected items field                                                                                                   |
+| selection                  | array   | [] | Initial selection of UIDs. |
+| bSize                      | integer | 20                                      | Batch size of the items listed in levels                                                                                                         |
+| sortOn                     | string  | "sortable_title"                        | Item sorting criteria. It has to be a valid sorting index of the Catalog                                                                         |
+| sortOrder                  | string  | "ascending"                             | Sorting ordering. It has to ve a valid value for the Catalog: "ascending" or "descending"                                                        |
 | maxDepth                   | integer |                                         | Maximum level depth for "browse" mode                                                                                                            |
 | separator                  | string  | ','                                     | Select2 option. String which separates multiple items.                                                                                           |
 | upload                     | boolean | false                                   | Allow file and image uploads from within the related items widget.                                                                               |
 | uploadAddImmediately       | boolean | true                                    | Add uploaded item(s) immediately to the selected items field.                                                                                    |
 | uploadAcceptedMimetypes    | string  |                                         | Define accepted mimetypes of files to be uploaded.For example "image/*" accepts only images                                                      |
 | recentlyUsed               | boolean | false                                   | Show the recently used items dropdown.                                                                                                           |
-| recentlyUsedKey            | integer |                                         | Storage key for saving the recently used items. This is generated with fieldname and username in the patternoptions.                             |
+| recentlyUsedKey            | string  |                                         | Storage key for saving the recently used items. This is generated with fieldname and username in the patternoptions.                             |
 | recentlyUsedMaxItems       | integer | 20                                      | Maximum items to keep in recently used list. 0: no restriction.                                                                                  |
 | componentRegistryKeys      | dict    | {}                                      | Use custom components registered in the `@plone/registry` component registry. Currently only "selectedItem" is implemented.                      |
 | searchIndex                | string  | "SearchableText"                        | Catalog search index for filtering and search mode. (Note: only ZCTextIndex allowed)                                                             |
@@ -59,11 +60,13 @@ The items also get the CSS class `state-<review_state>`, like the rows of the st
 
 ## Default
 
+Storybook supplies a temporary vocabulary for `contentbrowser-test.json`. Browse the Photos and News folders, search for a title or upload a file. Remount the example to reset its contents.
+
 ```html
 <input
     type="text"
     class="pat-contentbrowser"
-    data-pat-contentbrowser='{"selectableTypes": ["Document"], "vocabularyUrl": "contentbrowser-test.json"}'
+    data-pat-contentbrowser='{"vocabularyUrl": "contentbrowser-test.json", "rootPath": "/Plone", "mode": "browse", "layout": "list", "upload": true, "maximumSelectionSize": -1, "bSize": 10}'
 />
 ```
 
@@ -73,8 +76,8 @@ The items also get the CSS class `state-<review_state>`, like the rows of the st
 <input
     type="text"
     class="pat-contentbrowser"
-    value="asdf1234gsad,sdfbsfdh345,asdlfkjasdlfkjasdf,kokpoius98"
-    data-pat-contentbrowser="width:30em; vocabularyUrl:contentbrowser-test.json"
+    value="demo-6,missing,demo-7"
+    data-pat-contentbrowser="width:30em; vocabularyUrl:contentbrowser-test.json; separator:,"
 />
 ```
 
@@ -117,6 +120,7 @@ Use the `componentRegistryKeys.selectedItem` configuration value as follows to o
     type="text"
     class="pat-contentbrowser"
     data-pat-contentbrowser='{
+        "vocabularyUrl": "contentbrowser-test.json",
         "componentRegistryKeys": {
             "selectedItem": "pat-contentbrowser.myfield.MySelectedItemComponent"
         }

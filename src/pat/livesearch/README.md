@@ -14,8 +14,7 @@ Provide Plone's live search functionality.
 |   ajaxUrl   | string  |         |                                JSON search url                                |
 |   perPage   | integer |    7    |                               results per page                                |
 | quietMillis | integer |   350   | how long to wait after type stops before sending out request in milliseconds. |
-
-| minimumInputLength | integer | miniumum number of letters before doing search. | 3 |
+| minimumInputLength | integer | 4 | Minimum number of letters before searching. |
 | inputSelector | string | 'input[type="text"]' | css select to input element search is done with. |
 | itemTemplate | | | override template used to render item results |
 
@@ -33,6 +32,6 @@ Provide Plone's live search functionality.
     class="pat-livesearch"
     data-pat-livesearch="ajaxUrl:livesearch.json"
 >
-    <input type="text" />
+    <input type="text" name="q" placeholder="Search for News" />
 </form>
 ```

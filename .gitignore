@@ -11,7 +11,8 @@
 /src/pat/tinymce/tinymce.css
 devsrc/*
 dist/
-docs/_site
+.storybook/generated/
+/test-results/
 docs/mockup/patterns
 node_modules/
 stats.json

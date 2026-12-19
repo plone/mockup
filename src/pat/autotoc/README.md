@@ -40,8 +40,9 @@ marked with the required and invalid CSS classes.
 
 ## Examples
 
-### Example 1
+### Table of contents
 
+```html
 <div class="pat-autotoc"
      data-pat-autotoc="scrollDuration:slow;levels:h4,h5,h6;">
  <h4>Title 1</h4>
@@ -58,9 +59,11 @@ marked with the required and invalid CSS classes.
  beauties have been nowhere near the bananas. I thought the two of
  us could talk man-on-man.</p>
 </div>
+```
 
-### Example 2
+### Form tabs
 
+```html
 <div class="pat-autotoc autotabs"
      data-pat-autotoc="section:fieldset;levels:legend;">
    <fieldset>
@@ -89,3 +92,4 @@ marked with the required and invalid CSS classes.
      </div>
    </fieldset>
 </div>
+```

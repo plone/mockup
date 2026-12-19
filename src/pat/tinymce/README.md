@@ -29,40 +29,26 @@ Use the TinyMCE editor for HTML editing.
 
 ## Examples
 
-### Default
+### Links and images
 
-<form>
- <textarea class="pat-tinymce"
-     data-pat-tinymce='{"relatedItems": {
-                           "vocabularyUrl": "/relateditems-test.json"
-                           }}'></textarea>
-</form>
+Use **Insert/edit link** or **Insert/edit image** to open `pat-linkmodal`. The dialog and its link types need a running editor and its current selection. Try an internal link through Contentbrowser, an external URL, an email address or an anchor to the heading.
 
 ```html
 <form>
     <textarea
         class="pat-tinymce"
-        data-pat-tinymce='{"relatedItems": {
-                           "vocabularyUrl": "/relateditems-test.json"
-                           }}'
-    ></textarea>
+        data-pat-tinymce='{"relatedItems": {"rootPath": "/Plone", "vocabularyUrl": "contentbrowser-test.json"}}'
+    ><h2 id="news">News</h2><p>Select some text and insert a link.</p></textarea>
 </form>
 ```
 
 ### With dropzone
 
-<form>
- <textarea class="pat-tinymce"
-     data-pat-tinymce='{"relatedItems": {"vocabularyUrl": "/relateditems-test.json" },
-                       "upload": {"baseUrl": "/", "relativePath": "upload"}
-                       }'></textarea>
-</form>
-
 ```html
 <form>
     <textarea
         class="pat-tinymce"
-        data-pat-tinymce='{"relatedItems": {"vocabularyUrl": "/relateditems-test.json" },
+        data-pat-tinymce='{"relatedItems": {"rootPath": "/Plone", "vocabularyUrl": "contentbrowser-test.json"},
                        "upload": {"baseUrl": "/", "relativePath": "upload"}
                        }'
     ></textarea>
@@ -70,13 +56,6 @@ Use the TinyMCE editor for HTML editing.
 ```
 
 ### Inline editing
-
-<form>
- <textarea class="pat-tinymce" data-pat-tinymce='{"inline": true}'>
-   <h3>I'm a content editable</h3>
-   <p>Try to edit me!</p>
- </textarea>
-</form>
 
 ```html
 <form>

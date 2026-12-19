@@ -14,7 +14,7 @@ Tree pattern.
 |     Option      |  Type   |  Default  |              Description               |
 | :-------------: | :-----: | :-------: | :------------------------------------: |
 |      data       |  jSON   | undefined | load data structure directly into tree |
-|     dataUrl     |  jSON   | undefined |       Load data from remote url        |
+|     dataUrl     | string  | undefined |       Load data from remote url        |
 |    autoOpen     | boolean |   false   |        auto open tree contents         |
 |   dragAndDrop   | boolean |   false   |       node drag and drop support       |
 |   selectable    | boolean |   true    |       if nodes can be selectable       |

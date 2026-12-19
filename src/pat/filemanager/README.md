@@ -59,6 +59,7 @@ required (it defaults to the current page URL with a trailing
 | folderType           | string  | "Folder"                           | Portal type created for folders recreated from an OS folder drop (see *Folder drop* below).   |
 | viewActionTypes      | array   | ["File", "Image"]                  | Portal types opened at `…/view` instead of the bare object URL (which would download/display the raw content). Mirrors the registry record `plone.types_use_view_action_in_listings`. |
 | headerSelector       | string  | "#content > header"                | CSS selector of the page header (title / byline / description) kept in sync with the current folder while browsing (see *Context header sync* below). |
+| storageKey | string | "pat-filemanager" | Prefix for saved preferences. Storybook uses an empty string so Controls take precedence over previous selections. |
 
 ### Column keys
 
@@ -246,11 +247,24 @@ All user-facing strings are routed through the patternslib i18n bridge
 
 ## Default
 
+Storybook maps `https://example.org/Plone` to a temporary catalog. Try the Photos folder, sort by title, upload a file or change the view. Remount the example to reset its contents.
+
 ```html
+<header><h2>Home</h2></header>
 <div
     class="pat-filemanager"
-    data-pat-filemanager='{"contextUrl": "http://localhost:8080/Plone/folder", "portalUrl": "http://localhost:8080/Plone"}'
+    data-pat-filemanager='{"contextUrl": "https://example.org/Plone", "portalUrl": "https://example.org/Plone", "defaultView": "table", "defaultBatchSize": 10, "sortOn": "getObjPositionInParent", "sortOrder": "ascending"}'
 ></div>
+```
+
+## Image grid
+
+```html
+<div class="pat-filemanager" data-pat-filemanager='{
+    "contextUrl": "https://example.org/Plone/photos",
+    "portalUrl": "https://example.org/Plone",
+    "defaultView": "grid"
+}'></div>
 ```
 
 ## Custom columns and initial sort
@@ -259,8 +273,8 @@ All user-facing strings are routed through the patternslib i18n bridge
 <div
     class="pat-filemanager"
     data-pat-filemanager='{
-        "contextUrl": "http://localhost:8080/Plone/folder",
-        "portalUrl": "http://localhost:8080/Plone",
+        "contextUrl": "https://example.org/Plone",
+        "portalUrl": "https://example.org/Plone",
         "activeColumns": ["Title", "portal_type", "review_state", "EffectiveDate"],
         "sortOn": "sortable_title",
         "sortOrder": "ascending",
@@ -275,8 +289,8 @@ All user-facing strings are routed through the patternslib i18n bridge
 <div
     class="pat-filemanager"
     data-pat-filemanager='{
-        "contextUrl": "http://localhost:8080/Plone/folder",
-        "portalUrl": "http://localhost:8080/Plone",
+        "contextUrl": "https://example.org/Plone",
+        "portalUrl": "https://example.org/Plone",
         "portalTypes": ["Document", "News Item"]
     }'
 ></div>

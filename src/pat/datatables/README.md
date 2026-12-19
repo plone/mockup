@@ -7,6 +7,18 @@ title: DataTables
 
 This pattern provides the functionality from https://datatables.net/
 
+## Configuration
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| pageLength | integer | 10 | Number of rows per page. |
+| searching | boolean | true | Show the search box. |
+| paging | boolean | true | Enable pagination. |
+| ordering | boolean | true | Enable column sorting. |
+
+## Sortable table
+
+```html
 <table class="pat-datatables table table-striped table-bordered" id="datatables-example">
     <thead>
         <tr>
@@ -487,3 +499,4 @@ This pattern provides the functionality from https://datatables.net/
         </tr>
     </tfoot>
 </table>
+```
