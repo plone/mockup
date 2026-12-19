@@ -25,13 +25,18 @@ Please use `pat-inject` from Patternslib instead.
 
 ## Examples
 
-### Example 1
+### Local content
 
+```html
 <a href="#" class="pat-contentloader" data-pat-contentloader="content:#clexample1;target:#clexample1target;">Load content</a>
 
 <div id="clexample1target">Original Content</div>
 <div id="clexample1" style="display:none">Replaced Content</div>
 
-### Example 2
+```
 
-<a href="#" class="pat-contentloader" data-pat-contentloader="url:./index.html">Load content</a>
+### Remote content
+
+```html
+<a href="#" class="pat-contentloader" data-pat-contentloader="url:./fragment.html">Load content</a>
+```

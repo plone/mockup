@@ -1,0 +1,76 @@
+.example,
+.reference {
+    font:
+        1rem/1.55 system-ui,
+        sans-serif;
+    color: #233648;
+}
+.example {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 100dvh;
+}
+.example iframe {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    border: 0;
+}
+.example details {
+    border-top: 1px solid #d5dce2;
+    font-size: 0.875rem;
+}
+.example summary {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: #00669b;
+    font-weight: 600;
+}
+.example summary span {
+    float: right;
+    color: #485e71;
+    font-weight: 400;
+}
+.reference {
+    margin: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+    max-width: 70rem;
+    overflow-wrap: anywhere;
+}
+.reference :is(h1, h2, h3) {
+    line-height: 1.25;
+}
+.reference :is(p, li) {
+    max-width: 72ch;
+}
+.reference table {
+    display: block;
+    overflow: auto;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.reference :is(th, td) {
+    padding: 0.6rem;
+    text-align: left !important;
+    vertical-align: top;
+    border-bottom: 1px solid #d5dce2;
+    min-width: 7rem;
+}
+.reference td:last-child {
+    min-width: 18rem;
+}
+.reference a {
+    color: #00669b;
+}
+.reference pre,
+.example pre {
+    background: #f3f6f9;
+    padding: 1rem;
+    margin: 0;
+    overflow: auto;
+}
+.example pre {
+    max-height: 35vh;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

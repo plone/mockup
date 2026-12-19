@@ -16,6 +16,15 @@ The Structure Updater pattern updates the information of the current context aft
 |    titleSelector    | string |   ""    |          CSS selector to match title elements for the current context.           |
 | descriptionSelector | string |   ""    | CSS selector to match description elements of the current context to be updated. |
 
+## Folder navigation event
+
+```html
+<div class="template-folder_contents" data-pat-structureupdater="titleSelector:h2;descriptionSelector:p">
+    <h2>Home</h2><p>All content</p>
+    <button class="btn btn-primary" onclick="$('body').trigger('context-info-loaded', {object: {Title: 'News', Description: 'Latest articles'}})">Open News</button>
+</div>
+```
+
 ## How to customize the Structure Updater pattern
 
 The `mockup-pattern-structureupdater` updates the title and description on the page - if available - when a folder is changed in the structure pattern. It's triggered by the class `template-folder_contents`, which is available on the body tag when the folder contents page is opened. The pattern listens on the `context-info-loaded` event, which is triggered by the structure pattern.

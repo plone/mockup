@@ -19,7 +19,8 @@ We decided to not migrate all examples and no tests.
 |   Option    |  Type  |                           Default                           |                      Description                       |
 | :---------: | :----: | :---------------------------------------------------------: | :----------------------------------------------------: |
 |   target    | string |                            null                             | selector of the target elements to toggle ('undefied') |
-| targetScope |  null  | selector of a target scope element in anchestors ('global') |
+| targetScope | string | global | Selector for an ancestor containing the targets. |
+| value | string | | Class or attribute value to toggle. |
 |  attribute  | string |                            null                             |   element attribute which will be toggeled ('class')   |
 |    event    | string |                            null                             |      event which will trigger toggling ('click')       |
 
@@ -54,7 +55,7 @@ This button goes bigger/smaller!
     <button
         type="button"
         class="btn btn-primary pat-toggle mb-2"
-        data-pat-toggle="value:badge-success;target:.targetElement"
+        data-pat-toggle="value:bg-success;target:.targetElement"
     >
         This button is toggling the background of a element.</button
     ><br />

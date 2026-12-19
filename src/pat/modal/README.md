@@ -47,7 +47,7 @@ Show content in a modal.
 <a
     href="#modal2"
     class="plone-btn plone-btn-large plone-btn-primary pat-plone-modal"
-    data-pat-plone-modal="{'width': '400', 'buttons': ['.plone-btn']}"
+    data-pat-plone-modal='{"width": 400, "buttons": [".plone-btn"]}'
     >Modal with buttons</a
 >
 <div id="modal2" style="display: none">
