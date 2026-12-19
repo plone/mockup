@@ -128,7 +128,7 @@ Deprecated patterns:
 
 ### Storybook
 
-`make serve` runs the HTML renderer with the same webpack bundle as Plone. Choose a story, edit **Controls**, then expand **HTML** to copy the resulting markup. **Reference** shows the pattern README. The Reference group also contains documentation for patterns not shipped in the bundle.
+`make serve` runs the HTML renderer with the same webpack bundle as Plone. Choose a story, edit **Controls**, then expand **HTML** to copy the resulting markup. Open **Documentation** under each pattern to read its README, options and examples. For patterns not included in Mockup, see the [PatternsLib documentation](https://patternslib.com/).
 
 To add an example, put a heading and a fenced `html` block in `src/pat/<pattern>/README.md` (for control panels, `src/pat/controlpanels/<module>.md`). No JavaScript story or duplicate live HTML is needed. For example:
 

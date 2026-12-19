@@ -31,7 +31,10 @@ test("every demo loads the real bundle under the Pages prefix", async ({ page })
     const registered = new Set();
     const documented = new Set();
     for (const { id, title } of Object.values(entries)) {
-        if (id.endsWith("--reference")) continue;
+        if (id.endsWith("--documentation")) {
+            expect(entries[id.replace(/--documentation$/, "--default")]).toBeDefined();
+            continue;
+        }
         await test.step(id, async () => {
             const demo = await open(page, id);
             const names = await demo.locator("body").evaluate(() =>
@@ -57,9 +60,15 @@ test("TinyMCE's link dialog opens the contentbrowser", async ({ page }) => {
     await expect(demo.getByText("About Plone", { exact: true })).toBeVisible();
 });
 
-test("Controls remount the filemanager and update the HTML", async ({ page }) => {
-    await page.goto("?path=/story/mockup-pat-filemanager--default");
+test("Controls appear on demos and update the filemanager and its HTML", async ({
+    page,
+}) => {
+    await page.goto("?path=/story/mockup-pat-filemanager--documentation");
     const canvas = page.frameLocator("#storybook-preview-iframe");
+    await expect(canvas.locator("article")).toBeVisible();
+    await expect(page.getByRole("tab", { name: /Controls/ })).toBeHidden();
+    await page.getByText("Default", { exact: true }).click();
+    await expect(page.getByRole("tab", { name: /Controls/ })).toBeVisible();
     const demo = canvas.frameLocator(".example iframe");
     await expect(demo.locator("[data-fm-item]")).toHaveCount(10);
     await page.locator("#control-defaultView").selectOption({ label: "grid" });
@@ -96,16 +105,34 @@ test("select an item and upload another in the contentbrowser", async ({ page })
     await expect(demo.locator(".pat-contentbrowser")).toHaveValue(/demo-\d+,demo-\d+/);
 });
 
-test("the reference contains the README, including the example source", async ({
+test("documentation fits narrow screens without horizontal scrolling", async ({
     page,
 }) => {
-    await page.goto("iframe.html?viewMode=story&id=mockup-pat-filemanager--reference");
+    await page.setViewportSize({ width: 393, height: 800 });
+    await page.goto(
+        "iframe.html?viewMode=story&id=mockup-pat-filemanager--documentation",
+    );
     await expect(
         page.getByRole("heading", { name: "Configuration", exact: true }),
     ).toBeVisible();
-    await expect(page.locator(".reference pre").first()).toContainText(
+    await expect(page.locator("article pre").first()).toContainText(
         "data-pat-filemanager",
     );
+    await expect(page.locator("article td").first()).toHaveAttribute(
+        "data-label",
+        "Option",
+    );
+    await expect(
+        page.getByRole("link", { name: "PatternsLib documentation" }),
+    ).toHaveAttribute("href", "https://patternslib.com/");
+    const wide = await page
+        .locator("article, article table, article pre")
+        .evaluateAll((elements) =>
+            elements
+                .filter((el) => el.scrollWidth > el.clientWidth)
+                .map((el) => el.tagName),
+        );
+    expect(wide).toEqual([]);
 });
 
 test("a plain HTML example responds to clicks", async ({ page }) => {

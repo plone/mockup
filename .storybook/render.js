@@ -2,8 +2,18 @@ import "./preview.css";
 
 export function documentation(html) {
     const article = document.createElement("article");
-    article.className = "reference";
+    article.className = "documentation";
     article.innerHTML = html;
+    for (const table of article.querySelectorAll("table")) {
+        const headers = table.tHead.rows[0].cells;
+        for (const cell of table.querySelectorAll("td")) {
+            cell.dataset.label = headers[cell.cellIndex].textContent.trim();
+        }
+    }
+    article.insertAdjacentHTML(
+        "beforeend",
+        `<footer>For patterns outside Mockup, see the <a href="https://patternslib.com/" target="_blank" rel="noopener">PatternsLib documentation</a>.</footer>`,
+    );
     return article;
 }
 

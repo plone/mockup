@@ -91,17 +91,16 @@ export function parseReadme(markdown) {
         }
     }
     // Eleventy READMEs also contain a second, unfenced copy of each example.
-    const reference = md.renderer.render(
+    const html = md.renderer.render(
         tokens.filter((token) => token.type !== "html_block"),
         md.options,
     );
-    return { reference, examples, argTypes: controls(reference) };
+    return { html, examples, argTypes: controls(html) };
 }
 
 function storyFile(title, pattern, markdown, demo) {
-    const { reference, examples, argTypes } = parseReadme(markdown);
-    if (demo || title.startsWith("Reference/")) examples.length = 0;
-    if (demo) examples.push({ name: "Default", markup: demo });
+    const { html, examples, argTypes } = parseReadme(markdown);
+    const stories = demo ? [{ name: "Default", markup: demo }] : examples;
     const lines = [
         'import { example, documentation } from "../render.js";',
         `export default { title: ${JSON.stringify(title)} };`,
@@ -125,7 +124,7 @@ function storyFile(title, pattern, markdown, demo) {
             table: { category: "Storybook" },
         };
     }
-    for (const [index, { name, markup }] of examples.entries()) {
+    for (const [index, { name, markup }] of stories.entries()) {
         const args = argumentsFor(markup, pattern);
         if (hasCatalog) args.useFixtures = true;
         if (markup.includes(`pat-${pattern}`)) {
@@ -144,9 +143,9 @@ function storyFile(title, pattern, markdown, demo) {
         };`);
     }
     lines.push(
-        `export const Reference = { render: () => documentation(${JSON.stringify(reference)}) };`,
+        `export const Documentation = { render: () => documentation(${JSON.stringify(html)}) };`,
     );
-    return { code: lines.join("\n"), count: examples.length };
+    return { code: lines.join("\n"), count: stories.length };
 }
 
 export function generate() {
@@ -171,8 +170,7 @@ export function generate() {
             markdown,
             demo,
         );
-        if (!count && group !== "Reference")
-            throw new Error(`Missing example for ${pattern}`);
+        if (!count) throw new Error(`Missing example for ${pattern}`);
         const filename = `${group}-${pattern}.stories.js`;
         stale.delete(filename);
         const file = `${output}/${filename}`;
@@ -188,23 +186,14 @@ export function generate() {
         add(panel ? "Control panels" : "Mockup", pattern, read(file));
     }
 
-    const external = "docs/external/@patternslib";
-    const references = new Map();
-    for (const file of globSync(`${external}/**/*.md`)) {
-        const pattern = basename(dirname(file)).replace(/^pat-/, "");
-        const installed = file.replace("docs/external", "node_modules");
-        references.set(pattern, existsSync(installed) ? installed : file);
-    }
     for (const demo of globSync(".storybook/patternslib/*.html")) {
         const pattern = basename(demo, ".html");
-        const installed = `node_modules/@patternslib/patternslib/src/pat/${pattern}/documentation.md`;
-        const file =
-            references.get(pattern) ??
-            (existsSync(installed) ? installed : demo.replace(/\.html$/, ".md"));
+        const installed =
+            pattern === "code-editor"
+                ? "node_modules/@patternslib/pat-code-editor/README.md"
+                : `node_modules/@patternslib/patternslib/src/pat/${pattern}/documentation.md`;
+        const file = existsSync(installed) ? installed : demo.replace(/\.html$/, ".md");
         add("PatternsLib", pattern, read(file), read(demo));
-        references.delete(pattern);
     }
-    for (const [pattern, file] of references) add("Reference", pattern, read(file));
-    add("Reference", "texteditor", read("src/pat/texteditor/README.md"));
     for (const filename of stale) unlinkSync(`${output}/${filename}`);
 }

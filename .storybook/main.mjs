@@ -13,7 +13,6 @@ export default {
                 ["pat-filemanager", "pat-contentbrowser"],
                 "Control panels",
                 "PatternsLib",
-                "Reference",
             ],
         },
     ],
