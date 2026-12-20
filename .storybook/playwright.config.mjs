@@ -8,7 +8,7 @@ export default defineConfig({
     },
     webServer: {
         command:
-            "pnpm exec vite preview --base /mockup/ --outDir storybook-static --host 127.0.0.1 --port 6106 --strictPort",
+            "pnpm exec vite preview --base /mockup/ --outDir _site --host 127.0.0.1 --port 6106 --strictPort",
         cwd: process.cwd(),
         url: "http://127.0.0.1:6106/mockup/",
     },

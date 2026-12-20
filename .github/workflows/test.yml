@@ -26,3 +26,7 @@ jobs:
     - run: pnpm install
     - run: make eslint
     - run: pnpm test
+    - run: pnpm build
+    - run: pnpm test:storybook
+      env:
+        PLAYWRIGHT_CHANNEL: chrome

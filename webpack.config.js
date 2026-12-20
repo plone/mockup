@@ -256,12 +256,6 @@ module.exports = () => {
         };
     }
 
-    if (process.env.DEPLOYMENT === "docs") {
-        config.output.path = path.resolve(
-            __dirname,
-            "./_site/dist/mockup/"
-        );
-    }
     if (process.env.DEPLOYMENT === "plone") {
         config.output.path = path.resolve(
             __dirname,

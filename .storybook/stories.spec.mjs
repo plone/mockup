@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-const { entries } = JSON.parse(readFileSync("storybook-static/index.json", "utf8"));
+const { entries } = JSON.parse(readFileSync("_site/index.json", "utf8"));
 const file = {
     name: "minutes.txt",
     mimeType: "text/plain",
@@ -57,6 +57,27 @@ test("every demo loads the real bundle under the Pages prefix", async ({ page })
     // TinyMCE creates this dialog with its editor instance, not via a standalone HTML trigger.
     registered.delete("linkmodal");
     expect(documented).toEqual(registered);
+});
+
+test("Eleventy links open the right stories under the Pages prefix", async ({
+    page,
+}) => {
+    for (const [path, story] of [
+        ["pat/toggle/", "mockup-pat-toggle"],
+        ["pat/contenbrowser/index.html", "mockup-pat-contentbrowser"],
+        ["pat/portletmanager/", "mockup-pat-manage-portlets"],
+        ["pat/texteditor/", "patternslib-pat-code-editor"],
+        [
+            "docs/external/@patternslib/patternslib/src/pat/inject/documentation/",
+            "patternslib-pat-inject",
+        ],
+    ]) {
+        await page.goto(path);
+        await expect(page).toHaveURL(`?path=/story/${story}--default`);
+        await expect(
+            page.frameLocator("#storybook-preview-iframe").locator(".example iframe"),
+        ).toBeVisible();
+    }
 });
 
 test("TinyMCE's link dialog opens the contentbrowser", async ({ page }) => {

@@ -1,4 +1,4 @@
-name: build mockup docs with webpack and 11ty
+name: build Mockup Storybook
 
 on:
   pull_request_target:

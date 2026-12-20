@@ -85,8 +85,7 @@ serve-webpack: install
 
 .PHONY: docs
 docs: install
-	$(PNPM) run build:webpack:docs
-	$(PNPM) run build:docs
+	$(PNPM) run build
 
 
 # The bundle for a release, built from a clean state.
