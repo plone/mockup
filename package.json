@@ -58,15 +58,21 @@
         "@babel/core": "^8.0.6",
         "@babel/preset-typescript": "^8.0.7",
         "@patternslib/dev": "^4.7.2",
+        "@playwright/test": "1.63.0",
+        "@storybook/html-vite": "11.0.7",
         "babel-loader": "^10.1.1",
         "css.escape": "^1.5.1",
+        "jsdom": "26.1.0",
+        "markdown-it": "14.3.3",
         "nise": "^6.1.5",
         "npm-run-all2": "^9.1.0",
         "rimraf": "^6.1.4",
+        "storybook": "11.0.7",
         "svelte-jester": "^5.0.0",
         "svelte-loader": "^3.2.4",
         "svelte-preprocess": "^6.0.5",
-        "svg-inline-loader": "^0.8.2"
+        "svg-inline-loader": "^0.8.2",
+        "vite": "^8.4.4"
     },
     "scripts": {
         "clean": "rimraf docs/_site",
@@ -86,6 +92,9 @@
         "start:webpack": "NODE_ENV=development webpack serve --config webpack.config.js",
         "start:docs": "ELEVENTY_ENV=development npx @11ty/eleventy --serve --port 8001 ",
         "start": "npm run clean && npm-run-all --parallel start:*",
+        "storybook": "run-s build:webpack:dev && storybook dev --port 6006",
+        "build:storybook": "run-s build:webpack && storybook build",
+        "test:storybook": "playwright test --config .storybook/playwright.config.mjs",
         "test": "jest",
         "testwatch": "jest --watch",
         "i18n": "node src/i18n.js"

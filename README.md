@@ -133,6 +133,20 @@ Deprecated patterns:
 
 ## Development
 
+### Storybook
+
+Run `pnpm storybook` to build Mockup and open Storybook at http://localhost:6006.
+The first stories cover `formautofocus`, `formunloadalert`, `preventdoublesubmit`, `sortable` and `toggle`.
+Edit **Controls** to try options, expand **HTML** to copy the markup, or open **Documentation** to read the README.
+
+`.storybook/stories.mjs` reads the patterns' existing fenced `html` examples and option tables.
+Edit the README, not the generated stories. Restart `pnpm storybook` after changing the webpack bundle.
+
+Run `pnpm build:storybook` for a static build in `storybook-static/`.
+Run `pnpm exec playwright install chromium` once and `pnpm test:storybook` to test that build.
+
+### Documentation server
+
 You can directly develop with the 11ty based documentation / demo server by running `make serve`.
 
 If you want to develop in Plone, you have two options:

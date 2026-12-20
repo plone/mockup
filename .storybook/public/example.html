@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Mockup example</title>
+        <link rel="stylesheet" href="./bootstrap/bootstrap.min.css" />
+    </head>
+    <body class="p-3">
+        <main id="content"></main>
+        <script>
+            document.querySelector("main").innerHTML =
+                window.frameElement?.example || "";
+        </script>
+        <script src="./mockup/bundle.min.js"></script>
+    </body>
+</html>

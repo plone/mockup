@@ -12,6 +12,9 @@
 devsrc/*
 dist/
 docs/_site
+/.storybook/generated/
+/storybook-static/
+/test-results/
 docs/mockup/patterns
 node_modules/
 stats.json

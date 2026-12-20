@@ -1,0 +1,113 @@
+.example,
+.documentation {
+    background: white;
+    font:
+        1rem/1.55 system-ui,
+        sans-serif;
+    color: #233648;
+}
+.example {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 100dvh;
+}
+.example iframe {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    border: 0;
+}
+.example details {
+    border-top: 1px solid #d5dce2;
+    font-size: 0.875rem;
+}
+.example summary {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: #00669b;
+    font-weight: 600;
+}
+.documentation {
+    margin: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+    max-width: 70rem;
+    overflow-wrap: anywhere;
+}
+.documentation :is(h1, h2, h3) {
+    line-height: 1.25;
+    text-wrap: balance;
+}
+.documentation :is(p, li) {
+    max-width: 72ch;
+}
+.documentation footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #d5dce2;
+}
+.documentation a {
+    color: #00669b;
+}
+.documentation table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+.documentation :is(th, td) {
+    padding: 0.6rem;
+    text-align: left !important;
+    vertical-align: top;
+    border-bottom: 1px solid #d5dce2;
+}
+.documentation th {
+    background: #f3f6f9;
+}
+@media (width > 48rem) {
+    .documentation th {
+        min-width: 6rem;
+    }
+    .documentation th:first-child {
+        min-width: 10rem;
+    }
+}
+@media (max-width: 48rem) {
+    .documentation thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    .documentation :is(table, tbody, tr) {
+        display: block;
+    }
+    .documentation tr {
+        padding: 0.75rem 0;
+        border-top: 1px solid #d5dce2;
+    }
+    .documentation td {
+        --label-width: min(8rem, 35vw);
+        display: flow-root;
+        padding: 0.2rem 0 0.2rem var(--label-width);
+        border: none;
+    }
+    .documentation td::before {
+        content: attr(data-label) / "";
+        float: left;
+        margin-left: calc(-1 * var(--label-width));
+        width: calc(var(--label-width) - 0.75rem);
+        font-weight: 600;
+    }
+}
+.documentation pre,
+.example pre {
+    background: #f3f6f9;
+    padding: 1rem;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.example pre {
+    max-height: 35vh;
+    overflow: auto;
+}
