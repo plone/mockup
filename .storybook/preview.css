@@ -27,6 +27,11 @@
     color: #00669b;
     font-weight: 600;
 }
+.example summary span {
+    float: right;
+    color: #485e71;
+    font-weight: 400;
+}
 .documentation {
     margin: auto;
     padding: clamp(1rem, 4vw, 3rem);

@@ -136,11 +136,16 @@ Deprecated patterns:
 ### Storybook
 
 Run `pnpm storybook` to build Mockup and open Storybook at http://localhost:6006.
-The first stories cover `formautofocus`, `formunloadalert`, `preventdoublesubmit`, `sortable` and `toggle`.
+The stories cover Mockup patterns, control panels and the PatternsLib patterns shipped in the bundle.
 Edit **Controls** to try options, expand **HTML** to copy the markup, or open **Documentation** to read the README.
 
-`.storybook/stories.mjs` reads the patterns' existing fenced `html` examples and option tables.
+`.storybook/stories.mjs` follows the imports in `src/patterns.js`. Add a heading and a fenced `html` example to `src/pat/<pattern>/README.md` (for control panels, `src/pat/controlpanels/<module>.md`). The heading names the story, `data-pat-*` supplies initial values and the `Option | Type | Default | Description` table defines Controls. Bundled PatternsLib examples live in `.storybook/patternslib/`.
+
 Edit the README, not the generated stories. Restart `pnpm storybook` after changing the webpack bundle.
+
+Each example uses a fresh document. The in-memory fixtures simulate a small Plone catalog, not authentication, permissions or workflow rules. Changes and uploads are temporary and reset when you remount a story or change a control.
+
+For live testing, serve the static Storybook and a disposable Plone site on the same origin and sign in to that site. In Controls, set absolute `portalUrl` and `contextUrl` for the filemanager, or `rootUrl` and `vocabularyUrl` for the contentbrowser (also match `rootPath` to the physical site path). Switch off `useFixtures` to send requests to Plone. Writes in that mode are real.
 
 Run `pnpm build:storybook` for a static build in `storybook-static/`.
 Run `pnpm exec playwright install chromium` once and `pnpm test:storybook` to test that build.

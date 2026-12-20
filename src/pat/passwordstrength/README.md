@@ -35,6 +35,6 @@ Check the strength of a password.
 <input
     type="password"
     class="pat-passwordstrength"
-    data-pat-passwordstrength="zxcvbn: //lowe.github.io/tryzxcvbn/zxcvbn.js"
+    data-pat-passwordstrength="zxcvbn: ./zxcvbn.js"
 />
 ```

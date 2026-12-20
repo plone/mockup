@@ -61,6 +61,7 @@ For example, to use the TinyMCE pattern for the HTML mimetype, use "text/html": 
  <option value="text/html">text/html</option>
  <option value="text/plain" selected="selected">text/plain</option>
 </select>
+
 ```html
 <textarea name="text">
  <h1>hello world</h1>

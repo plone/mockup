@@ -18,12 +18,14 @@ export function documentation(html) {
 }
 
 export function example(pattern, markup) {
-    return (args) => {
+    return ({ useFixtures = true, extraOptions, ...args }) => {
         const template = document.createElement("template");
         template.innerHTML = markup;
         const attribute = `data-pat-${pattern}`;
         const options = Object.fromEntries(
-            Object.entries(args).filter(([, value]) => value !== undefined),
+            Object.entries({ ...args, ...extraOptions }).filter(
+                ([, value]) => value !== undefined,
+            ),
         );
         if (Object.keys(options).length) {
             for (const element of template.content.querySelectorAll(
@@ -41,11 +43,19 @@ export function example(pattern, markup) {
                 `data-pat-${key}='${value.replaceAll("'", "&#39;").replaceAll("&quot;", '"')}'`,
         );
         view.querySelector("code").textContent = source;
+        if (["filemanager", "contentbrowser"].includes(pattern)) {
+            const status = document.createElement("span");
+            status.textContent = useFixtures
+                ? "Temporary catalog"
+                : "Live Plone · changes are saved";
+            view.querySelector("summary").append(status);
+        }
         // A fresh document also resets global handlers, overlays and history on args changes.
         const frame = document.createElement("iframe");
         frame.title = `pat-${pattern}`;
         frame.src = "./example.html";
         frame.example = template.innerHTML;
+        frame.useFixtures = useFixtures;
         view.append(frame);
         return view;
     };

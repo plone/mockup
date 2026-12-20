@@ -30,10 +30,11 @@ Show the recurrence widget.
 </label>
 
 ```html
+<label>Start date: <input name="start-1" type="date" value="2026-01-01" /></label>
 <textarea
     class="pat-recurrence"
     data-pat-recurrence='{
-        "startField": "[name=start-2]"
+        "startField": "[name=start-1]"
     }'
 ></textarea>
 ```
@@ -59,6 +60,7 @@ However, you can enable it with the `allowAdditionalDates` feature.
 </label>
 
 ```html
+<label>Start date: <input name="start-2" type="date" value="2026-01-01" /></label>
 <textarea
     class="pat-recurrence"
     data-pat-recurrence='{

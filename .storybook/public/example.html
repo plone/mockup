@@ -4,14 +4,63 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Mockup example</title>
-        <link rel="stylesheet" href="./bootstrap/bootstrap.min.css" />
+        <link rel="stylesheet" href="./bootstrap.min.css" />
+        <style>
+            body {
+                --plone-state-private: #be3030;
+                --plone-state-pending: #ad6500;
+            }
+            .plone-icon svg,
+            .pat-markspeciallinks svg {
+                width: 1em;
+                height: 1em;
+            }
+            #content .pat-filemanager-app {
+                --filemanager-app-margin: 0;
+            }
+            @media (max-width: 36rem) {
+                .pat-filemanager {
+                    overflow-x: auto;
+                }
+            }
+        </style>
+        <script src="./nise.js"></script>
     </head>
-    <body class="p-3">
+    <body class="p-3" data-base-url="registry">
         <main id="content"></main>
-        <script>
-            document.querySelector("main").innerHTML =
-                window.frameElement?.example || "";
+        <script type="module">
+            import { install } from "./fixtures.js";
+            const content = document.querySelector("main");
+            content.innerHTML = window.frameElement?.example || "";
+            if (window.frameElement?.useFixtures === false) {
+                const target = content.querySelector(
+                    ".pat-filemanager, .pat-contentbrowser",
+                );
+                const options = JSON.parse(
+                    target.dataset.patFilemanager || target.dataset.patContentbrowser,
+                );
+                const portal = options.portalUrl || options.rootUrl;
+                const endpoint = options.contextUrl || options.vocabularyUrl;
+                if (
+                    [portal, endpoint].some(
+                        (url) =>
+                            !URL.canParse(url) ||
+                            new URL(url).origin !== location.origin,
+                    )
+                ) {
+                    content.textContent =
+                        "Set portalUrl and contextUrl (or rootUrl and vocabularyUrl) to absolute URLs on this origin before disabling fixtures.";
+                } else {
+                    document.body.dataset.portalUrl = portal;
+                }
+            } else {
+                await install(content);
+            }
+            if (content.firstElementChild) {
+                const script = document.createElement("script");
+                script.src = "./mockup/bundle.min.js";
+                document.head.append(script);
+            }
         </script>
-        <script src="./mockup/bundle.min.js"></script>
     </body>
 </html>

@@ -7,6 +7,7 @@ title: DataTables
 
 This pattern provides the functionality from https://datatables.net/
 
+```html
 <table class="pat-datatables table table-striped table-bordered" id="datatables-example">
     <thead>
         <tr>
@@ -487,3 +488,4 @@ This pattern provides the functionality from https://datatables.net/
         </tr>
     </tfoot>
 </table>
+```

@@ -33,6 +33,6 @@ Provide Plone's live search functionality.
     class="pat-livesearch"
     data-pat-livesearch="ajaxUrl:livesearch.json"
 >
-    <input type="text" />
+    <input type="text" name="q" />
 </form>
 ```

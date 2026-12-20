@@ -25,3 +25,5 @@ docs/adr/
 .storybook/
 storybook-static/
 test-results/
+src/pat/controlpanels/*.md
+src/pat/search/README.md
