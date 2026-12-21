@@ -38,6 +38,10 @@
     max-width: 70rem;
     overflow-wrap: anywhere;
 }
+.documentation img {
+    max-width: 100%;
+    height: auto;
+}
 .documentation :is(h1, h2, h3) {
     line-height: 1.25;
     text-wrap: balance;

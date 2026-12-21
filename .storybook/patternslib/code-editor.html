@@ -1,2 +1,19 @@
-<textarea class="pat-code-editor" data-pat-code-editor="language: css">
+<template title="Edit CSS">
+    <textarea
+        aria-label="Stylesheet"
+        class="pat-code-editor"
+        data-pat-code-editor="language: css"
+    >
 body { color: #00669b; }</textarea>
+</template>
+
+<template title="JavaScript with line numbers">
+    <textarea
+        aria-label="Script"
+        class="pat-code-editor"
+        data-pat-code-editor="language: javascript; linenumbers: true; theme: light"
+    >
+function greet(name) {
+    return `Hello, ${name}!`;
+}</textarea>
+</template>

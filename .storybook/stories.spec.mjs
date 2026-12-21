@@ -59,6 +59,102 @@ test("every demo loads the real bundle under the Pages prefix", async ({ page })
     expect(documented).toEqual(registered);
 });
 
+test("PatternsLib controls cover every registered parser argument", async ({ page }) => {
+    test.setTimeout(90000);
+    const stories = Object.values(entries).filter(({ title }) =>
+        title.startsWith("PatternsLib/"),
+    );
+    for (const { id, title } of stories.filter(({ id }) => id.endsWith("--default"))) {
+        expect(
+            stories.some(
+                (story) => story.title === title && story.id.endsWith("--example-2"),
+            ),
+        ).toBe(true);
+        await page.goto(`?path=/story/${id}`);
+        const demo = page
+            .frameLocator("#storybook-preview-iframe")
+            .frameLocator(".example iframe");
+        const body = demo.locator("body");
+        await expect
+            .poll(() => body.evaluate(() => window.__patternslib_registry_initialized))
+            .toBe(true);
+        const names = await body.evaluate(async (_, name) => {
+            const pattern = window.__patternslib_registry[name];
+            const implementation = pattern.lazy ? await pattern.load() : pattern;
+            return Object.keys(implementation.parser?.parameters ?? {});
+        }, title.split("/pat-")[1]);
+        if (!names.length) continue;
+        await page.getByRole("tab", { name: /Controls/ }).click();
+        const rows = page.locator("tbody tr td:first-child");
+        await expect
+            .poll(() => rows.allTextContents(), { message: title })
+            .toEqual(expect.arrayContaining(names));
+    }
+});
+
+test("inject controls change the live trigger and HTML", async ({ page }) => {
+    await page.goto("?path=/story/patternslib-pat-inject--default");
+    const canvas = page.frameLocator("#storybook-preview-iframe");
+    const result = canvas.frameLocator(".example iframe").locator("#result");
+    await expect(result).toHaveText("Original text");
+    await expect(page.locator("#control-trigger option:enabled")).toHaveText([
+        "default",
+        "autoload",
+        "autoload-visible",
+        "idle",
+    ]);
+    await page.locator("#control-trigger").selectOption("autoload");
+    await expect(result).toHaveText("Content loaded from fragment.html.");
+    await canvas.locator(".example summary").click();
+    await expect(canvas.locator(".example code")).toContainText('"trigger":"autoload"');
+});
+
+test("inject diagrams load under the Pages prefix on narrow screens", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 393, height: 800 });
+    await page.goto(
+        "iframe.html?viewMode=story&id=patternslib-pat-inject--documentation",
+    );
+    const diagrams = page.locator("article img");
+    await expect(diagrams).toHaveCount(3);
+    for (const diagram of await diagrams.all()) {
+        await expect
+            .poll(() => diagram.evaluate((image) => image.naturalWidth))
+            .toBeGreaterThan(0);
+        await expect(diagram).toBeVisible();
+    }
+    expect(
+        await page
+            .locator("article")
+            .evaluate((article) => article.scrollWidth <= article.clientWidth),
+    ).toBe(true);
+});
+
+test("inject keeps both mappings, submits forms and restores history", async ({
+    page,
+}) => {
+    const multiple = await open(page, "patternslib-pat-inject--example-4");
+    await multiple.getByRole("link").click();
+    await expect(multiple.locator("#title")).toHaveText("Latest update");
+    await expect(multiple.locator("#news")).toHaveText(
+        "Content loaded from fragment.html.",
+    );
+
+    const form = await open(page, "patternslib-pat-inject--example-7");
+    await form.getByLabel("Name").fill("Grace & Ada");
+    await form.getByRole("button").click();
+    await expect(form.locator("#result")).toHaveText("Hello, Grace & Ada!");
+
+    const history = await open(page, "patternslib-pat-inject--example-8");
+    await history.getByRole("link").click();
+    await expect(history.locator("#result")).toHaveText(
+        "Content loaded from fragment.html.",
+    );
+    await history.getByRole("button", { name: "Back" }).click();
+    await expect(history.locator("#result")).toContainText("Use Back");
+});
+
 test("Eleventy links open the right stories under the Pages prefix", async ({
     page,
 }) => {

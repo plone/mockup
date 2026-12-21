@@ -1,6 +1,20 @@
-<form>
-    <label><input type="checkbox" name="custom" /> Custom title</label>
-    <label class="pat-depends" data-pat-depends="condition: custom; action: both"
-        >Title <input
-    /></label>
-</form>
+<template title="Show and enable">
+    <form>
+        <label><input type="checkbox" name="custom" /> Custom title</label>
+        <label class="pat-depends" data-pat-depends="condition: custom; action: both"
+            >Title <input
+        /></label>
+    </form>
+</template>
+
+<template title="Enable on agreement">
+    <form onsubmit="return false;">
+        <label><input type="checkbox" name="agree" /> I agree to the terms</label>
+        <button
+            class="btn btn-primary pat-depends"
+            data-pat-depends="condition: agree; action: enable"
+        >
+            Continue
+        </button>
+    </form>
+</template>

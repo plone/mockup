@@ -140,7 +140,9 @@ To add an example, put a heading and a fenced `html` block in `src/pat/<pattern>
 ```
 ````
 
-`.storybook/stories.mjs` follows the imports in `src/patterns.js`. It uses the heading for the example name, reads initial values from `data-pat-*` and builds Controls from the `Option | Type | Default | Description` table. Use JSON for nested options. Generated story files are ignored. Bundled PatternsLib examples live in `.storybook/patternslib/`.
+`.storybook/stories.mjs` follows the imports in `src/patterns.js`. It uses the heading for the example name, reads initial values from `data-pat-*` and builds Controls from the `Option | Type | Default | Description` table. Use JSON for nested options. Generated story files are ignored.
+
+For bundled PatternsLib patterns, add one `<template title="…">` per runnable example in `.storybook/patternslib/<pattern>.html`. The first template keeps the `--default` link. The generator loads the built Mockup bundle in jsdom and reads the registered parsers for option names, defaults and choices. It uses the installed documentation for descriptions. Keep examples self-contained: replace remote URLs with local files or responses in `.storybook/public/fixtures.js`.
 
 Each example runs in a fresh document. The in-memory fixtures in `.storybook/public/` simulate a small Plone catalog, not authentication, permissions, workflow rules or persistent storage. Files stay in the browser. Changing a control or remounting starts over. Test real server behavior against a disposable Plone site, not production.
 

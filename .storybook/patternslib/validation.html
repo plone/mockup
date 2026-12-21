@@ -1,4 +1,22 @@
-<form class="pat-validation" onsubmit="return false;">
-    <label>Email <input class="form-control" type="email" required /></label>
-    <button class="btn btn-primary" type="submit">Validate</button>
-</form>
+<template title="Required email">
+    <form class="pat-validation" onsubmit="return false;">
+        <label>Email <input class="form-control" type="email" required /></label>
+        <button class="btn btn-primary" type="submit">Validate</button>
+    </form>
+</template>
+
+<template title="Limit selected values">
+    <form
+        class="pat-validation"
+        data-pat-validation="min-values: 1; max-values: 2"
+        onsubmit="return false;"
+    >
+        <fieldset>
+            <legend>Choose one or two types</legend>
+            <label><input type="checkbox" name="type" value="page" /> Pages</label>
+            <label><input type="checkbox" name="type" value="image" /> Images</label>
+            <label><input type="checkbox" name="type" value="file" /> Files</label>
+        </fieldset>
+        <button class="btn btn-primary" type="submit">Validate</button>
+    </form>
+</template>

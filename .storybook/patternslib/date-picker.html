@@ -1,8 +1,32 @@
-<label
-    >Date
-    <input
-        class="pat-date-picker"
-        type="date"
-        value="2026-01-21"
-        data-pat-date-picker="first-day: 1"
-/></label>
+<template title="Start the week on Monday">
+    <label
+        >Date
+        <input
+            class="pat-date-picker"
+            type="date"
+            value="2026-01-21"
+            data-pat-date-picker="first-day: 1"
+    /></label>
+</template>
+
+<template title="Editable date with week numbers">
+    <label
+        >Date
+        <input
+            class="pat-date-picker"
+            type="date"
+            value="2026-01-21"
+            data-pat-date-picker="behavior: editable; week-numbers: show"
+    /></label>
+</template>
+
+<template title="Localized date">
+    <label
+        >Date
+        <input
+            class="pat-date-picker"
+            type="date"
+            value="2026-01-21"
+            data-pat-date-picker="output-format: Do MMMM YYYY; locale: de"
+    /></label>
+</template>

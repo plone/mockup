@@ -11,6 +11,7 @@ import {
 import { basename, dirname } from "node:path";
 import { JSDOM } from "jsdom";
 import MarkdownIt from "markdown-it";
+import { loadParsers, parserControls, patternExamples } from "./patternslib.mjs";
 
 const output = ".storybook/generated";
 const read = (file) => readFileSync(file, "utf8");
@@ -25,11 +26,17 @@ const choices = {
 function controls(html) {
     const types = {};
     for (const table of JSDOM.fragment(html).querySelectorAll("table")) {
-        if (table.rows[0]?.cells[0]?.textContent.trim() !== "Option") continue;
+        const headers = [...table.querySelectorAll("thead th")].map((cell) =>
+            cell.textContent.trim().toLowerCase(),
+        );
+        if (!["option", "property", "field"].includes(headers[0])) continue;
         for (const row of table.tBodies[0].rows) {
-            const [key, type, value, description] = [...row.cells].map((cell) =>
-                cell.textContent.trim(),
-            );
+            const column = (name) =>
+                row.cells[headers.indexOf(name)]?.textContent.trim();
+            const key = column(headers[0]).replace(/ \(or behaviour\)$/, "");
+            const type = column("type");
+            const value = column("default") ?? column("default value");
+            const description = column("description");
             const control = /boolean/i.test(type)
                 ? "boolean"
                 : /integer|number|float/i.test(type)
@@ -98,9 +105,7 @@ export function parseReadme(markdown) {
     return { html, examples, argTypes: controls(html) };
 }
 
-function storyFile(title, pattern, markdown, demo) {
-    const { html, examples, argTypes } = parseReadme(markdown);
-    const stories = demo ? [{ name: "Default", markup: demo }] : examples;
+function storyFile(title, pattern, { html, examples, argTypes }) {
     const lines = [
         'import { example, documentation } from "../render.js";',
         `export default { title: ${JSON.stringify(title)} };`,
@@ -124,31 +129,40 @@ function storyFile(title, pattern, markdown, demo) {
             table: { category: "Storybook" },
         };
     }
-    for (const [index, { name, markup }] of stories.entries()) {
-        const args = argumentsFor(markup, pattern);
+    lines.push(`const controls = ${JSON.stringify(argTypes)};`);
+    for (const [index, example] of examples.entries()) {
+        const { name, markup, args = argumentsFor(markup, pattern) } = example;
+        const storyControls = {};
         if (hasCatalog) args.useFixtures = true;
         if (markup.includes(`pat-${pattern}`)) {
-            argTypes.extraOptions = {
+            storyControls.extraOptions = {
                 control: "object",
                 description: "Additional data attribute options as JSON.",
                 table: { category: "Storybook" },
             };
         }
         const story = index ? `Example${index + 1}` : "Default";
+        if (args.additionalInjections) {
+            storyControls.additionalInjections = {
+                control: "object",
+                description:
+                    "Additional source and target mappings for the same request.",
+            };
+        }
         lines.push(`export const ${story} = {
             name: ${JSON.stringify(name)},
             args: ${JSON.stringify(args)},
-            argTypes: ${JSON.stringify(argTypes)},
+            argTypes: { ...controls, ...${JSON.stringify(storyControls)} },
             render: example(${JSON.stringify(pattern)}, ${JSON.stringify(markup)}),
         };`);
     }
     lines.push(
         `export const Documentation = { render: () => documentation(${JSON.stringify(html)}) };`,
     );
-    return { code: lines.join("\n"), count: stories.length };
+    return { code: lines.join("\n"), count: examples.length };
 }
 
-export function generate() {
+export async function generate() {
     mkdirSync(`${output}/assets`, { recursive: true });
     for (const file of [
         "docs/favicon.ico",
@@ -157,19 +171,17 @@ export function generate() {
         "node_modules/zxcvbn/dist/zxcvbn.js",
         "src/pat/querystring/test-querystringcriteria.json",
         "src/iconmap.json",
+        ...globSync(
+            "node_modules/@patternslib/patternslib/src/pat/inject/injection-*.svg",
+        ),
     ])
         copyFileSync(file, `${output}/assets/${basename(file)}`);
 
     const stale = new Set(
         readdirSync(output).filter((file) => file.endsWith(".stories.js")),
     );
-    function add(group, pattern, markdown, demo) {
-        const { code, count } = storyFile(
-            `${group}/pat-${pattern}`,
-            pattern,
-            markdown,
-            demo,
-        );
+    function add(group, pattern, readme) {
+        const { code, count } = storyFile(`${group}/pat-${pattern}`, pattern, readme);
         if (!count) throw new Error(`Missing example for ${pattern}`);
         const filename = `${group}-${pattern}.stories.js`;
         stale.delete(filename);
@@ -183,17 +195,27 @@ export function generate() {
         const pattern = source.match(/\bname\s*[:=]\s*"([\w-]+)"/)[1];
         const panel = path.startsWith("controlpanels/");
         const file = panel ? `src/pat/${path}.md` : `src/pat/${dirname(path)}/README.md`;
-        add(panel ? "Control panels" : "Mockup", pattern, read(file));
+        add(panel ? "Control panels" : "Mockup", pattern, parseReadme(read(file)));
     }
 
-    for (const demo of globSync(".storybook/patternslib/*.html")) {
-        const pattern = basename(demo, ".html");
+    const patterns = globSync(".storybook/patternslib/*.html").map((file) =>
+        basename(file, ".html"),
+    );
+    const parsers = await loadParsers(patterns);
+    for (const pattern of patterns) {
+        const demo = `.storybook/patternslib/${pattern}.html`;
         const installed =
             pattern === "code-editor"
                 ? "node_modules/@patternslib/pat-code-editor/README.md"
                 : `node_modules/@patternslib/patternslib/src/pat/${pattern}/documentation.md`;
         const file = existsSync(installed) ? installed : demo.replace(/\.html$/, ".md");
-        add("PatternsLib", pattern, read(file), read(demo));
+        const parser = parsers[pattern];
+        const { html, argTypes } = parseReadme(read(file));
+        add("PatternsLib", pattern, {
+            html: html.replaceAll('src="/src/pat/inject/', 'src="./'),
+            examples: patternExamples(read(demo), parser),
+            argTypes: parserControls(pattern, parser, argTypes),
+        });
     }
     for (const filename of stale) unlinkSync(`${output}/${filename}`);
 }
