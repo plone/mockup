@@ -568,6 +568,37 @@ describe("Structure", function () {
         ]);
     });
 
+    it("keeps the columns popover open when the button icon is clicked", async function () {
+        registry.scan(this.$el);
+        await utils.timeout(300);
+
+        // jsdom has no layout, so ``:visible`` is false for every element
+        // and the "close popovers when clicking away" handler returns early.
+        // Report the open popovers and the button with its icon as visible.
+        // ``afterEach`` restores the mock.
+        jest.spyOn(Element.prototype, "getClientRects").mockImplementation(function () {
+            const visible =
+                this.closest("#btn-structure-columns") ||
+                this.closest(".popover.active");
+            return visible ? [{}] : [];
+        });
+
+        // In Plone the icon is an inline SVG inside the button.
+        // The tests cannot fetch icons, so add one like it.
+        const $button = this.$el.find("#btn-structure-columns");
+        $button.find("svg").remove();
+        $button.prepend(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3 8h10"></path></svg>',
+        );
+        const path = $button.find("svg path")[0];
+
+        path.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        await utils.timeout(100);
+
+        const $popover = this.$el.find(".popover.attribute-columns");
+        expect($popover.hasClass("active")).toEqual(true);
+    });
+
     ["removed_column", "Description"].forEach((column) => {
         it(`handles saved column ${column} without creating a phantom table column`, async function () {
             Cookies.set(
