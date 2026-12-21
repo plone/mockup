@@ -247,6 +247,7 @@ All user-facing strings are routed through the patternslib i18n bridge
 ## Default
 
 ```html
+<header><h2>Home</h2></header>
 <div
     class="pat-filemanager"
     data-pat-filemanager='{"contextUrl": "http://localhost:8080/Plone/folder", "portalUrl": "http://localhost:8080/Plone"}'

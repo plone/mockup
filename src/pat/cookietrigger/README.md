@@ -20,7 +20,9 @@ START
 END
 
 ```html
+<p>START</p>
 <div class="portalMessage error pat-cookietrigger">
     Cookies are not enabled. You must enable cookies before you can log in.
 </div>
+<p>END</p>
 ```

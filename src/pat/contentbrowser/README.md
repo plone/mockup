@@ -63,7 +63,7 @@ The items also get the CSS class `state-<review_state>`, like the rows of the st
 <input
     type="text"
     class="pat-contentbrowser"
-    data-pat-contentbrowser='{"selectableTypes": ["Document"], "vocabularyUrl": "contentbrowser-test.json"}'
+    data-pat-contentbrowser='{"vocabularyUrl": "contentbrowser-test.json", "rootPath": "/Plone", "mode": "browse", "layout": "list", "upload": true, "maximumSelectionSize": -1, "bSize": 10}'
 />
 ```
 
@@ -73,8 +73,8 @@ The items also get the CSS class `state-<review_state>`, like the rows of the st
 <input
     type="text"
     class="pat-contentbrowser"
-    value="asdf1234gsad,sdfbsfdh345,asdlfkjasdlfkjasdf,kokpoius98"
-    data-pat-contentbrowser="width:30em; vocabularyUrl:contentbrowser-test.json"
+    value="demo-6,missing,demo-7"
+    data-pat-contentbrowser="width:30em; vocabularyUrl:contentbrowser-test.json; separator:,"
 />
 ```
 

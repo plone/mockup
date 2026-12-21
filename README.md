@@ -27,16 +27,9 @@ There are several options to integrate Mockup.
 
 - To install, run: `make install`.
 
-- To run the demo server, do: `make serve`.
-
-    This starts up the webpack build process in watch mode.
-    Any JavaScript changes are immediately compiled.
-    For some changes - like for adding new packages via `npx pnpm add` and then using it you might need to restart.
-    The command also spins up a development server for our `11ty` based documentation and demo pages.
-    If you don't need the docs running, you can run `make serve-webpack` instead, so that only the webpack devserver is running.
-
-- Go to `http://localhost:8000`:
-  On this port our demo and documentation pages are served.
+- Run `make serve` and open [Storybook](http://localhost:6006). Webpack rebuilds the Mockup bundle on source changes. Remount the story to load the new bundle.
+- To serve just the bundle for a Plone instance, run `make serve-webpack` (port 8000).
+- Run `make docs` for a static Storybook in `_site/`. The build also generates redirects from the former Eleventy pattern URLs to the corresponding stories or upstream PatternsLib documentation.
 
 - To build the bundle into the `dist/` directory, run `make build`, or `make watch` to rebuild it whenever you change something.
 
@@ -133,7 +126,29 @@ Deprecated patterns:
 
 ## Development
 
-You can directly develop with the 11ty based documentation / demo server by running `make serve`.
+### Storybook
+
+`make serve` runs the HTML renderer with the same webpack bundle as Plone. Choose a story, edit **Controls**, then expand **HTML** to copy the resulting markup. Open **Documentation** under each pattern to read its README, options and examples. For patterns not included in Mockup, see the [PatternsLib documentation](https://patternslib.com/).
+
+To add an example, put a heading and a fenced `html` block in `src/pat/<pattern>/README.md` (for control panels, `src/pat/controlpanels/<module>.md`). No JavaScript story or duplicate live HTML is needed. For example:
+
+````markdown
+## Toggle size
+
+```html
+<button class="btn btn-primary pat-toggle" data-pat-toggle="value:btn-lg">Toggle</button>
+```
+````
+
+`.storybook/stories.mjs` follows the imports in `src/patterns.js`. It uses the heading for the example name, reads initial values from `data-pat-*` and builds Controls from the `Option | Type | Default | Description` table. Use JSON for nested options. Generated story files are ignored. Bundled PatternsLib examples live in `.storybook/patternslib/`.
+
+Each example runs in a fresh document. The in-memory fixtures in `.storybook/public/` simulate a small Plone catalog, not authentication, permissions, workflow rules or persistent storage. Files stay in the browser. Changing a control or remounting starts over. Test real server behavior against a disposable Plone site, not production.
+
+For live testing, serve the static Storybook and a disposable Plone site on the same origin and sign in to that site. In Controls, set absolute `portalUrl` and `contextUrl` for the filemanager, or `rootUrl` and `vocabularyUrl` for the contentbrowser (also match `rootPath` to the physical site path). Switch off `useFixtures` to send requests to Plone. Writes in that mode are real.
+
+To run the Storybook browser checks after `make docs`, run `pnpm exec playwright install chromium` once and `pnpm test:storybook`. To use an installed Chrome instead, run `PLAYWRIGHT_CHANNEL=chrome pnpm test:storybook`.
+
+### Developing in Plone
 
 If you want to develop in Plone, you have two options:
 
@@ -147,7 +162,7 @@ For more commands inspect Makefile and the script part of the package.json.
 
 ### Running tests
 
-Run `make check` to run all tests including `eslint` checks.
+Run `make check` for the Jest suite and `eslint` checks.
 
 To run individual tests, run:
 

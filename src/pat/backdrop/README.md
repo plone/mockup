@@ -14,6 +14,15 @@ This pattern is deprecated. Just use plain CSS instead.
 
 ---
 
+## Click or press Escape to dismiss
+
+```html
+<div class="pat-backdrop">
+    <button class="btn btn-primary" onclick="$(this.parentNode).data('pattern-backdrop').show()">Show backdrop</button>
+</div>
+<style>.pat-backdrop > div { position: fixed; inset: 0; background: black; }</style>
+```
+
 ## Configuration
 
 |     Option      |  Type   |      Default      |                  Description                   |
