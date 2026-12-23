@@ -1,13 +1,34 @@
-<a
-    class="pat-ajax"
-    href="fragment.html"
-    data-pat-ajax="accept: text/html"
-    onclick="
-        $(this).one(
-            'pat-ajax-success',
-            (event) => (this.nextElementSibling.textContent = event.jqxhr.responseText),
-        )
-    "
-    >Request HTML</a
->
-<pre aria-live="polite"></pre>
+<template title="Request HTML">
+    <a
+        class="pat-ajax"
+        href="fragment.html"
+        data-pat-ajax="accept: text/html"
+        onclick="
+            $(this).one(
+                'pat-ajax-success',
+                (event) =>
+                    (this.nextElementSibling.textContent = event.jqxhr.responseText),
+            )
+        "
+        >Request HTML</a
+    >
+    <pre aria-live="polite"></pre>
+</template>
+
+<template title="Submit a form">
+    <form
+        class="pat-ajax"
+        action="greeting.html"
+        onsubmit="
+            $(this).one(
+                'pat-ajax-success',
+                (event) =>
+                    (this.nextElementSibling.textContent = event.jqxhr.responseText),
+            )
+        "
+    >
+        <label>Name <input name="name" value="Ada" required /></label>
+        <button class="btn btn-primary" type="submit">Request greeting</button>
+    </form>
+    <pre aria-live="polite"></pre>
+</template>

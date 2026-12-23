@@ -1,6 +1,16 @@
-<fieldset class="pat-checklist">
-    <button class="select-all btn btn-secondary">Select all</button>
-    <button class="deselect-all btn btn-secondary">Deselect all</button>
-    <label><input type="checkbox" /> Pages</label>
-    <label><input type="checkbox" /> Images</label>
-</fieldset>
+<template title="Select and deselect">
+    <fieldset class="pat-checklist">
+        <button class="select-all btn btn-secondary">Select all</button>
+        <button class="deselect-all btn btn-secondary">Deselect all</button>
+        <label><input type="checkbox" /> Pages</label>
+        <label><input type="checkbox" /> Images</label>
+    </fieldset>
+</template>
+
+<template title="Toggle all">
+    <fieldset class="pat-checklist" data-pat-checklist="toggle: .all-types">
+        <label><input type="checkbox" class="all-types" /> All types</label>
+        <label><input type="checkbox" checked /> Pages</label>
+        <label><input type="checkbox" /> Images</label>
+    </fieldset>
+</template>

@@ -1,2 +1,82 @@
-<a class="pat-inject" href="fragment.html#result">Load fragment</a>
-<p id="result">Original text</p>
+<template title="Replace content">
+    <a class="pat-inject" href="fragment.html#result">Load fragment</a>
+    <p id="result" aria-live="polite">Original text</p>
+</template>
+
+<template title="Append content">
+    <a
+        class="pat-inject"
+        href="fragment.html#result"
+        data-pat-inject="target: #news::after"
+        >Append update</a
+    >
+    <div id="news" aria-live="polite"><p>First update</p></div>
+</template>
+
+<template title="Prepend content">
+    <a
+        class="pat-inject"
+        href="fragment.html#result"
+        data-pat-inject="target: #news::before"
+        >Prepend update</a
+    >
+    <div id="news" aria-live="polite"><p>First update</p></div>
+</template>
+
+<template title="Multiple targets">
+    <a
+        class="pat-inject"
+        href="fragment.html"
+        data-pat-inject="source: #headline; target: #title && source: #result; target: #news"
+        >Update both sections</a
+    >
+    <article aria-live="polite">
+        <h2 id="title">News</h2>
+        <p id="news">Original text</p>
+    </article>
+</template>
+
+<template title="Autoload">
+    <a class="pat-inject" href="fragment.html#result" data-pat-inject="trigger: autoload"
+        >Load on page open</a
+    >
+    <p id="result" aria-live="polite">Loading…</p>
+</template>
+
+<template title="Delayed autoload">
+    <a
+        class="pat-inject"
+        href="fragment.html#result"
+        data-pat-inject="trigger: autoload; delay: 2s"
+        >Load after two seconds</a
+    >
+    <p id="result" aria-live="polite">Waiting for the update…</p>
+</template>
+
+<template title="Submit a form">
+    <form class="pat-inject" action="greeting.html#result">
+        <label>Name <input name="name" value="Ada" required /></label>
+        <button class="btn btn-primary" type="submit">Greet</button>
+    </form>
+    <p id="result" aria-live="polite"></p>
+</template>
+
+<template title="Record history">
+    <a
+        class="pat-inject"
+        href="fragment.html#result"
+        data-pat-inject="history: record"
+        onclick="
+            this.addEventListener(
+                'pat-inject-success',
+                () => (document.querySelector('button').disabled = !history.state?.url),
+                { once: true },
+            )
+        "
+        >Open update</a
+    >
+    <p id="result" aria-live="polite">
+        Use Back after loading to restore the previous view.
+    </p>
+    <button class="btn btn-secondary" onclick="history.back()" disabled>Back</button>
+</template>

@@ -13,7 +13,7 @@ function listing(params) {
 
 const tree = [{ label: "Site", children: [{ label: "Photos" }, { label: "News" }] }];
 
-function xhrFixtures(config) {
+function xhrFixtures(config, fragment) {
     const server = window.nise.fakeServer.create({ autoRespond: true });
     server.respondWith((xhr) => {
         const url = new URL(xhr.url, base);
@@ -79,8 +79,13 @@ function xhrFixtures(config) {
             return html(
                 '<html><body><main id="content"><h1>Edit portlet</h1><form><label>Title <input value="News" /></label></form></main></body></html>',
             );
-        if (route === "fragment.html")
-            return html('<p id="result">Content loaded from fragment.html.</p>');
+        if (route === "fragment.html") return html(fragment);
+        if (route === "greeting.html") {
+            const result = document.createElement("p");
+            result.id = "result";
+            result.textContent = `Hello, ${params.get("name")}!`;
+            return html(result.outerHTML);
+        }
         if (route === "@@querybuildernumberofresults") return html("2");
         if (route === "@@querybuilder_html_results")
             return html("<ul><li>About Plone</li><li>Conference news</li></ul>");
@@ -123,9 +128,11 @@ export async function install(content) {
     const password = content.querySelector(".pat-passwordstrength");
     if (password && !password.dataset.patPasswordstrength)
         password.dataset.patPasswordstrength = "zxcvbn: ./zxcvbn.js";
-    const [icons, config] = await Promise.all([
+    const [icons, config, fragment] = await Promise.all([
         load("iconmap.json"),
         load("test-querystringcriteria.json"),
+        content.querySelector(".pat-inject, .pat-ajax") &&
+            fetch(asset("fragment.html")).then((response) => response.text()),
     ]);
     const nativeFetch = window.fetch;
     window.fetch = async (input, init = {}) => {
@@ -159,5 +166,5 @@ export async function install(content) {
         }
         return nativeFetch(input, init);
     };
-    xhrFixtures(config);
+    xhrFixtures(config, fragment);
 }

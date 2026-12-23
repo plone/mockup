@@ -1,6 +1,6 @@
 import { generate } from "./stories.mjs";
 
-generate();
+await generate();
 
 export default {
     framework: "@storybook/html-vite",
@@ -26,13 +26,13 @@ export default {
     async viteFinal(config) {
         config.plugins.push({
             name: "mockup-readmes",
-            handleHotUpdate({ file }) {
+            async handleHotUpdate({ file }) {
                 if (
                     file.endsWith(".md") ||
                     file.endsWith("/src/patterns.js") ||
                     file.includes("/.storybook/patternslib/")
                 ) {
-                    generate();
+                    await generate();
                 }
             },
         });

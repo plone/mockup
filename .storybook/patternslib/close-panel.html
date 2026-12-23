@@ -1,7 +1,22 @@
-<button class="btn btn-primary" onclick="this.nextElementSibling.showModal()">
-    Open dialog
-</button>
-<dialog>
-    <p>Click the button to close this panel.</p>
-    <button class="btn btn-primary close-panel">Close</button>
-</dialog>
+<template title="Close a dialog">
+    <button class="btn btn-primary" onclick="this.nextElementSibling.showModal()">
+        Open dialog
+    </button>
+    <dialog aria-label="Example">
+        <p>Click the button to close this panel.</p>
+        <button class="btn btn-primary close-panel">Close</button>
+    </dialog>
+</template>
+
+<template title="Require a valid form">
+    <button class="btn btn-primary" onclick="this.nextElementSibling.showModal()">
+        Edit title
+    </button>
+    <dialog aria-label="Edit title">
+        <form onsubmit="return false;">
+            <label>Title <input required /></label>
+            <button type="submit" class="btn btn-primary close-panel">Done</button>
+            <button type="button" class="btn btn-secondary close-panel">Cancel</button>
+        </form>
+    </dialog>
+</template>

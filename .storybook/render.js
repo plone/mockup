@@ -18,7 +18,7 @@ export function documentation(html) {
 }
 
 export function example(pattern, markup) {
-    return ({ useFixtures = true, extraOptions, ...args }) => {
+    return ({ useFixtures = true, extraOptions, additionalInjections, ...args }) => {
         const template = document.createElement("template");
         template.innerHTML = markup;
         const attribute = `data-pat-${pattern}`;
@@ -27,11 +27,14 @@ export function example(pattern, markup) {
                 ([, value]) => value !== undefined,
             ),
         );
-        if (Object.keys(options).length) {
+        if (Object.keys(options).length || additionalInjections?.length) {
+            const config = additionalInjections?.length
+                ? [options, ...additionalInjections]
+                : options;
             for (const element of template.content.querySelectorAll(
                 `.pat-${pattern}, [${attribute}]`,
             )) {
-                element.setAttribute(attribute, JSON.stringify(options));
+                element.setAttribute(attribute, JSON.stringify(config));
             }
         }
         const view = document.createElement("div");
