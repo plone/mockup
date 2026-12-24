@@ -12,6 +12,7 @@
     /** @type {import("../stores/ClipboardStore.svelte").ClipboardStore} */
     const clipboard = getContext("clipboard");
 
+    const status = getContext("status");
     let open = $state(false);
     /** @type {HTMLButtonElement | undefined} */
     let toggle = $state();
@@ -116,8 +117,12 @@
     }
 
     async function setDefault() {
-        close();
-        await contents.makeDefaultPage(id);
+        closeAndRefocus();
+        try {
+            status.success(await contents.makeDefaultPage(id));
+        } catch (error) {
+            status.error(error.message);
+        }
     }
 </script>
 
@@ -158,9 +163,11 @@
             <button type="button" role="menuitem" title={_t("Move to bottom")} disabled={!canReorder || isLast} onclick={moveBottom}>
                 {_t("Move to bottom")}
             </button>
-            <button type="button" role="menuitem" title={_t("Set as default page")} onclick={setDefault}>
-                {_t("Set as default page")}
-            </button>
+            {#if contents.config.defaultPageTypes?.includes(item.portal_type) && !contents.config.viewActionTypes.includes(item.portal_type)}
+                <button type="button" role="menuitem" title={_t("Set as default page")} onclick={setDefault}>
+                    {_t("Set as default page")}
+                </button>
+            {/if}
         </div>
     {/if}
 </div>

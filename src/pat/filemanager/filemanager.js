@@ -74,6 +74,7 @@ parser.addArgument("context-path");
 parser.addArgument("active-columns");
 parser.addArgument("available-columns");
 parser.addArgument("portal-types");
+parser.addArgument("default-page-types");
 parser.addArgument("search-index");
 parser.addArgument("default-batch-size");
 parser.addArgument("sort-on");

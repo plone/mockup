@@ -53,6 +53,7 @@ export interface ConfigOptions {
     activeColumns?: string[];
     availableColumns?: string[];
     portalTypes?: string[];
+    defaultPageTypes?: string[];
     searchIndex?: string;
     defaultBatchSize?: number;
     sortOn?: string;
@@ -83,6 +84,7 @@ export class ConfigStore {
     activeColumns: string[];
     availableColumns: string[];
     portalTypes: string[];
+    defaultPageTypes: string[];
     searchIndex: string;
     defaultBatchSize: number;
     sortOn: string;
@@ -101,6 +103,7 @@ export class ConfigStore {
             ? opts.availableColumns
             : DEFAULT_AVAILABLE;
         this.portalTypes = opts.portalTypes || [];
+        this.defaultPageTypes = opts.defaultPageTypes ?? [];
         this.searchIndex = opts.searchIndex || "SearchableText";
         this.defaultBatchSize = opts.defaultBatchSize || 25;
         this.sortOn = opts.sortOn || "getObjPositionInParent";

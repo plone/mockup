@@ -483,8 +483,8 @@ export class ContentsStore {
     }
 
     /** Set one child as this folder's default page. */
-    async makeDefaultPage(id: string): Promise<void> {
-        await setDefaultPage({ containerUrl: this.contextUrl, id });
+    async makeDefaultPage(id: string): Promise<string> {
+        return setDefaultPage({ containerUrl: this.contextUrl, id });
     }
 
     /**

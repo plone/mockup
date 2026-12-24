@@ -99,12 +99,26 @@ describe("moveItem", () => {
 });
 
 describe("setDefaultPage", () => {
-    it("PATCHes the container with default_page", async () => {
-        await setDefaultPage({ containerUrl: "http://nohost/plone/folder", id: "doc-1" });
-        expect(mockedRequest).toHaveBeenCalledWith("http://nohost/plone/folder", {
-            method: "PATCH",
-            body: { default_page: "doc-1" },
-        });
+    const choice = { containerUrl: "http://nohost/plone/folder", id: "doc-1" };
+    afterEach(() => {
+        delete global.fetch;
+        document.body.innerHTML = "";
+    });
+
+    it("posts the child id and CSRF token to the classic action", async () => {
+        document.body.innerHTML = '<input name="_authenticator" value="test-token">';
+        global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({status: "success", msg: "Saved"}) });
+        expect(await setDefaultPage(choice)).toBe("Saved");
+        const [url, options] = fetch.mock.calls[0];
+        expect(url).toBe(`${choice.containerUrl}/@@fc-setDefaultPage`);
+        expect(options.method).toBe("POST");
+        expect(options.body.get("id")).toBe(choice.id);
+        expect(options.body.get("_authenticator")).toBe("test-token");
+    });
+
+    it("does not report a warning response as success", async () => {
+        global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({status: "warning", msg: "Missing child"}) });
+        await expect(setDefaultPage(choice)).rejects.toThrow("Missing child");
     });
 });
 
