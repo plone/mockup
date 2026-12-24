@@ -71,6 +71,7 @@ export function injectCriticalCss() {
 parser.addArgument("context-url");
 parser.addArgument("portal-url");
 parser.addArgument("context-path");
+parser.addArgument("classic-clipboard");
 parser.addArgument("active-columns");
 parser.addArgument("available-columns");
 parser.addArgument("portal-types");

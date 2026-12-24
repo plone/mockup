@@ -7,6 +7,7 @@
     import { ContentsStore } from "./stores/ContentsStore.svelte.ts";
     import { ColumnsStore } from "./stores/ColumnsStore.svelte.ts";
     import { SelectionStore } from "./stores/SelectionStore.svelte.ts";
+    import { shareClipboard } from "./api/clipboard.js";
     import { ClipboardStore } from "./stores/ClipboardStore.svelte.ts";
     import { ModalStore } from "./stores/ModalStore.svelte.ts";
     import { ConfirmStore } from "./stores/ConfirmStore.svelte.ts";
@@ -36,6 +37,7 @@
         contextUrl,
         portalUrl = "",
         contextPath = "",
+        classicClipboard,
         activeColumns = [],
         availableColumns = [],
         portalTypes = [],
@@ -71,7 +73,10 @@
     const contents = new ContentsStore(config, storageKey);
     const columns = new ColumnsStore(config, storageKey);
     const selection = new SelectionStore(contents);
-    const clipboard = new ClipboardStore();
+    const clipboard = new ClipboardStore(
+        classicClipboard,
+        classicClipboard ? shareClipboard(contents, classicClipboard.path) : undefined
+    );
     const modal = new ModalStore();
     const confirm = new ConfirmStore();
     const status = new StatusStore();

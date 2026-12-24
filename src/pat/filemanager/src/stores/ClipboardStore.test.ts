@@ -6,6 +6,29 @@ const items = [
 ];
 
 describe("ClipboardStore", () => {
+    it("restores the Classic UI clipboard when mounting Contents", () => {
+        const clip = new ClipboardStore({ op: "cut", items });
+        expect(clip.op).toBe("cut");
+        expect(clip.sources).toEqual(items.map((item) => item.url));
+    });
+
+    it("publishes a new selection before allowing paste", async () => {
+        const publish = jest.fn().mockResolvedValue(undefined);
+        const clip = new ClipboardStore({ op: "cut", items }, publish);
+        const marking = clip.copy([items[1]]);
+        expect(clip.isEmpty).toBe(true);
+        await marking;
+        expect(publish).toHaveBeenCalledWith("copy", [items[1]]);
+        expect(clip.sources).toEqual([items[1].url]);
+    });
+
+    it("discards stale sources if marking fails", async () => {
+        const publish = jest.fn().mockRejectedValue(new Error("Denied"));
+        const clip = new ClipboardStore({ op: "copy", items }, publish);
+        await expect(clip.cut(items)).rejects.toThrow("Denied");
+        expect(clip.isEmpty).toBe(true);
+    });
+
     it("starts empty", () => {
         const clip = new ClipboardStore();
         expect(clip.isEmpty).toBe(true);
