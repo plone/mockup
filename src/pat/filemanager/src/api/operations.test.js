@@ -1,6 +1,7 @@
 import {
     objId,
     pasteItems,
+    checkLinkIntegrity,
     deleteItem,
     deleteItems,
     moveItem,
@@ -52,6 +53,21 @@ describe("pasteItems", () => {
             method: "POST",
             body: { source: ["http://nohost/plone/a"] },
         });
+    });
+});
+
+describe("checkLinkIntegrity", () => {
+    it("lists a source just once per target, even when it contains multiple links", async () => {
+        const a = { "@id": "/a", title: "A" };
+        const b = { "@id": "/b", title: "B" };
+        mockedRequest.mockResolvedValue([
+            { "@id": "/folder", items_total: 3, breaches: [a, b, a] },
+            { "@id": "/folder/sub", items_total: 0, breaches: [a] },
+        ]);
+        expect(await checkLinkIntegrity("/site", ["folder-uid"])).toEqual([
+            { "@id": "/folder", items_total: 3, breaches: [a, b] },
+            { "@id": "/folder/sub", items_total: 0, breaches: [a] },
+        ]);
     });
 });
 
