@@ -18,6 +18,13 @@
     /** @type {import("../stores/ProgressStore.svelte").ProgressStore} */
     const progress = getContext("progress");
 
+    const status = getContext("status");
+    const operation = $derived(clipboard.op === "cut" ? _t("Cut") : _t("Copy"));
+    const pasteDescription = $derived(clipboard.isEmpty ? "" : [
+        _t("Paste (${count} ${op})", { count: clipboard.count, op: operation }),
+        clipboard.items.map((item) => item.title).join(", "),
+        contents.contextUrl,
+    ].join(" → "));
     let busy = $state(false);
     /** @type {HTMLInputElement} */
     let fileInput;
@@ -37,17 +44,25 @@
     );
 
     function toClipboardItems() {
-        return selection.items.map((it) => ({ url: it.url, title: it.title }));
+        return selection.items.map((it) => ({ url: it.url, title: it.title, uid: it.uid }));
     }
 
-    function cut() {
-        clipboard.cut(toClipboardItems());
-        selection.clear();
+    async function cut() {
+        try {
+            await clipboard.cut(toClipboardItems());
+            selection.clear();
+        } catch (error) {
+            status.error(error.message);
+        }
     }
 
-    function copy() {
-        clipboard.copy(toClipboardItems());
-        selection.clear();
+    async function copy() {
+        try {
+            await clipboard.copy(toClipboardItems());
+            selection.clear();
+        } catch (error) {
+            status.error(error.message);
+        }
     }
 
     async function run(action) {
@@ -74,7 +89,7 @@
                 () => contents.paste(op, clipboard.sources),
                 { surface: "dialog" }
             );
-            if (op === "cut") clipboard.clear();
+            if (op === "cut") await clipboard.clear();
         });
     }
 
@@ -135,6 +150,7 @@
     button bar.
 -->
 <div class="filemanager-actions">
+    <span class="visually-hidden" role="status">{pasteDescription}</span>
     <SelectAll />
 
     {#if canSelectAllInQuery}
@@ -188,7 +204,7 @@
             type="button"
             title={_t("Cut")}
             aria-label={_t("Cut")}
-            disabled={busy || selection.isEmpty}
+            disabled={busy || clipboard.pending || selection.isEmpty}
             onclick={cut}
         >
             <Icon name="plone-cut" />
@@ -197,16 +213,15 @@
             type="button"
             title={_t("Copy")}
             aria-label={_t("Copy")}
-            disabled={busy || selection.isEmpty}
+            disabled={busy || clipboard.pending || selection.isEmpty}
             onclick={copy}
         >
             <Icon name="plone-copy" />
         </button>
         <button
             type="button"
-            title={clipboard.isEmpty
-                ? _t("Paste")
-                : _t("Paste (${count} ${op})", { count: clipboard.count, op: clipboard.op })}
+            title={pasteDescription || _t("Paste")}
+            aria-description={pasteDescription || undefined}
             aria-label={_t("Paste")}
             disabled={busy || clipboard.isEmpty}
             onclick={paste}

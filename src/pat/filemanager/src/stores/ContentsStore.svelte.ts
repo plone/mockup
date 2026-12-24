@@ -99,6 +99,12 @@ export class ContentsStore {
         this.selectedTypes = [];
         this.extraCriteria = [];
         this.bStart = 0;
+        this.refreshToolbar();
+        return this.load();
+    }
+
+    refreshToolbar(): void {
+        const clean = this.contextUrl;
         // Tell the Plone toolbar to re-render for the new context, the same way
         // pat-structure does it (toolbar.js listens on body for this event and
         // appends the portal-root-relative path to data-portal-url).
@@ -107,7 +113,6 @@ export class ContentsStore {
             ? clean.slice(portalUrl.length)
             : new URL(clean, this.config.contextUrl).pathname.replace(/\/+$/, "");
         jQuery("body").trigger("structure-url-changed", [toolbarPath]);
-        return this.load();
     }
 
     /**

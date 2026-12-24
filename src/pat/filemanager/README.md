@@ -48,6 +48,7 @@ required (it defaults to the current page URL with a trailing
 | contextUrl           | string  | current page URL (folder)          | restapi URL of the folder to list. A trailing `/folder_contents` is stripped automatically.   |
 | portalUrl            | string  | contextUrl                         | Portal root URL. Needed to derive portal-relative paths for the toolbar sync and breadcrumbs. |
 | contextPath          | string  | pathname of contextUrl             | Portal-relative path of the context.                                                          |
+| classicClipboard     | object  | unset | Opt into the Classic UI clipboard. Pass `{op, items: [{url, title}], path}` from the current `__cp` cookie (empty `items` for an empty clipboard). Cut and copy post UIDs to `@@fc-cut` / `@@fc-copy`, paste still uses REST. `path` is the cookie path. |
 | activeColumns        | array   | image, Title, review_state, ModificationDate | Column keys shown by default (see column keys below). Persisted per user in localStorage. |
 | availableColumns     | array   | all column keys                    | Column keys offered in the column-configuration popover.                                      |
 | portalTypes          | array   | [] (all types)                     | Restrict the listing to these `portal_type`s when no type filter is active.                   |

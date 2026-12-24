@@ -12,6 +12,7 @@
     /** @type {import("../stores/ClipboardStore.svelte").ClipboardStore} */
     const clipboard = getContext("clipboard");
 
+    const status = getContext("status");
     let open = $state(false);
     /** @type {HTMLButtonElement | undefined} */
     let toggle = $state();
@@ -82,14 +83,13 @@
         }
     }
 
-    function cut() {
-        clipboard.cut([{ url, title }]);
-        close();
-    }
-
-    function copy() {
-        clipboard.copy([{ url, title }]);
-        close();
+    async function mark(op) {
+        closeAndRefocus();
+        try {
+            await clipboard[op]([{ url, title, uid: item.UID }]);
+        } catch (error) {
+            status.error(error.message);
+        }
     }
 
     // Single-step reorder within the visible page — the keyboard equivalent of
@@ -144,8 +144,8 @@
         >
             <a role="menuitem" href={openUrl} title={_t("Open")} onclick={close}>{_t("Open")}</a>
             <a role="menuitem" href="{url}/edit" title={_t("Edit")} onclick={close}>{_t("Edit")}</a>
-            <button type="button" role="menuitem" title={_t("Cut")} onclick={cut}>{_t("Cut")}</button>
-            <button type="button" role="menuitem" title={_t("Copy")} onclick={copy}>{_t("Copy")}</button>
+            <button type="button" role="menuitem" title={_t("Cut")} disabled={clipboard.pending} onclick={() => mark("cut")}>{_t("Cut")}</button>
+            <button type="button" role="menuitem" title={_t("Copy")} disabled={clipboard.pending} onclick={() => mark("copy")}>{_t("Copy")}</button>
             <button type="button" role="menuitem" title={_t("Move up")} disabled={!canReorder || isFirst} onclick={moveUp}>
                 {_t("Move up")}
             </button>
