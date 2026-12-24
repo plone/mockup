@@ -221,7 +221,7 @@
                         />
                     </td>
                     {#each columns as column (column.key)}
-                        <td class="filemanager-cell filemanager-cell-{column.type}">
+                        <td class="filemanager-cell filemanager-cell-{column.type}" data-label={_t(column.label)}>
                             <ColumnCell {item} {column} />
                         </td>
                     {/each}

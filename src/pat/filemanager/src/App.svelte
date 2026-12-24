@@ -154,7 +154,8 @@
         const ctx = contents.contextUrl;
         if (ctx === lastContext) return;
         lastContext = ctx;
-        appEl?.scrollIntoView({ block: "start", behavior: "smooth" });
+        appEl?.querySelector(".filemanager-breadcrumbs")?.focus({ preventScroll: true });
+        appEl?.scrollIntoView({ block: "start" });
         if (!isRestoringHistory) {
             const ctxPath = new URL(ctx).pathname.replace(/\/+$/, "");
             history.pushState({ contextUrl: ctx }, "", ctxPath + viewSuffix);

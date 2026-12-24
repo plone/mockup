@@ -64,6 +64,20 @@ afterEach(() => {
     jest.clearAllMocks();
 });
 
+describe("RowActionMenu keyboard navigation", () => {
+    it.each([false, true])("closes on Tab (shift: %s) without trapping the key", async (shiftKey) => {
+        const { target, inst } = render();
+        await open(target);
+        const key = new KeyboardEvent("keydown", { key: "Tab", shiftKey, bubbles: true, cancelable: true });
+        document.activeElement.dispatchEvent(key);
+        await tick();
+        expect(key.defaultPrevented).toBe(false);
+        expect(target.querySelector('[role="menu"]')).toBeNull();
+        expect(document.activeElement).toBe(target.querySelector(".filemanager-rowmenu-toggle"));
+        unmount(inst);
+    });
+});
+
 describe("RowActionMenu reorder controls", () => {
     it("disables Move up / Move to top on the first row", async () => {
         const { target, inst } = render({ index: 0 });

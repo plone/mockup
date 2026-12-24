@@ -51,7 +51,7 @@
     }
 </script>
 
-<nav class="filemanager-breadcrumbs" aria-label={_t("Breadcrumbs")}>
+<nav class="filemanager-breadcrumbs" tabindex="-1" aria-label={_t("Breadcrumbs")}>
     <ol>
         <li>
             <a

@@ -43,8 +43,32 @@
         open = !open;
         if (!open) return;
         await tick();
+        positionMenu();
         focusItem(0);
     }
+
+    function positionMenu() {
+        if (!toggle || !popover) return;
+        const anchor = toggle.getBoundingClientRect();
+        const margin = 8;
+        const below = window.innerHeight - anchor.bottom - margin;
+        const above = anchor.top - margin;
+        const flip = below < popover.scrollHeight && above > below;
+        popover.style.maxHeight = `${Math.max(0, flip ? above : below)}px`;
+        popover.style.top = `${flip ? anchor.top - popover.offsetHeight : anchor.bottom}px`;
+        const right = Math.min(window.innerWidth - margin, anchor.right);
+        popover.style.left = `${Math.max(margin, right - popover.offsetWidth)}px`;
+    }
+
+    $effect(() => {
+        if (!open) return;
+        window.addEventListener("resize", positionMenu);
+        window.addEventListener("scroll", positionMenu, true);
+        return () => {
+            window.removeEventListener("resize", positionMenu);
+            window.removeEventListener("scroll", positionMenu, true);
+        };
+    });
 
     function items() {
         return popover
@@ -67,7 +91,9 @@
     function onMenuKeydown(event) {
         const list = items();
         const current = list.indexOf(/** @type {HTMLElement} */ (document.activeElement));
-        if (event.key === "ArrowDown") {
+        if (event.key === "Tab") {
+            closeAndRefocus();
+        } else if (event.key === "ArrowDown") {
             event.preventDefault();
             focusItem(current + 1);
         } else if (event.key === "ArrowUp") {
@@ -84,12 +110,12 @@
 
     function cut() {
         clipboard.cut([{ url, title }]);
-        close();
+        closeAndRefocus();
     }
 
     function copy() {
         clipboard.copy([{ url, title }]);
-        close();
+        closeAndRefocus();
     }
 
     // Single-step reorder within the visible page — the keyboard equivalent of
