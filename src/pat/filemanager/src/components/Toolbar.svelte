@@ -1,5 +1,5 @@
 <script>
-    import { getContext } from "svelte";
+    import { getContext, tick } from "svelte";
     import { _t } from "../utils/i18n.ts";
     import Icon from "./Icon.svelte";
     import SelectAll from "./SelectAll.svelte";
@@ -40,14 +40,22 @@
         return selection.items.map((it) => ({ url: it.url, title: it.title }));
     }
 
+    let pasteButton;
+
+    async function afterMarking() {
+        selection.clear();
+        await tick();
+        pasteButton?.focus();
+    }
+
     function cut() {
         clipboard.cut(toClipboardItems());
-        selection.clear();
+        afterMarking();
     }
 
     function copy() {
         clipboard.copy(toClipboardItems());
-        selection.clear();
+        afterMarking();
     }
 
     async function run(action) {
@@ -207,6 +215,7 @@
             title={clipboard.isEmpty
                 ? _t("Paste")
                 : _t("Paste (${count} ${op})", { count: clipboard.count, op: clipboard.op })}
+            bind:this={pasteButton}
             aria-label={_t("Paste")}
             disabled={busy || clipboard.isEmpty}
             onclick={paste}
