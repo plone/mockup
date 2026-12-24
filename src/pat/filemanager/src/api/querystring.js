@@ -109,3 +109,10 @@ export function hasValue(widget, value) {
     }
     return value !== "" && value != null;
 }
+
+export function vocabularyTitle(config, field, token) {
+    const title = config?.indexes?.[field]?.values?.[token]?.title;
+    if (!title || field !== "review_state") return title;
+    const suffix = ` [${token}]`;
+    return title.endsWith(suffix) ? title.slice(0, -suffix.length) : title;
+}

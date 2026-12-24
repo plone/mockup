@@ -28,11 +28,9 @@
     class="filemanager-modal-form"
     onsubmit={(e) => { e.preventDefault(); confirm(); }}
 >
+    <p>{data.summary}</p>
     <p class="filemanager-modal-intro">
         {_t("The following items have incoming links. Deleting them may break those links.")}
-        {#if (data?.subItemsTotal ?? 0) > 0}
-            {_t("${subItemsTotal} subitems will also be permanently deleted.", { subItemsTotal: data.subItemsTotal })}
-        {/if}
     </p>
     <ul class="filemanager-integrity-list">
         {#each data?.breaches ?? [] as item (item["@id"])}

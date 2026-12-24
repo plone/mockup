@@ -1,6 +1,7 @@
 import {
     fetchQuerystringConfig,
     typeOptions,
+    vocabularyTitle,
     enabledIndexes,
     operatorsForIndex,
     widgetFor,
@@ -34,6 +35,19 @@ describe("fetchQuerystringConfig", () => {
         const config = await fetchQuerystringConfig("http://nohost/plone");
         expect(config.indexes).toEqual({});
         expect(config.sortable_indexes).toEqual({});
+    });
+});
+
+describe("vocabularyTitle", () => {
+    const config = { indexes: {
+        portal_type: { values: { Article: { title: "Beitrag" } } },
+        review_state: { values: { live: { title: "Veröffentlicht [live]" }, pending: { title: "In review [team]" } } },
+    } };
+    it("uses translated names and hides only the state token suffix", () => {
+        expect(vocabularyTitle(config, "portal_type", "Article")).toBe("Beitrag");
+        expect(vocabularyTitle(config, "review_state", "live")).toBe("Veröffentlicht");
+        expect(vocabularyTitle(config, "review_state", "pending")).toBe("In review [team]");
+        expect(vocabularyTitle(null, "review_state", "live")).toBeUndefined();
     });
 });
 

@@ -117,6 +117,7 @@ describe("SelectionStore", () => {
         expect(contents.fetchAllMatching).toHaveBeenCalledWith([
             "UID",
             "is_folderish",
+            "portal_type",
             "Title",
             "Subject",
         ]);

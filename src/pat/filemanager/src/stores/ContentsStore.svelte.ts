@@ -1,4 +1,5 @@
 import jQuery from "jquery";
+import type { fetchQuerystringConfig } from "../api/querystring.js";
 import { buildCriteria, buildSubtreeCriteria, searchContents } from "../api/contents.js";
 import {
     pasteItems,
@@ -47,6 +48,7 @@ export class ContentsStore {
     private storage: KeyValueStore | null;
 
     items = $state<ContentItem[]>([]);
+    querystring = $state.raw<Awaited<ReturnType<typeof fetchQuerystringConfig>> | null>(null);
     total = $state(0);
     loading = $state(false);
     error = $state<Error | null>(null);
@@ -507,15 +509,13 @@ export class ContentsStore {
     }
 
     /**
-     * Every descendant url beneath an item (excludes the item itself, which
-     * @querystring-search drops as the context UID). Used by recursive
-     * properties; workflow recursion is handled server-side instead.
+     * @querystring-search excludes the context UID, returning descendants only.
      */
-    private async fetchDescendantUrls(itemUrl: string): Promise<string[]> {
+    async fetchDescendants(itemUrl: string): Promise<ContentItem[]> {
         const path = new URL(itemUrl, this.config.contextUrl).pathname.replace(/\/+$/, "");
         const criteria = buildSubtreeCriteria(path);
         const pageSize = 1000;
-        const urls: string[] = [];
+        const descendants: ContentItem[] = [];
         let bStart = 0;
         for (;;) {
             const { items, total } = await searchContents({
@@ -524,13 +524,13 @@ export class ContentsStore {
                 bStart,
                 bSize: pageSize,
                 limit: 1_000_000,
-                metadataFields: ["UID"],
+                metadataFields: ["portal_type"],
             });
-            urls.push(...(items as ContentItem[]).map((it) => it["@id"]));
+            descendants.push(...items);
             bStart += pageSize;
-            if (items.length === 0 || urls.length >= total) break;
+            if (items.length === 0 || descendants.length >= total) break;
         }
-        return urls;
+        return descendants;
     }
 
     /**
@@ -611,8 +611,8 @@ export class ContentsStore {
                 continue;
             }
             if (recursive && it.isFolderish) {
-                const descendants = await this.fetchDescendantUrls(it.url);
-                for (const url of descendants) {
+                const descendants = await this.fetchDescendants(it.url);
+                for (const { "@id": url } of descendants) {
                     try {
                         await patchItem(url, props);
                     } catch (e) {
