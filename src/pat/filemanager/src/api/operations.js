@@ -57,11 +57,16 @@ export async function deleteItems(itemUrls, onStep) {
  * @param {string[]} uids
  * @returns {Promise<Array<{title:string, "@id":string, breaches:Array}>>}
  */
-export function checkLinkIntegrity(contextUrl, uids) {
-    if (uids.length === 0) return Promise.resolve([]);
+export async function checkLinkIntegrity(contextUrl, uids) {
+    if (uids.length === 0) return [];
     const params = new URLSearchParams();
     for (const uid of uids) params.append("uids", uid);
-    return request(`${contextUrl}/@linkintegrity?${params}`);
+    const reports = await request(`${contextUrl}/@linkintegrity?${params}`);
+    // Multiple links from one source must not produce duplicate keyed rows.
+    return reports.map((report) => ({
+        ...report,
+        breaches: [...new Map(report.breaches.map((source) => [source["@id"], source])).values()],
+    }));
 }
 
 /**
