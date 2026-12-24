@@ -12,6 +12,7 @@ export interface SelectedItem {
     id: string;
     title: string;
     isFolderish: boolean;
+    portalType?: string;
     subjects: string[];
 }
 
@@ -24,6 +25,7 @@ export function toSelected(item: ContentItem): SelectedItem {
         id,
         title: (item.Title as string) || id,
         isFolderish: Boolean(item.is_folderish),
+        portalType: item.portal_type as string | undefined,
         subjects: Array.isArray(item.Subject) ? (item.Subject as string[]) : [],
     };
 }
@@ -119,6 +121,7 @@ export class SelectionStore {
             const items = await this.contents.fetchAllMatching([
                 "UID",
                 "is_folderish",
+                "portal_type",
                 "Title",
                 "Subject",
             ]);

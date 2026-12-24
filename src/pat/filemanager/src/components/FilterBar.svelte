@@ -15,15 +15,15 @@
     const view = getContext("view");
 
     let text = $state(contents.searchableText);
-    let qsConfig = $state(null);
+    const qsConfig = $derived(contents.querystring);
     let queryOpen = $state(false);
     let debounce;
 
     onMount(async () => {
         try {
-            qsConfig = await fetchQuerystringConfig(config.contextUrl);
+            contents.querystring = await fetchQuerystringConfig(config.contextUrl);
         } catch {
-            qsConfig = null;
+            contents.querystring = null;
         }
     });
 

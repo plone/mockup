@@ -18,8 +18,7 @@ export interface LinkIntegrityItem {
 
 export interface LinkIntegrityData {
     breaches: LinkIntegrityItem[];
-    /** Sum of items_total across ALL selected items (not just those with breaches). */
-    subItemsTotal: number;
+    summary: string;
     onConfirm: () => Promise<void>;
 }
 

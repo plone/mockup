@@ -2,6 +2,7 @@
     import { getContext } from "svelte";
     import { formatDate, formatSize, thumbnailUrl, isExpired, isIneffective } from "../utils/format.ts";
     import Icon from "./Icon.svelte";
+    import { vocabularyTitle } from "../api/querystring.js";
     import { _t, _tp } from "../utils/i18n.ts";
 
     /** @type {{ item: Record<string, any>, column: import("../stores/ConfigStore.svelte").ColumnDef }} */
@@ -29,7 +30,10 @@
 
     function displayValue(value) {
         if (value == null) return "";
-        if (column.translationDomain === "plone") return _tp(String(value));
+        if (column.translationDomain === "plone") {
+            const label = vocabularyTitle(contents.querystring, field, value);
+            return label || (field === "portal_type" && item.type_title) || _tp(String(value));
+        }
         if (column.translationDomain === "widgets") return _t(String(value));
         return value;
     }

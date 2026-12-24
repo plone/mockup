@@ -3,6 +3,7 @@
     import { _t } from "../utils/i18n.ts";
     import Icon from "./Icon.svelte";
     import SelectAll from "./SelectAll.svelte";
+    import { deletionSummary } from "../utils/deletion.js";
     import { checkLinkIntegrity } from "../api/operations.js";
 
     /** @type {import("../stores/ContentsStore.svelte").ContentsStore} */
@@ -18,6 +19,7 @@
     /** @type {import("../stores/ProgressStore.svelte").ProgressStore} */
     const progress = getContext("progress");
 
+    const status = getContext("status");
     let busy = $state(false);
     /** @type {HTMLInputElement} */
     let fileInput;
@@ -93,11 +95,17 @@
                 }
             }
             const withBreaches = allBreaches.filter((b) => b.breaches?.length > 0);
-            const subItemsTotal = allBreaches.reduce((sum, b) => sum + (b.items_total ?? 0), 0);
+            let summary;
+            try {
+                summary = await deletionSummary(items, allBreaches, contents);
+            } catch (error) {
+                status.error(error.message);
+                return;
+            }
             if (withBreaches.length > 0) {
                 modal.open("linkintegrity", {
                     breaches: withBreaches,
-                    subItemsTotal,
+                    summary,
                     onConfirm: async () => {
                         await progress.track(
                             _t("Deleting ${count} items…", { count }),
@@ -108,12 +116,7 @@
                 });
                 return;
             }
-            const ok = window.confirm(
-                subItemsTotal > 0
-                    ? _t("Delete ${count} items (including ${subItemsTotal} subitems)? This cannot be undone.", { count, subItemsTotal })
-                    : _t("Delete ${count} items? This cannot be undone.", { count })
-            );
-            if (!ok) return;
+            if (!window.confirm(summary)) return;
             await progress.track(
                 _t("Deleting ${count} items…", { count }),
                 (onProgress) => contents.removeItems(urls, onProgress)
