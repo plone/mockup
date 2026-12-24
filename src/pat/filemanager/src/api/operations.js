@@ -1,8 +1,5 @@
+import utils from "../../../../core/utils";
 import { request } from "./client.js";
-
-// Write operations against plone.restapi. All endpoints are stock restapi
-// services (copymove, content delete, ordering/default_page deserializers) —
-// no pat-structure custom JSON views. See spec §3 / §9 for the mapping.
 
 /** Last path segment of a content url/path (the object id within its parent). */
 export function objId(urlOrPath) {
@@ -81,9 +78,17 @@ export function moveItem({ containerUrl, id, delta, subsetIds }) {
     return request(containerUrl, { method: "PATCH", body: { ordering } });
 }
 
-/** Set the container's default page to one of its children (by id). */
-export function setDefaultPage({ containerUrl, id }) {
-    return request(containerUrl, { method: "PATCH", body: { default_page: id } });
+// plone.restapi silently ignores default_page in a content PATCH.
+export async function setDefaultPage({ containerUrl, id }) {
+    const response = await fetch(`${containerUrl}/@@fc-setDefaultPage`, {
+        method: "POST",
+        mode: "same-origin",
+        body: new URLSearchParams({ id, _authenticator: utils.getAuthenticator() }),
+    });
+    if (!response.ok) throw new Error(response.statusText);
+    const result = await response.json();
+    if (result.status !== "success") throw new Error(result.msg);
+    return result.msg;
 }
 
 /**

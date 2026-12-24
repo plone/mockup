@@ -15,6 +15,7 @@ function makeContents(overrides = {}) {
         items: [{}, {}, {}],
         currentIds: ["a", "b", "c"],
         config: {
+            defaultPageTypes: ["Document", "Image"],
             viewActionTypes: ["File", "Image"],
             viewUrl: (item) =>
                 item.portal_type && ["File", "Image"].includes(item.portal_type)
@@ -62,6 +63,15 @@ function menuItem(target, label) {
 afterEach(() => {
     document.body.innerHTML = "";
     jest.clearAllMocks();
+});
+
+describe("default page eligibility", () => {
+    it.each([["Document", true], ["Folder", false], ["Image", false]])("checks %s", async (portal_type, offered) => {
+        const { target, inst } = render({ item: { "@id": "http://nohost/plone/a", portal_type } });
+        await open(target);
+        expect(Boolean(menuItem(target, "Set as default page"))).toBe(offered);
+        unmount(inst);
+    });
 });
 
 describe("RowActionMenu reorder controls", () => {

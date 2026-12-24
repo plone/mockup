@@ -51,6 +51,7 @@ required (it defaults to the current page URL with a trailing
 | activeColumns        | array   | image, Title, review_state, ModificationDate | Column keys shown by default (see column keys below). Persisted per user in localStorage. |
 | availableColumns     | array   | all column keys                    | Column keys offered in the column-configuration popover.                                      |
 | portalTypes          | array   | [] (all types)                     | Restrict the listing to these `portal_type`s when no type filter is active.                   |
+| defaultPageTypes     | array   | [] | Eligible child types from `plone.default_page_types`. The action uses the Classic UI `@@fc-setDefaultPage` form with a CSRF token. |
 | searchIndex          | string  | "SearchableText"                   | Catalog index used by the free-text filter.                                                   |
 | defaultBatchSize     | integer | 25                                 | Initial page size (`b_size`). Selectable at runtime: 10/25/50/100.                            |
 | sortOn               | string  | "getObjPositionInParent"           | Initial sort index. Manual ordering (drag/move-top/bottom) is enabled only for this value.    |
